@@ -192,20 +192,16 @@ export const PursuitTestPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 text-[#0F172A]">
+    <div className="max-w-4xl mx-auto space-y-8 text-[#18191B]">
       {/* Header Info */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E2E8F0] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E2E3E0] pb-6">
         <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#F1F5F9] text-[#0F172A] border border-[#E2E8F0]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E]" />
-              {t('pursuitTestPage.badge')}
-            </span>
-          </div>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#0F172A] tracking-tight">
-            {t('pursuitTestPage.headingMain')} <span className="italic text-[#475569]">{t('pursuitTestPage.headingItalic')}</span>
+          <span className="folio-eyebrow">{t('pursuitTestPage.badge')}</span>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#18191B] tracking-tight">
+            {t('pursuitTestPage.headingMain')}{' '}
+            <span className="italic text-[#52555A]">{t('pursuitTestPage.headingItalic')}</span>
           </h1>
-          <p className="text-sm text-[#475569] font-normal font-sans">
+          <p className="text-sm text-[#52555A] font-sans">
             {t('pursuitTestPage.subtitle')}
           </p>
         </div>
@@ -219,27 +215,29 @@ export const PursuitTestPage: React.FC = () => {
               testId="pursuit-calibration-badge"
             />
           )}
-          <span className="text-[#64748B]">{t('pursuitTestPage.targetLabel')}</span>
-          <span className="px-2.5 py-1 bg-white border border-[#E2E8F0] rounded text-[#0F172A] font-semibold">
+          <span className="text-[#7A7E85]">{t('pursuitTestPage.targetLabel')}</span>
+          <span className="px-2.5 py-1 bg-[#FFFFFF] border border-[#C8CAC4] rounded-[2px] text-[#18191B] font-semibold">
             {t('pursuitTestPage.targetSpec', { sec: TARGET_DURATION_S })}
           </span>
         </div>
       </div>
 
       {/* Instructions & Rural Clinic Mode Card */}
-      <div className="panel-ramp p-5 space-y-3 text-xs leading-relaxed font-sans shadow-sm">
+      <div className="panel-folio p-5 space-y-3 text-xs leading-relaxed font-sans">
         <div className="flex items-start gap-3.5">
-          <div className="p-2 rounded-md bg-[#F1F5F9] text-[#0F172A] border border-[#E2E8F0] shrink-0">
-            <Crosshair className="w-4 h-4" />
+          <div className="p-2 rounded-[2px] bg-[#F4F3EF] text-[#18191B] border border-[#E2E3E0] shrink-0">
+            <Crosshair className="w-4 h-4 text-[#0F766E]" />
           </div>
-          <div className="space-y-0.5 text-[#475569] flex-1">
-            <strong className="text-[#0F172A] font-mono text-xs uppercase block font-semibold">{t('pursuitTestPage.instructionLabel')}</strong>
+          <div className="space-y-0.5 text-[#52555A] flex-1">
+            <strong className="text-[#18191B] font-mono text-[11px] uppercase tracking-wider block font-semibold">
+              {t('pursuitTestPage.instructionLabel')}
+            </strong>
             {t('pursuitTestPage.instructionText')}
           </div>
         </div>
-        <div className="pt-2.5 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div className="flex items-start sm:items-center gap-2 text-[11px] text-[#475569]">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono font-semibold bg-[#F0FDF4] text-[#0F766E] border border-[#BBF7D0] shrink-0">
+        <div className="pt-3 border-t border-[#E2E3E0] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="flex items-start sm:items-center gap-2 text-[11px] text-[#52555A]">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-[2px] font-mono font-semibold bg-[#F0FDF4] text-[#0F766E] border border-[#BBF7D0] shrink-0 uppercase text-[10px]">
               {t('pursuitTestPage.ruralModeBadge')}
             </span>
             <span>{t('pursuitTestPage.ruralModeDesc')}</span>
@@ -254,7 +252,7 @@ export const PursuitTestPage: React.FC = () => {
                   camera.stopCamera();
                 }
               }}
-              className="btn-ramp-secondary py-1 px-2.5 text-[11px] font-mono shrink-0 self-start sm:self-auto"
+              className="btn-editorial-secondary py-1.5 px-3 text-[11px] font-mono shrink-0 self-start sm:self-auto rounded-[2px]"
             >
               {camera.captureProfile === 'rural_clinic'
                 ? t('pursuitTestPage.hdModeToggle')
@@ -266,17 +264,16 @@ export const PursuitTestPage: React.FC = () => {
 
       {/* Capture Arena */}
       {recordedVideo ? (
-        /* Video Review & Upload Phase */
-        <div className="panel-ramp p-8 space-y-6 shadow-ramp-card">
-          <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
+        <div className="panel-folio p-6 sm:p-8 space-y-6">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E2E3E0]">
             <div className="flex items-center gap-2">
-              <Crosshair className="w-4 h-4 text-[#0F172A]" />
-              <h2 className="font-mono text-xs uppercase tracking-wider text-[#0F172A] font-semibold">
+              <Crosshair className="w-4 h-4 text-[#0F766E]" />
+              <h2 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#18191B] font-semibold">
                 {t('pursuitTestPage.reviewHeading')}
               </h2>
             </div>
             {isFallbackMode && (
-              <span className="px-2 py-0.5 text-[10px] font-semibold font-mono rounded bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A]">
+              <span className="px-2 py-0.5 text-[10px] font-semibold font-mono rounded-[2px] bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A] uppercase">
                 {t('pursuitTestPage.fallbackBadge')}
               </span>
             )}
@@ -290,9 +287,8 @@ export const PursuitTestPage: React.FC = () => {
             />
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            {/* Video preview */}
-            <div className="bg-[#0F1117] overflow-hidden aspect-video border border-[#27282D] rounded-lg shadow-sm">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+            <div className="bg-[#0E1C1B] overflow-hidden aspect-video border border-[#243D3B] rounded-[2px]">
               <video
                 src={recordedVideo.previewUrl}
                 controls
@@ -300,42 +296,40 @@ export const PursuitTestPage: React.FC = () => {
               />
             </div>
 
-            {/* Trajectory & recording metadata summary */}
             <div className="space-y-4 font-mono text-xs">
-              <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-4 space-y-2">
-                <div className="flex justify-between">
-                  <span className="text-[#64748B]">{t('pursuitTestPage.videoDuration')}</span>
-                  <span className="font-semibold text-[#0F172A]">{(recordedVideo.durationMs / 1000).toFixed(2)}s</span>
+              <div className="bg-[#F9F9F7] border border-[#E2E3E0] divide-y divide-[#E2E3E0] rounded-[2px]">
+                <div className="p-3 flex justify-between">
+                  <span className="text-[#7A7E85]">{t('pursuitTestPage.videoDuration')}</span>
+                  <span className="font-semibold text-[#18191B]">{(recordedVideo.durationMs / 1000).toFixed(2)}s</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-[#64748B]">{t('pursuitTestPage.targetCoordinates')}</span>
-                  <span className="font-semibold text-[#0F172A]">
+                <div className="p-3 flex justify-between">
+                  <span className="text-[#7A7E85]">{t('pursuitTestPage.targetCoordinates')}</span>
+                  <span className="font-semibold text-[#18191B]">
                     {trajectoryMetadata
                       ? t('pursuitTestPage.loggedSuffix', { count: trajectoryMetadata.coordinates_normalized.length })
                       : t('pursuitTestPage.standardSweep')}
                   </span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-[#64748B]">{t('pursuitTestPage.container')}</span>
-                  <span className="font-semibold text-[#0F172A]">{recordedVideo.mimeType}</span>
+                <div className="p-3 flex justify-between">
+                  <span className="text-[#7A7E85]">{t('pursuitTestPage.container')}</span>
+                  <span className="font-semibold text-[#18191B]">{recordedVideo.mimeType}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-[#64748B]">{t('pursuitTestPage.pathVersion')}</span>
-                  <span className="font-semibold text-[#0F172A]">{PURSUIT_PATH_VERSION}</span>
+                <div className="p-3 flex justify-between">
+                  <span className="text-[#7A7E85]">{t('pursuitTestPage.pathVersion')}</span>
+                  <span className="font-semibold text-[#18191B]">{PURSUIT_PATH_VERSION}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-[#64748B]">{t('pursuitTestPage.protocolLabel')}</span>
-                  <span className="font-semibold text-[#0F172A]">{PROTOCOL_VERSION}</span>
+                <div className="p-3 flex justify-between">
+                  <span className="text-[#7A7E85]">{t('pursuitTestPage.protocolLabel')}</span>
+                  <span className="font-semibold text-[#18191B]">{PROTOCOL_VERSION}</span>
                 </div>
               </div>
 
-              {/* Quality Feedback */}
               {qualityFeedback && (
                 <div
-                  className={`p-3.5 rounded-lg border text-xs space-y-1.5 ${
+                  className={`p-3.5 rounded-[2px] border text-xs space-y-1.5 ${
                     qualityFeedback.isAcceptable
-                      ? 'bg-[#F0FDF4] border-[#BBF7D0] text-[#0F172A]'
-                      : 'bg-[#FEF2F2] border-[#FECACA] text-[#0F172A]'
+                      ? 'bg-[#F0FDF4] border-[#BBF7D0] text-[#18191B]'
+                      : 'bg-[#FEF2F2] border-[#FECACA] text-[#18191B]'
                   }`}
                 >
                   <div className="flex items-center justify-between font-semibold">
@@ -343,37 +337,38 @@ export const PursuitTestPage: React.FC = () => {
                       {qualityFeedback.isAcceptable ? (
                         <CheckCircle2 className="w-4 h-4 text-[#0F766E]" />
                       ) : (
-                        <ShieldAlert className="w-4 h-4 text-[#B91C1C]" />
+                        <ShieldAlert className="w-4 h-4 text-[#A6362F]" />
                       )}
                       {t('pursuitTestPage.qualityHeader')}
                     </span>
                     <span
-                      className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+                      className={`px-2 py-0.5 rounded-[2px] text-[10px] font-semibold uppercase ${
                         qualityFeedback.isAcceptable
-                          ? 'bg-white text-[#0F766E] border border-[#BBF7D0]'
-                          : 'bg-white text-[#B91C1C] border border-[#FECACA]'
+                          ? 'bg-[#FFFFFF] text-[#0F766E] border border-[#BBF7D0]'
+                          : 'bg-[#FFFFFF] text-[#A6362F] border border-[#FECACA]'
                       }`}
                     >
                       {qualityFeedback.reviewMessage}
                     </span>
                   </div>
                   {qualityFeedback.warnings.length > 0 && (
-                    <ul className="list-disc list-inside space-y-0.5 text-[11px] text-[#475569] font-sans">
+                    <ul className="list-disc list-inside space-y-0.5 text-[11px] text-[#52555A] font-sans">
                       {qualityFeedback.warnings.map((w, idx) => (
                         <li key={idx}>{w}</li>
                       ))}
                     </ul>
                   )}
                   {!qualityFeedback.isAcceptable && (
-                    <p className="text-[11px] font-semibold text-[#B91C1C]">
+                    <p className="text-[11px] font-semibold text-[#A6362F]">
                       {t('pursuitTestPage.qualityFailedHint')}
                     </p>
                   )}
                 </div>
               )}
 
-              <p className="text-xs text-[#475569] leading-relaxed font-sans">
-                {t('pursuitTestPage.reviewDescPrefix')} <strong>{t('pursuitTestPage.reviewDescStrong')}</strong> {t('pursuitTestPage.reviewDescSuffix')}
+              <p className="text-xs text-[#52555A] leading-relaxed font-sans">
+                {t('pursuitTestPage.reviewDescPrefix')} <strong>{t('pursuitTestPage.reviewDescStrong')}</strong>{' '}
+                {t('pursuitTestPage.reviewDescSuffix')}
               </p>
 
               <div className="flex items-center gap-3 pt-2">
@@ -387,7 +382,7 @@ export const PursuitTestPage: React.FC = () => {
                     setUploadError(null);
                   }}
                   disabled={isUploading}
-                  className="btn-ramp-secondary py-2 px-3.5 text-xs"
+                  className="btn-editorial-secondary rounded-[2px]"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>{t('pursuitTestPage.discardRetake')}</span>
@@ -397,7 +392,7 @@ export const PursuitTestPage: React.FC = () => {
                   type="button"
                   onClick={handleUploadAndAnalyze}
                   disabled={isUploading}
-                  className="btn-ramp-primary py-2 px-4 ml-auto text-xs shadow-sm"
+                  className="btn-editorial-primary ml-auto rounded-[2px]"
                 >
                   {isUploading ? (
                     <>
@@ -417,7 +412,6 @@ export const PursuitTestPage: React.FC = () => {
           </div>
         </div>
       ) : (
-        /* Capture Arena */
         <div className="space-y-6">
           {/* 5-Point Calibration Check or Smooth Pursuit Target Arena */}
           {camera.isCameraActive && !calibrationResult ? (
@@ -426,7 +420,7 @@ export const PursuitTestPage: React.FC = () => {
               onCalibrationComplete={(result) => setCalibrationResult(result)}
             />
           ) : (
-            <div className="rounded-xl overflow-hidden shadow-ramp-card">
+            <div className="rounded-[2px] overflow-hidden">
               <SmoothPursuitTarget
                 isActive={isTargetActive}
                 onComplete={handleTargetComplete}
@@ -443,13 +437,12 @@ export const PursuitTestPage: React.FC = () => {
             />
           )}
 
-          {/* Picture-in-Picture or camera preview below target */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
             <div className="space-y-2">
-              <h4 className="text-xs font-mono uppercase tracking-wider text-[#64748B] font-semibold">
+              <h4 className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#7A7E85] font-semibold">
                 {t('pursuitTestPage.cameraPreviewTitle')}
               </h4>
-              <div className="relative rounded-xl overflow-hidden shadow-sm">
+              <div className="relative rounded-[2px] overflow-hidden">
                 <CameraPreview
                   videoRef={camera.videoRef}
                   stream={camera.stream}
@@ -472,23 +465,24 @@ export const PursuitTestPage: React.FC = () => {
             </div>
 
             <div className="space-y-3">
-              <h4 className="text-xs font-mono uppercase tracking-wider text-[#64748B] font-semibold">
+              <h4 className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#7A7E85] font-semibold">
                 {t('pursuitTestPage.sessionControlsTitle')}
               </h4>
 
-              <div className="panel-ramp p-6 space-y-4">
-                <div className="text-xs text-[#475569] leading-relaxed font-sans">
-                  {t('pursuitTestPage.controlsHintPrefix')} <strong>{t('pursuitTestPage.controlsHintStrong')}</strong> {t('pursuitTestPage.controlsHintSuffix')}
+              <div className="panel-folio p-6 space-y-4">
+                <div className="text-xs text-[#52555A] leading-relaxed font-sans">
+                  {t('pursuitTestPage.controlsHintPrefix')} <strong>{t('pursuitTestPage.controlsHintStrong')}</strong>{' '}
+                  {t('pursuitTestPage.controlsHintSuffix')}
                 </div>
 
                 {recorder.isRecording ? (
                   <div className="space-y-3 font-mono">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-[#B91C1C] font-semibold flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-[#B91C1C] animate-pulse" />
+                      <span className="text-[#A6362F] font-semibold flex items-center gap-1.5 uppercase tracking-wider">
+                        <span className="w-2 h-2 rounded-[1px] bg-[#A6362F]" />
                         {t('pursuitTestPage.syncRecording')}
                       </span>
-                      <span className="text-[#0F172A] font-semibold">
+                      <span className="text-[#18191B] font-semibold">
                         {(recorder.elapsedMs / 1000).toFixed(1)}s / {TARGET_DURATION_S}.0s
                       </span>
                     </div>
@@ -496,7 +490,7 @@ export const PursuitTestPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={handleStopRecording}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-xs font-medium text-white bg-[#B91C1C] hover:bg-[#991B1B] transition-colors shadow-sm"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[2px] text-xs font-mono font-semibold uppercase tracking-[0.1em] text-[#FFFFFF] bg-[#A6362F] hover:bg-[#8E2B25] transition-colors"
                     >
                       <Square className="w-3.5 h-3.5 fill-current" />
                       <span>{t('pursuitTestPage.stopRecording')}</span>
@@ -510,20 +504,20 @@ export const PursuitTestPage: React.FC = () => {
                       disabled={camera.isCameraActive && (!calibrationResult || !isPreCaptureReady)}
                       className={`${
                         camera.isCameraActive && calibrationResult && qualityGate.allPassed
-                          ? 'btn-ramp-accent'
-                          : 'btn-ramp-primary'
-                      } rounded-md w-full justify-center text-xs py-2.5 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed`}
+                          ? 'btn-editorial-primary bg-[#0F766E] border-[#0F766E] hover:bg-[#115E59]'
+                          : 'btn-editorial-primary'
+                      } rounded-[2px] w-full justify-center disabled:opacity-50 disabled:cursor-not-allowed`}
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
                       <span>{t('pursuitTestPage.startRecording')}</span>
                     </button>
                     {camera.isCameraActive && !calibrationResult && (
-                      <p className="text-[11px] font-mono text-[#475569] leading-snug">
+                      <p className="text-[11px] font-mono text-[#52555A] leading-snug">
                         {t('capture.calibration.unlockHint')}
                       </p>
                     )}
                     {camera.isCameraActive && calibrationResult && !isPreCaptureReady && (
-                      <p className="text-[11px] font-mono text-[#92400E] leading-snug">
+                      <p className="text-[11px] font-mono text-[#B45309] leading-snug">
                         {t('capture.qualityGate.resolveOrOverrideHint')}
                       </p>
                     )}
@@ -532,15 +526,14 @@ export const PursuitTestPage: React.FC = () => {
               </div>
 
               {countdown !== null && (
-                <div className="p-5 panel-ramp text-center space-y-1 font-mono shadow-sm">
-                  <span className="text-4xl font-sans font-bold text-[#0F172A]">{countdown}</span>
-                  <p className="text-xs text-[#64748B]">{t('pursuitTestPage.countdownSync')}</p>
+                <div className="p-5 panel-folio text-center space-y-1 font-mono">
+                  <span className="font-serif text-4xl font-normal text-[#18191B]">{countdown}</span>
+                  <p className="text-xs text-[#7A7E85]">{t('pursuitTestPage.countdownSync')}</p>
                 </div>
               )}
             </div>
           </div>
 
-          {/* Fallback Option */}
           <SampleVideoFallback
             testType="smooth_pursuit"
             onSampleSelected={handleSampleSelected}

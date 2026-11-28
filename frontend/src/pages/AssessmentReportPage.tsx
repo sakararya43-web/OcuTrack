@@ -92,56 +92,51 @@ const GUIDANCE_THEME: Record<
   }
 > = {
   repeatQuality: {
-    containerClass:
-      'border-2 border-[#DC2626] bg-gradient-to-br from-[#FEF2F2] via-white to-[#FFF1F2] ring-4 ring-[#FEE2E2]/70',
-    iconBoxClass: 'bg-[#FEE2E2] text-[#B91C1C] border-[#FECACA]',
-    badgeClass: 'bg-[#B91C1C] text-white',
-    stepNumClass: 'bg-[#FEE2E2] text-[#B91C1C] border-[#FECACA]',
-    ctaClass: 'bg-[#B91C1C] hover:bg-[#991B1B] text-white',
+    containerClass: 'border border-[#FECACA] border-l-[4px] border-l-[#A6362F] bg-[#FEF2F2]/60',
+    iconBoxClass: 'bg-[#FFFFFF] text-[#A6362F] border-[#FECACA]',
+    badgeClass: 'bg-[#A6362F] text-[#FFFFFF]',
+    stepNumClass: 'bg-[#FEF2F2] text-[#A6362F] border-[#FECACA]',
+    ctaClass: 'bg-[#A6362F] hover:bg-[#8E2B25] text-[#FFFFFF]',
     Icon: RotateCcw,
     primaryTarget: 'repeat',
     showSecondaryPatientLink: false,
   },
   clinicalReview: {
-    containerClass:
-      'border-2 border-[#D97706] bg-gradient-to-br from-[#FFFBEB] via-white to-[#FEF3C7]/50 ring-4 ring-[#FDE68A]/60',
-    iconBoxClass: 'bg-[#FEF3C7] text-[#B45309] border-[#FDE68A]',
-    badgeClass: 'bg-[#B45309] text-white',
-    stepNumClass: 'bg-[#FEF3C7] text-[#B45309] border-[#FDE68A]',
-    ctaClass: 'bg-[#B45309] hover:bg-[#92400E] text-white',
+    containerClass: 'border border-[#FDE68A] border-l-[4px] border-l-[#B45309] bg-[#FFFBEB]/70',
+    iconBoxClass: 'bg-[#FFFFFF] text-[#B45309] border-[#FDE68A]',
+    badgeClass: 'bg-[#B45309] text-[#FFFFFF]',
+    stepNumClass: 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]',
+    ctaClass: 'bg-[#B45309] hover:bg-[#92400E] text-[#FFFFFF]',
     Icon: Stethoscope,
     primaryTarget: 'repeat',
     showSecondaryPatientLink: true,
   },
   standardizeRetest: {
-    containerClass:
-      'border-2 border-[#0284C7] bg-gradient-to-br from-[#F0F9FF] via-white to-[#E0F2FE]/50 ring-4 ring-[#BAE6FD]/60',
-    iconBoxClass: 'bg-[#E0F2FE] text-[#0369A1] border-[#BAE6FD]',
-    badgeClass: 'bg-[#0369A1] text-white',
-    stepNumClass: 'bg-[#E0F2FE] text-[#0369A1] border-[#BAE6FD]',
-    ctaClass: 'bg-[#0369A1] hover:bg-[#075985] text-white',
+    containerClass: 'border border-[#C8CAC4] border-l-[4px] border-l-[#18191B] bg-[#F4F3EF]',
+    iconBoxClass: 'bg-[#FFFFFF] text-[#18191B] border-[#C8CAC4]',
+    badgeClass: 'bg-[#18191B] text-[#FFFFFF]',
+    stepNumClass: 'bg-[#F4F3EF] text-[#18191B] border-[#C8CAC4]',
+    ctaClass: 'bg-[#18191B] hover:bg-[#132826] text-[#FFFFFF]',
     Icon: SlidersHorizontal,
     primaryTarget: 'repeat',
     showSecondaryPatientLink: true,
   },
   baselineEstablished: {
-    containerClass:
-      'border-2 border-[#0F766E] bg-gradient-to-br from-[#F0FDF4] via-white to-[#CCFBF1]/40 ring-4 ring-[#99F6E4]/60',
-    iconBoxClass: 'bg-[#CCFBF1] text-[#0F766E] border-[#99F6E4]',
-    badgeClass: 'bg-[#0F766E] text-white',
-    stepNumClass: 'bg-[#CCFBF1] text-[#0F766E] border-[#99F6E4]',
-    ctaClass: 'bg-[#0F766E] hover:bg-[#115E59] text-white',
+    containerClass: 'border border-[#BBF7D0] border-l-[4px] border-l-[#0F766E] bg-[#F0FDF4]/60',
+    iconBoxClass: 'bg-[#FFFFFF] text-[#0F766E] border-[#BBF7D0]',
+    badgeClass: 'bg-[#0F766E] text-[#FFFFFF]',
+    stepNumClass: 'bg-[#F0FDF4] text-[#0F766E] border-[#BBF7D0]',
+    ctaClass: 'bg-[#0F766E] hover:bg-[#115E59] text-[#FFFFFF]',
     Icon: ClipboardCheck,
     primaryTarget: 'patient',
     showSecondaryPatientLink: false,
   },
   routineMonitoring: {
-    containerClass:
-      'border-2 border-[#0F766E] bg-gradient-to-br from-[#F0FDF4] via-white to-[#CCFBF1]/40 ring-4 ring-[#99F6E4]/60',
-    iconBoxClass: 'bg-[#CCFBF1] text-[#0F766E] border-[#99F6E4]',
-    badgeClass: 'bg-[#0F766E] text-white',
-    stepNumClass: 'bg-[#CCFBF1] text-[#0F766E] border-[#99F6E4]',
-    ctaClass: 'bg-[#0F766E] hover:bg-[#115E59] text-white',
+    containerClass: 'border border-[#BBF7D0] border-l-[4px] border-l-[#0F766E] bg-[#F0FDF4]/60',
+    iconBoxClass: 'bg-[#FFFFFF] text-[#0F766E] border-[#BBF7D0]',
+    badgeClass: 'bg-[#0F766E] text-[#FFFFFF]',
+    stepNumClass: 'bg-[#F0FDF4] text-[#0F766E] border-[#BBF7D0]',
+    ctaClass: 'bg-[#0F766E] hover:bg-[#115E59] text-[#FFFFFF]',
     Icon: CheckCircle2,
     primaryTarget: 'patient',
     showSecondaryPatientLink: false,
@@ -176,7 +171,6 @@ export const AssessmentReportPage: React.FC = () => {
       const data = await getAssessment(assessmentId);
       setAssessment(data);
 
-      // Load patient list & visit history for anytime switching (best-effort)
       getPatients()
         .then((list) => {
           if (Array.isArray(list)) setPatients(list);
@@ -267,7 +261,7 @@ export const AssessmentReportPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="panel-ramp p-16 text-center">
+      <div className="panel-folio p-16 text-center">
         <LoadingSpinner label={t('reportPage.loadingLabel')} />
       </div>
     );
@@ -275,7 +269,7 @@ export const AssessmentReportPage: React.FC = () => {
 
   if (error || !assessment) {
     return (
-      <div className="space-y-4 max-w-3xl mx-auto text-[#0F172A]">
+      <div className="space-y-4 max-w-3xl mx-auto text-[#18191B]">
         <Link
           to="/patients"
           onClick={() => soundFx.playClick()}
@@ -344,38 +338,38 @@ export const AssessmentReportPage: React.FC = () => {
       case 'warn':
         return 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]';
       case 'alert':
-        return 'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]';
+        return 'bg-[#FEF2F2] text-[#A6362F] border-[#FECACA]';
       default:
-        return 'bg-[#F1F5F9] text-[#475569] border-[#E2E8F0]';
+        return 'bg-[#F4F3EF] text-[#52555A] border-[#E2E3E0]';
     }
   };
 
   const summaryPalette = {
     typical: {
-      box: 'bg-[#F0FDF4] border-[#BBF7D0]',
-      badge: 'bg-white text-[#0F766E] border-[#BBF7D0]',
+      box: 'bg-[#F0FDF4]/60 border-[#BBF7D0] border-l-[3px] border-l-[#0F766E]',
+      badge: 'bg-[#FFFFFF] text-[#0F766E] border-[#BBF7D0]',
       iconColor: 'text-[#0F766E]',
     },
     attention: {
-      box: 'bg-[#FFFBEB] border-[#FDE68A]',
-      badge: 'bg-white text-[#B45309] border-[#FDE68A]',
+      box: 'bg-[#FFFBEB]/70 border-[#FDE68A] border-l-[3px] border-l-[#B45309]',
+      badge: 'bg-[#FFFFFF] text-[#B45309] border-[#FDE68A]',
       iconColor: 'text-[#B45309]',
     },
     review: {
-      box: 'bg-[#FEF2F2] border-[#FECACA]',
-      badge: 'bg-white text-[#B91C1C] border-[#FECACA]',
-      iconColor: 'text-[#B91C1C]',
+      box: 'bg-[#FEF2F2]/70 border-[#FECACA] border-l-[3px] border-l-[#A6362F]',
+      badge: 'bg-[#FFFFFF] text-[#A6362F] border-[#FECACA]',
+      iconColor: 'text-[#A6362F]',
     },
     retake: {
-      box: 'bg-[#FEF2F2] border-[#FECACA]',
-      badge: 'bg-white text-[#B91C1C] border-[#FECACA]',
-      iconColor: 'text-[#B91C1C]',
+      box: 'bg-[#FEF2F2]/70 border-[#FECACA] border-l-[3px] border-l-[#A6362F]',
+      badge: 'bg-[#FFFFFF] text-[#A6362F] border-[#FECACA]',
+      iconColor: 'text-[#A6362F]',
     },
   }[patientSummary.level];
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8 text-[#0F172A]">
-      {/* Top action bar + Quick Patient/Visit Report Switcher */}
+    <div className="max-w-5xl mx-auto space-y-6 text-[#18191B]">
+      {/* Top Action & Switcher Bar */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 print:hidden">
         <div className="flex flex-wrap items-center gap-4">
           <Link
@@ -389,7 +383,7 @@ export const AssessmentReportPage: React.FC = () => {
           <Link
             to="/reports"
             onClick={() => soundFx.playClick()}
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-[#475569] hover:text-[#0F172A] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-mono text-[#52555A] hover:text-[#18191B] transition-colors"
           >
             <FolderOpen className="w-3.5 h-3.5" />
             <span>All Reports</span>
@@ -402,7 +396,7 @@ export const AssessmentReportPage: React.FC = () => {
               value={assessment.patient_id}
               onChange={(e) => handlePatientSwitch(e.target.value)}
               aria-label="Switch participant report"
-              className="px-2.5 py-1.5 text-xs font-mono bg-white border border-[#E2E8F0] rounded-md text-[#0F172A] focus:outline-none focus:border-[#0F172A]"
+              className="px-2.5 py-1.5 text-xs font-mono bg-[#FFFFFF] border border-[#C8CAC4] rounded-[2px] text-[#18191B] focus:outline-none focus:border-[#18191B]"
             >
               {patients.map((p) => (
                 <option key={p.patient_id} value={p.patient_id}>
@@ -419,7 +413,7 @@ export const AssessmentReportPage: React.FC = () => {
                 navigate(`/assessments/${e.target.value}/report`);
               }}
               aria-label="Switch visit report"
-              className="px-2.5 py-1.5 text-xs font-mono bg-white border border-[#E2E8F0] rounded-md text-[#0F172A] focus:outline-none focus:border-[#0F172A]"
+              className="px-2.5 py-1.5 text-xs font-mono bg-[#FFFFFF] border border-[#C8CAC4] rounded-[2px] text-[#18191B] focus:outline-none focus:border-[#18191B]"
             >
               {patientVisits.map((v, idx) => (
                 <option key={v.assessment_id} value={v.assessment_id}>
@@ -428,12 +422,12 @@ export const AssessmentReportPage: React.FC = () => {
               ))}
             </select>
           )}
-          <div className="inline-flex rounded-lg border border-[#E2E8F0] bg-white p-0.5 text-[11px] font-mono">
+          <div className="inline-flex rounded-[2px] border border-[#C8CAC4] divide-x divide-[#C8CAC4] bg-[#FFFFFF] text-[11px] font-mono">
             <button
               type="button"
               onClick={() => setSimpleMode(true)}
-              className={`px-2.5 py-1 rounded-md transition-colors ${
-                simpleMode ? 'bg-[#0F172A] text-white font-semibold' : 'text-[#475569]'
+              className={`px-2.5 py-1.5 transition-colors ${
+                simpleMode ? 'bg-[#18191B] text-[#FFFFFF] font-semibold' : 'text-[#52555A] hover:bg-[#F4F3EF]'
               }`}
             >
               Simple View
@@ -441,8 +435,8 @@ export const AssessmentReportPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setSimpleMode(false)}
-              className={`px-2.5 py-1 rounded-md transition-colors ${
-                !simpleMode ? 'bg-[#0F172A] text-white font-semibold' : 'text-[#475569]'
+              className={`px-2.5 py-1.5 transition-colors ${
+                !simpleMode ? 'bg-[#18191B] text-[#FFFFFF] font-semibold' : 'text-[#52555A] hover:bg-[#F4F3EF]'
               }`}
             >
               Clinical Detail
@@ -454,7 +448,7 @@ export const AssessmentReportPage: React.FC = () => {
               soundFx.playClick();
               window.print();
             }}
-            className="btn-ramp-secondary py-1.5 px-3 text-xs font-mono"
+            className="btn-editorial-secondary py-1.5 px-3 text-xs font-mono rounded-[2px]"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>{t('reportPage.printReport')}</span>
@@ -465,7 +459,7 @@ export const AssessmentReportPage: React.FC = () => {
             size="sm"
             onClick={handleExportPdf}
             disabled={isExportingPdf}
-            className="py-1.5 px-3 text-xs font-mono rounded-md text-[#0F172A] border-[#CBD5E1] hover:bg-[#F8FAFC]"
+            className="btn-editorial-secondary py-1.5 px-3 text-xs font-mono rounded-[2px]"
           >
             {isExportingPdf ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -477,23 +471,27 @@ export const AssessmentReportPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Clinical Report Document (Ramp Dossier Style) */}
-      <div className="panel-ramp shadow-ramp-card print:border-none print:shadow-none overflow-hidden">
-        {/* Report Header */}
-        <div className="p-8 sm:p-10 border-b border-[#E2E8F0] bg-[#F8FAFC]">
+      {/* Main Clinical Telemetry Dossier */}
+      <div className="panel-folio border-t-[3px] border-t-[#132826] print:border-none print:shadow-none overflow-hidden">
+        {/* Masthead Header */}
+        <div className="p-6 sm:p-10 border-b border-[#E2E3E0] bg-[#F9F9F7]">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div className="space-y-1.5">
-              <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-md bg-white border border-[#E2E8F0] text-[#0F172A]">
-                  <FileText className="w-5 h-5 text-[#475569]" />
+              <div className="flex items-center gap-3">
+                <div className="p-2 rounded-[2px] bg-[#FFFFFF] border border-[#E2E3E0] text-[#18191B]">
+                  <FileText className="w-5 h-5 text-[#0F766E]" />
                 </div>
-                <h1 className="font-serif text-2xl sm:text-3xl font-normal text-[#0F172A] tracking-tight">
+                <h1 className="font-serif text-2xl sm:text-3xl font-normal text-[#18191B] tracking-tight">
                   {t('reportPage.reportTitle')}
                 </h1>
               </div>
-              <p className="text-xs text-[#475569] font-mono">
-                {t('reportPage.sessionId')} <span className="text-[#0F172A] font-semibold">{assessment.assessment_id}</span> &bull; {t('reportPage.protocolLabel')}{' '}
-                <span className="text-[#0F172A] font-semibold">{assessment.protocol_version || 'ocutrack-protocol-0.1'}</span>
+              <p className="text-xs text-[#52555A] font-mono">
+                {t('reportPage.sessionId')}{' '}
+                <span className="text-[#18191B] font-semibold">{assessment.assessment_id}</span> ·{' '}
+                {t('reportPage.protocolLabel')}{' '}
+                <span className="text-[#18191B] font-semibold">
+                  {assessment.protocol_version || 'ocutrack-protocol-0.1'}
+                </span>
               </p>
             </div>
 
@@ -503,36 +501,44 @@ export const AssessmentReportPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Metadata Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 mt-6 border-t border-[#E2E8F0] text-xs font-mono">
-            <div className="bg-white border border-[#E2E8F0] rounded-lg p-3.5 space-y-1">
-              <span className="text-[#64748B] block text-[10px] uppercase tracking-wider font-semibold">{t('reportPage.pseudonymousId')}</span>
+          {/* 4-Column Hairline Metadata Strip */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 border border-[#E2E3E0] divide-y sm:divide-y-0 sm:divide-x divide-[#E2E3E0] bg-[#FFFFFF] rounded-[2px] mt-6 text-xs font-mono">
+            <div className="p-3.5 space-y-1">
+              <span className="text-[#7A7E85] block text-[10px] uppercase tracking-[0.1em] font-semibold">
+                {t('reportPage.pseudonymousId')}
+              </span>
               <Link
                 to={patientRecordHref}
-                className="font-semibold text-[#0F172A] hover:underline flex items-center gap-1.5 text-sm"
+                className="font-semibold text-[#18191B] hover:underline flex items-center gap-1.5 text-sm"
               >
-                <User className="w-3.5 h-3.5 text-[#475569]" />
+                <User className="w-3.5 h-3.5 text-[#52555A]" />
                 {displayPatientCode}
               </Link>
             </div>
-            <div className="bg-white border border-[#E2E8F0] rounded-lg p-3.5 space-y-1">
-              <span className="text-[#64748B] block text-[10px] uppercase tracking-wider font-semibold">{t('reportPage.capturedTimestamp')}</span>
-              <span className="font-medium text-[#0F172A] flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[#475569]" />
+            <div className="p-3.5 space-y-1">
+              <span className="text-[#7A7E85] block text-[10px] uppercase tracking-[0.1em] font-semibold">
+                {t('reportPage.capturedTimestamp')}
+              </span>
+              <span className="font-medium text-[#18191B] flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 text-[#52555A]" />
                 {formatDate(assessment.assessment_at)}
               </span>
             </div>
-            <div className="bg-white border border-[#E2E8F0] rounded-lg p-3.5 space-y-1">
-              <span className="text-[#64748B] block text-[10px] uppercase tracking-wider font-semibold">{t('reportPage.qualityUsability')}</span>
-              <span className={`font-semibold ${isInsufficientQuality ? 'text-[#B91C1C]' : 'text-[#0F766E]'}`}>
+            <div className="p-3.5 space-y-1">
+              <span className="text-[#7A7E85] block text-[10px] uppercase tracking-[0.1em] font-semibold">
+                {t('reportPage.qualityUsability')}
+              </span>
+              <span className={`font-semibold ${isInsufficientQuality ? 'text-[#A6362F]' : 'text-[#0F766E]'}`}>
                 {assessment.quality?.usable_frame_ratio !== undefined && assessment.quality?.usable_frame_ratio !== null
                   ? t('reportPage.usableSuffix', { pct: (assessment.quality.usable_frame_ratio * 100).toFixed(1) })
                   : t('reportPage.acceptableFallback')}
               </span>
             </div>
-            <div className="bg-white border border-[#E2E8F0] rounded-lg p-3.5 space-y-1">
-              <span className="text-[#64748B] block text-[10px] uppercase tracking-wider font-semibold">{t('reportPage.reviewStatus')}</span>
-              <span className="font-medium text-[#0F172A]">
+            <div className="p-3.5 space-y-1">
+              <span className="text-[#7A7E85] block text-[10px] uppercase tracking-[0.1em] font-semibold">
+                {t('reportPage.reviewStatus')}
+              </span>
+              <span className="font-medium text-[#18191B]">
                 {assessment.review_message ? t('reportPage.reviewed') : t('reportPage.awaitingReview')}
               </span>
             </div>
@@ -540,26 +546,26 @@ export const AssessmentReportPage: React.FC = () => {
         </div>
 
         {/* Report Body */}
-        <div className="p-8 sm:p-10 space-y-8 bg-white">
-          {/* Actionable Incomplete / Pending Session Banner */}
+        <div className="p-6 sm:p-10 space-y-8 bg-[#FFFFFF]">
+          {/* Actionable Incomplete Session Banner */}
           {isIncompleteSession && (
-            <div className="p-5 bg-[#F0F9FF] border border-[#BAE6FD] rounded-xl text-xs text-[#0F172A] space-y-3 font-mono print:hidden">
+            <div className="p-5 bg-[#F4F3EF] border border-[#C8CAC4] border-l-[3px] border-l-[#18191B] rounded-[2px] text-xs text-[#18191B] space-y-3 font-mono print:hidden">
               <div className="flex items-start gap-3">
-                <Video className="w-5 h-5 text-[#0369A1] flex-shrink-0 mt-0.5" />
+                <Video className="w-5 h-5 text-[#18191B] shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <h4 className="font-semibold text-sm uppercase tracking-wider text-[#0369A1]">
+                  <h4 className="font-semibold text-sm uppercase tracking-wider text-[#18191B]">
                     {assessment.status === 'created'
                       ? 'Assessment Capture Pending — No Video Uploaded Yet'
                       : assessment.status === 'failed'
-                      ? 'Analysis Pipeline Did Not Complete'
-                      : 'Recordings Uploaded — Ready for Biometric Analysis'}
+                        ? 'Analysis Pipeline Did Not Complete'
+                        : 'Recordings Uploaded — Ready for Biometric Analysis'}
                   </h4>
-                  <p className="leading-relaxed text-[#334155] font-sans font-normal">
+                  <p className="leading-relaxed text-[#52555A] font-sans">
                     {assessment.status === 'created'
                       ? 'This session was initialized without completing the video recording or calibrated benchmark upload, so biometric curves are not yet populated.'
                       : assessment.status === 'failed'
-                      ? 'The previous analysis run encountered an error. You can retry analysis or record a new capture.'
-                      : 'Uploaded video streams are awaiting analysis extraction.'}
+                        ? 'The previous analysis run encountered an error. You can retry analysis or record a new capture.'
+                        : 'Uploaded video streams are awaiting analysis extraction.'}
                   </p>
                 </div>
               </div>
@@ -569,7 +575,7 @@ export const AssessmentReportPage: React.FC = () => {
                   <Link
                     to={continueCaptureHref}
                     onClick={() => soundFx.playClick()}
-                    className="btn-ramp-primary py-2 px-3.5 text-xs shadow-sm"
+                    className="btn-editorial-primary rounded-[2px]"
                   >
                     <Video className="w-3.5 h-3.5" />
                     <span>Capture / Upload Video Now</span>
@@ -583,7 +589,7 @@ export const AssessmentReportPage: React.FC = () => {
                     type="button"
                     onClick={handleRunAnalysisNow}
                     disabled={isTriggeringAnalysis}
-                    className="btn-ramp-primary py-2 px-3.5 text-xs shadow-sm"
+                    className="btn-editorial-primary rounded-[2px]"
                   >
                     {isTriggeringAnalysis ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -597,7 +603,7 @@ export const AssessmentReportPage: React.FC = () => {
                   <Link
                     to={`/assessments/${latestCompletedVisit.assessment_id}/report`}
                     onClick={() => soundFx.playClick()}
-                    className="btn-ramp-secondary py-2 px-3.5 text-xs"
+                    className="btn-editorial-secondary rounded-[2px]"
                   >
                     <FileText className="w-3.5 h-3.5" />
                     <span>View Latest Completed Report</span>
@@ -607,56 +613,54 @@ export const AssessmentReportPage: React.FC = () => {
             </div>
           )}
 
-          {/* Plain-Language Patient Situation & Suggested Next Steps */}
-          <div className={`p-6 rounded-xl border space-y-4 ${summaryPalette.box}`}>
-            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-              <div className="flex items-start gap-3">
-                <div className={`p-2 rounded-lg bg-white border border-black/5 shrink-0 ${summaryPalette.iconColor}`}>
-                  {patientSummary.level === 'typical' ? (
-                    <CheckCircle2 className="w-5 h-5" />
-                  ) : patientSummary.level === 'attention' ? (
-                    <AlertTriangle className="w-5 h-5" />
-                  ) : (
-                    <ShieldAlert className="w-5 h-5" />
-                  )}
+          {/* Plain-Language Patient Situation Summary */}
+          <div className={`p-6 rounded-[2px] border space-y-4 ${summaryPalette.box}`}>
+            <div className="flex items-start gap-3">
+              <div className={`p-2 rounded-[2px] bg-[#FFFFFF] border border-[#E2E3E0] shrink-0 ${summaryPalette.iconColor}`}>
+                {patientSummary.level === 'typical' ? (
+                  <CheckCircle2 className="w-5 h-5" />
+                ) : patientSummary.level === 'attention' ? (
+                  <AlertTriangle className="w-5 h-5" />
+                ) : (
+                  <ShieldAlert className="w-5 h-5" />
+                )}
+              </div>
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] font-semibold text-[#52555A] flex items-center gap-1">
+                    <Sparkles className="w-3 h-3" />
+                    Plain-Language Patient Summary
+                  </span>
+                  <span className={`px-2 py-0.5 rounded-[2px] text-[10px] font-mono uppercase tracking-wider font-semibold border ${summaryPalette.badge}`}>
+                    {patientSummary.badgeText}
+                  </span>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-wider font-semibold text-[#475569] flex items-center gap-1">
-                      <Sparkles className="w-3 h-3" />
-                      Plain-Language Patient Summary
-                    </span>
-                    <span className={`px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold border ${summaryPalette.badge}`}>
-                      {patientSummary.badgeText}
-                    </span>
-                  </div>
-                  <h2 className="font-serif text-xl sm:text-2xl text-[#0F172A] font-normal">
-                    {patientSummary.headline}
-                  </h2>
-                  <p className="text-xs sm:text-sm text-[#475569] font-sans leading-relaxed">
-                    {patientSummary.summaryText}
-                  </p>
-                </div>
+                <h2 className="font-serif text-xl sm:text-2xl text-[#18191B] font-normal">
+                  {patientSummary.headline}
+                </h2>
+                <p className="text-xs sm:text-sm text-[#52555A] font-sans leading-relaxed">
+                  {patientSummary.summaryText}
+                </p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-              <div className="bg-white/90 border border-black/5 rounded-lg p-4 space-y-2">
-                <h3 className="font-mono text-[11px] uppercase tracking-wider font-semibold text-[#0F172A]">
+            <div className="grid grid-cols-1 md:grid-cols-2 border border-[#E2E3E0] divide-y md:divide-y-0 md:divide-x divide-[#E2E3E0] bg-[#FFFFFF] rounded-[2px]">
+              <div className="p-4 space-y-2">
+                <h3 className="font-mono text-[10px] uppercase tracking-[0.12em] font-semibold text-[#18191B]">
                   What We Observed
                 </h3>
-                <ul className="space-y-1.5 text-xs font-sans text-[#334155]">
+                <ul className="space-y-1.5 text-xs font-sans text-[#52555A]">
                   {patientSummary.highlights.map((h, i) => (
                     <li key={i} className="flex items-start gap-2">
                       <span
-                        className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${
+                        className={`mt-1.5 w-1.5 h-1.5 rounded-[1px] shrink-0 ${
                           h.tone === 'good'
                             ? 'bg-[#0F766E]'
                             : h.tone === 'warn'
-                            ? 'bg-[#D97706]'
-                            : h.tone === 'alert'
-                            ? 'bg-[#B91C1C]'
-                            : 'bg-[#64748B]'
+                              ? 'bg-[#B45309]'
+                              : h.tone === 'alert'
+                                ? 'bg-[#A6362F]'
+                                : 'bg-[#7A7E85]'
                         }`}
                       />
                       <span>{h.text}</span>
@@ -665,12 +669,12 @@ export const AssessmentReportPage: React.FC = () => {
                 </ul>
               </div>
 
-              <div className="bg-white/90 border border-black/5 rounded-lg p-4 space-y-2">
-                <h3 className="font-mono text-[11px] uppercase tracking-wider font-semibold text-[#0F172A] flex items-center gap-1.5">
+              <div className="p-4 space-y-2">
+                <h3 className="font-mono text-[10px] uppercase tracking-[0.12em] font-semibold text-[#18191B] flex items-center gap-1.5">
                   <ClipboardCheck className="w-3.5 h-3.5 text-[#0F766E]" />
                   Suggested Next Steps for Patient
                 </h3>
-                <ol className="list-decimal list-inside space-y-1.5 text-xs font-sans text-[#334155]">
+                <ol className="list-decimal list-inside space-y-1.5 text-xs font-sans text-[#52555A]">
                   {patientSummary.recommendations.map((rec, i) => (
                     <li key={i} className="leading-relaxed">{rec}</li>
                   ))}
@@ -678,29 +682,29 @@ export const AssessmentReportPage: React.FC = () => {
               </div>
             </div>
 
-            <p className="text-[11px] font-mono text-[#64748B]">{patientSummary.disclaimerNote}</p>
+            <p className="text-[11px] font-mono text-[#7A7E85]">{patientSummary.disclaimerNote}</p>
           </div>
 
-          {/* Prominent Quality Warning if insufficient */}
+          {/* Insufficient Quality Alert */}
           {isInsufficientQuality && (
-            <div className="p-5 bg-[#FEF2F2] border border-[#FECACA] rounded-xl text-xs text-[#0F172A] space-y-3 font-mono">
+            <div className="p-5 bg-[#FEF2F2] border border-[#FECACA] border-l-[3px] border-l-[#A6362F] rounded-[2px] text-xs text-[#18191B] space-y-3 font-mono">
               <div className="flex items-start gap-3">
-                <ShieldAlert className="w-5 h-5 text-[#B91C1C] flex-shrink-0 mt-0.5" />
+                <ShieldAlert className="w-5 h-5 text-[#A6362F] shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <h4 className="font-semibold text-sm uppercase tracking-wider text-[#B91C1C]">
+                  <h4 className="font-semibold text-sm uppercase tracking-wider text-[#A6362F]">
                     {t('reportPage.insufficientTitle')}
                   </h4>
-                  <p className="leading-relaxed text-[#475569] font-sans font-normal">
+                  <p className="leading-relaxed text-[#52555A] font-sans">
                     {t('reportPage.insufficientDesc')}
                   </p>
                 </div>
               </div>
               {Array.isArray(dict.reportPage.ruralTips) && dict.reportPage.ruralTips.length > 0 && (
-                <div className="bg-white/90 border border-[#FECACA] rounded-lg p-3.5 space-y-1.5 font-sans">
-                  <h5 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0F172A]">
+                <div className="bg-[#FFFFFF] border border-[#FECACA] rounded-[2px] p-3.5 space-y-1.5 font-sans">
+                  <h5 className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#18191B]">
                     {t('reportPage.ruralTipsTitle')}
                   </h5>
-                  <ul className="list-disc list-inside space-y-1 text-[#475569] text-[11px] leading-relaxed">
+                  <ul className="list-disc list-inside space-y-1 text-[#52555A] text-[11px] leading-relaxed">
                     {dict.reportPage.ruralTips.map((tip, idx) => (
                       <li key={idx}>{tip}</li>
                     ))}
@@ -711,7 +715,7 @@ export const AssessmentReportPage: React.FC = () => {
                 <Link
                   to={`/assessments/new?patientId=${assessment.patient_id}`}
                   onClick={() => soundFx.playClick()}
-                  className="btn-ramp-primary py-2 px-3.5 text-xs shadow-sm"
+                  className="btn-editorial-primary rounded-[2px]"
                 >
                   <RotateCcw className="w-3 h-3" />
                   <span>{t('reportPage.repeatAssessment')}</span>
@@ -721,21 +725,21 @@ export const AssessmentReportPage: React.FC = () => {
           )}
 
           {assessment.review_message && (
-            <div className="p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs space-y-1 font-mono">
-              <span className="font-semibold block uppercase tracking-wider text-[#0F172A]">
+            <div className="p-4 bg-[#F9F9F7] border border-[#E2E3E0] rounded-[2px] text-xs space-y-1 font-mono">
+              <span className="font-semibold block uppercase tracking-[0.12em] text-[#18191B]">
                 {t('reportPage.automatedFinding')}
               </span>
-              <p className="leading-relaxed text-[#475569] font-sans font-normal">{assessment.review_message}</p>
+              <p className="leading-relaxed text-[#52555A] font-sans">{assessment.review_message}</p>
             </div>
           )}
 
           {assessment.warnings && assessment.warnings.length > 0 && (
-            <div className="p-4 bg-[#FFFBEB] border border-[#FDE68A] rounded-xl text-xs text-[#B45309] space-y-1 font-mono">
+            <div className="p-4 bg-[#FFFBEB] border border-[#FDE68A] border-l-[3px] border-l-[#B45309] rounded-[2px] text-xs text-[#B45309] space-y-1 font-mono">
               <div className="flex items-center gap-1.5 font-semibold">
                 <AlertTriangle className="w-4 h-4 text-[#B45309]" />
                 <span>{t('reportPage.qualityFlags')}</span>
               </div>
-              <ul className="list-disc list-inside space-y-0.5 text-[#475569] font-sans">
+              <ul className="list-disc list-inside space-y-0.5 text-[#52555A] font-sans">
                 {assessment.warnings.map((w, i) => (
                   <li key={i}>{w}</li>
                 ))}
@@ -743,21 +747,21 @@ export const AssessmentReportPage: React.FC = () => {
             </div>
           )}
 
-          {/* Section 1: Extracted Pupil Light Reflex Measurements */}
+          {/* Section 01: Pupil Light Reflex Measurements */}
           <div className="space-y-4 pt-2">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-3 border-b border-[#E2E8F0]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-3 border-b border-[#E2E3E0]">
               <div className="flex items-center gap-2">
-                <Eye className="w-4 h-4 text-[#0F172A]" />
-                <h3 className="text-xs font-mono uppercase tracking-wider text-[#0F172A] font-semibold">
+                <span className="font-serif italic text-base text-[#A6362F]">01.</span>
+                <Eye className="w-4 h-4 text-[#18191B]" />
+                <h3 className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#18191B] font-semibold">
                   {t('reportPage.section1Title')}
                 </h3>
               </div>
-              <span className="text-xs font-sans text-[#475569]">
+              <span className="text-xs font-sans text-[#52555A]">
                 How quickly and clearly the pupil shrinks when light flashes
               </span>
             </div>
 
-            {/* Feature Values Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs font-mono">
               {Object.keys(pupilFeatures).length > 0 ? (
                 Object.entries(pupilFeatures).map(([key, item]) => {
@@ -766,70 +770,69 @@ export const AssessmentReportPage: React.FC = () => {
                     simpleMode && item.unit === 'px_or_normalized'
                       ? 'px'
                       : simpleMode && item.unit === 'px_or_normalized per second'
-                      ? 'px/s'
-                      : item.unit;
+                        ? 'px/s'
+                        : item.unit;
 
                   return (
-                    <div key={key} className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-4 space-y-1.5">
+                    <div key={key} className="bg-[#F9F9F7] border border-[#E2E3E0] rounded-[2px] p-4 space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[#0F172A] font-sans font-semibold text-xs">
+                        <span className="text-[#18191B] font-sans font-semibold text-xs">
                           {interp.plainLabel}
                         </span>
                         {!isInsufficientQuality && (
-                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold border ${toneBadgeClasses(interp.tone)}`}>
+                          <span className={`px-2 py-0.5 rounded-[2px] text-[10px] font-mono uppercase tracking-wider font-semibold border ${toneBadgeClasses(interp.tone)}`}>
                             {interp.statusLabel}
                           </span>
                         )}
                       </div>
-                      <span className="text-[#64748B] block truncate text-[10px] uppercase tracking-wider font-medium">
+                      <span className="text-[#7A7E85] block truncate text-[10px] uppercase tracking-wider">
                         {item.label || key}
                       </span>
                       <div className="flex items-baseline gap-1.5 pt-0.5">
-                        <span className="text-xl font-semibold text-[#0F172A] font-mono">
+                        <span className="font-serif text-2xl font-normal text-[#18191B]">
                           {isInsufficientQuality
                             ? t('reportPage.unvalidated')
                             : item.value !== null
-                            ? item.value
-                            : t('reportPage.notAvailable')}
+                              ? item.value
+                              : t('reportPage.notAvailable')}
                         </span>
-                        <span className="text-[11px] text-[#475569] font-mono">
+                        <span className="text-[11px] text-[#52555A] font-mono">
                           {isInsufficientQuality ? t('reportPage.repeatTest') : displayUnit}
                         </span>
                       </div>
-                      <p className="text-[11px] text-[#475569] font-sans font-normal leading-snug">
+                      <p className="text-[11px] text-[#52555A] font-sans leading-snug">
                         {interp.plainMeaning}
                       </p>
                     </div>
                   );
                 })
               ) : (
-                <div className="col-span-full p-4 bg-[#F8FAFC] rounded-lg border border-[#E2E8F0] text-[#475569] text-xs font-mono">
+                <div className="col-span-full p-4 bg-[#F9F9F7] rounded-[2px] border border-[#E2E3E0] text-[#52555A] text-xs font-mono">
                   {t('reportPage.pupilPending')}
                 </div>
               )}
             </div>
 
-            {/* Pupil Diameter vs Time Chart */}
             <div className="pt-2">
               <PupilCurveChart series={assessment.pupil?.series} unit={pupilUnit} />
             </div>
           </div>
 
-          {/* Section 2: Smooth Pursuit Kinematics */}
-          <div className="space-y-4 pt-6 border-t border-[#E2E8F0]">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-3 border-b border-[#E2E8F0]">
+          {/* Section 02: Smooth Pursuit Kinematics */}
+          <div className="space-y-4 pt-6 border-t border-[#E2E3E0]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-3 border-b border-[#E2E3E0]">
               <div className="flex items-center gap-2">
-                <Crosshair className="w-4 h-4 text-[#0F172A]" />
-                <h3 className="text-xs font-mono uppercase tracking-wider text-[#0F172A] font-semibold">
+                <span className="font-serif italic text-base text-[#A6362F]">02.</span>
+                <Crosshair className="w-4 h-4 text-[#18191B]" />
+                <h3 className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#18191B] font-semibold">
                   {t('reportPage.section2Title')}
                 </h3>
               </div>
-              <span className="text-xs font-sans text-[#475569]">
+              <span className="text-xs font-sans text-[#52555A]">
                 How smoothly the eyes follow a moving dot across the screen
               </span>
             </div>
 
-            {/* Pursuit Feature Values */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
               {Object.keys(pursuitFeatures).length > 0 ? (
                 Object.entries(pursuitFeatures).map(([key, item]) => {
@@ -841,10 +844,10 @@ export const AssessmentReportPage: React.FC = () => {
                     (key === 'tracking_continuity' || key === 'mean_tracking_error')
                       ? `${Math.round(item.value * 100)}`
                       : isInsufficientQuality
-                      ? t('reportPage.unvalidated')
-                      : item.value !== null
-                      ? item.value
-                      : t('reportPage.notAvailable');
+                        ? t('reportPage.unvalidated')
+                        : item.value !== null
+                          ? item.value
+                          : t('reportPage.notAvailable');
                   const displayUnit =
                     simpleMode &&
                     !isInsufficientQuality &&
@@ -852,70 +855,69 @@ export const AssessmentReportPage: React.FC = () => {
                     (key === 'tracking_continuity' || key === 'mean_tracking_error')
                       ? '%'
                       : isInsufficientQuality
-                      ? t('reportPage.repeatTest')
-                      : item.unit || t('reportPage.ratioUnit');
+                        ? t('reportPage.repeatTest')
+                        : item.unit || t('reportPage.ratioUnit');
 
                   return (
-                    <div key={key} className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-4 space-y-1.5">
+                    <div key={key} className="bg-[#F9F9F7] border border-[#E2E3E0] rounded-[2px] p-4 space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[#0F172A] font-sans font-semibold text-xs">
+                        <span className="text-[#18191B] font-sans font-semibold text-xs">
                           {interp.plainLabel}
                         </span>
                         {!isInsufficientQuality && (
-                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold border ${toneBadgeClasses(interp.tone)}`}>
+                          <span className={`px-2 py-0.5 rounded-[2px] text-[10px] font-mono uppercase tracking-wider font-semibold border ${toneBadgeClasses(interp.tone)}`}>
                             {interp.statusLabel}
                           </span>
                         )}
                       </div>
-                      <span className="text-[#64748B] block truncate text-[10px] uppercase tracking-wider font-medium">
+                      <span className="text-[#7A7E85] block truncate text-[10px] uppercase tracking-wider">
                         {item.label || key}
                       </span>
                       <div className="flex items-baseline gap-1.5 pt-0.5">
-                        <span className="text-xl font-semibold text-[#0F172A] font-mono">
+                        <span className="font-serif text-2xl font-normal text-[#18191B]">
                           {displayValue}
                         </span>
-                        <span className="text-[11px] text-[#475569] font-mono">
+                        <span className="text-[11px] text-[#52555A] font-mono">
                           {displayUnit}
                         </span>
                       </div>
-                      <p className="text-[11px] text-[#475569] font-sans font-normal leading-snug">
+                      <p className="text-[11px] text-[#52555A] font-sans leading-snug">
                         {interp.plainMeaning}
                       </p>
                     </div>
                   );
                 })
               ) : (
-                <div className="col-span-full p-4 bg-[#F8FAFC] rounded-lg border border-[#E2E8F0] text-[#475569] text-xs font-mono">
+                <div className="col-span-full p-4 bg-[#F9F9F7] rounded-[2px] border border-[#E2E3E0] text-[#52555A] text-xs font-mono">
                   {t('reportPage.pursuitPending')}
                 </div>
               )}
             </div>
 
-            {/* Pursuit Tracking Chart */}
             <div className="pt-2">
               <SmoothPursuitChart series={assessment.pursuit?.series} />
             </div>
           </div>
 
-          {/* Section 3: Longitudinal Baseline Comparison */}
-          <div className="space-y-4 pt-6 border-t border-[#E2E8F0]">
-            <div className="flex items-center gap-2 pb-3 border-b border-[#E2E8F0]">
-              <Activity className="w-4 h-4 text-[#0F172A]" />
-              <h3 className="text-xs font-mono uppercase tracking-wider text-[#0F172A] font-semibold">
+          {/* Section 03: Longitudinal Baseline Comparison */}
+          <div className="space-y-4 pt-6 border-t border-[#E2E3E0]">
+            <div className="flex items-center gap-2 pb-3 border-b border-[#E2E3E0]">
+              <span className="font-serif italic text-base text-[#A6362F]">03.</span>
+              <Activity className="w-4 h-4 text-[#18191B]" />
+              <h3 className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#18191B] font-semibold">
                 {t('reportPage.section3Title')}
               </h3>
             </div>
 
-            <div className="pt-2">
-              <BaselineComparisonView comparison={assessment.longitudinal_comparison} />
-            </div>
+            <BaselineComparisonView comparison={assessment.longitudinal_comparison} />
           </div>
 
-          {/* Section 4: Experimental Temporal Convolutional Network (TCN) */}
-          <div className="space-y-3 pt-6 border-t border-[#E2E8F0]">
-            <div className="flex items-center gap-2 pb-3 border-b border-[#E2E8F0]">
-              <Cpu className="w-4 h-4 text-[#0F172A]" />
-              <h3 className="text-xs font-mono uppercase tracking-wider text-[#0F172A] font-semibold">
+          {/* Section 04: Experimental Temporal Convolutional Network */}
+          <div className="space-y-4 pt-6 border-t border-[#E2E3E0]">
+            <div className="flex items-center gap-2 pb-3 border-b border-[#E2E3E0]">
+              <span className="font-serif italic text-base text-[#A6362F]">04.</span>
+              <Cpu className="w-4 h-4 text-[#18191B]" />
+              <h3 className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#18191B] font-semibold">
                 {t('reportPage.section4Title')}
               </h3>
             </div>
@@ -929,48 +931,43 @@ export const AssessmentReportPage: React.FC = () => {
             />
           </div>
 
-          {/* Highlighted Patient Next Steps & Action Plan (Below the 4 Assessment Sections) */}
+          {/* Highlighted Patient Next Steps & Action Plan */}
           <section
             aria-label={dict.reportPage.patientNextSteps.sectionLabel}
             data-testid="patient-next-steps"
-            className={`rounded-xl p-6 sm:p-7 space-y-5 shadow-sm transition-all ${guidanceTheme.containerClass}`}
+            className={`rounded-[2px] p-6 sm:p-7 space-y-5 ${guidanceTheme.containerClass}`}
           >
-            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-              <div className="flex items-start gap-3.5">
-                <div className={`p-2.5 rounded-lg border shrink-0 ${guidanceTheme.iconBoxClass}`}>
-                  <GuidanceIcon className="w-5 h-5" aria-hidden="true" />
+            <div className="flex items-start gap-3.5">
+              <div className={`p-2.5 rounded-[2px] border shrink-0 ${guidanceTheme.iconBoxClass}`}>
+                <GuidanceIcon className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.14em] font-semibold text-[#52555A]">
+                    {dict.reportPage.patientNextSteps.sectionLabel}
+                  </span>
+                  <span className={`inline-flex items-center px-2.5 py-0.5 rounded-[2px] text-[10px] font-mono font-semibold uppercase tracking-wider ${guidanceTheme.badgeClass}`}>
+                    {guidanceCopy.badge}
+                  </span>
                 </div>
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[10px] font-mono uppercase tracking-widest font-semibold text-[#475569]">
-                      {dict.reportPage.patientNextSteps.sectionLabel}
-                    </span>
-                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider ${guidanceTheme.badgeClass}`}>
-                      {guidanceCopy.badge}
-                    </span>
-                  </div>
-                  <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#0F172A] tracking-tight">
-                    {guidanceCopy.title}
-                  </h3>
-                  <p className="text-sm text-[#334155] leading-relaxed font-sans">
-                    {guidanceCopy.summary}
-                  </p>
-                </div>
+                <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#18191B] tracking-tight">
+                  {guidanceCopy.title}
+                </h3>
+                <p className="text-sm text-[#52555A] leading-relaxed font-sans">
+                  {guidanceCopy.summary}
+                </p>
               </div>
             </div>
 
-            <ol className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+            <ol className="grid grid-cols-1 md:grid-cols-3 border border-[#E2E3E0] divide-y md:divide-y-0 md:divide-x divide-[#E2E3E0] bg-[#FFFFFF] rounded-[2px]">
               {guidanceCopy.steps.map((step, idx) => (
-                <li
-                  key={idx}
-                  className="bg-white/90 border border-[#E2E8F0] rounded-lg p-4 flex items-start gap-3 shadow-xs"
-                >
+                <li key={idx} className="p-4 flex items-start gap-3">
                   <span
-                    className={`w-6 h-6 rounded-md border flex items-center justify-center font-mono text-xs font-bold shrink-0 ${guidanceTheme.stepNumClass}`}
+                    className={`w-6 h-6 rounded-[2px] border flex items-center justify-center font-mono text-xs font-semibold shrink-0 ${guidanceTheme.stepNumClass}`}
                   >
                     {idx + 1}
                   </span>
-                  <span className="text-xs text-[#0F172A] leading-relaxed font-sans font-medium">
+                  <span className="text-xs text-[#18191B] leading-relaxed font-sans font-medium">
                     {step}
                   </span>
                 </li>
@@ -981,7 +978,7 @@ export const AssessmentReportPage: React.FC = () => {
               <Link
                 to={primaryHref}
                 onClick={() => soundFx.playClick()}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-mono font-semibold shadow-xs transition-colors ${guidanceTheme.ctaClass}`}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-[2px] text-[11px] font-mono uppercase tracking-[0.1em] font-semibold transition-colors ${guidanceTheme.ctaClass}`}
               >
                 <span>{guidanceCopy.ctaLabel}</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -990,7 +987,7 @@ export const AssessmentReportPage: React.FC = () => {
                 <Link
                   to={patientRecordHref}
                   onClick={() => soundFx.playClick()}
-                  className="btn-ramp-secondary py-2 px-3.5 text-xs font-mono"
+                  className="btn-editorial-secondary rounded-[2px]"
                 >
                   <span>{guidanceCopy.secondaryCtaLabel}</span>
                 </Link>
@@ -998,14 +995,16 @@ export const AssessmentReportPage: React.FC = () => {
             </div>
           </section>
 
-          {/* Regulatory Disclaimer Banner at bottom of report */}
-          <div className="mt-8 pt-6 border-t border-[#E2E8F0] bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-5 flex items-start gap-3.5 text-xs text-[#475569] leading-relaxed font-sans">
-            <div className="p-2 rounded-md bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A] shrink-0">
+          {/* Regulatory Disclaimer Banner */}
+          <div className="mt-8 bg-[#F9F9F7] border border-[#E2E3E0] border-l-[3px] border-l-[#B45309] rounded-[2px] p-5 flex items-start gap-3.5 text-xs text-[#52555A] leading-relaxed font-sans">
+            <div className="p-2 rounded-[2px] bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A] shrink-0">
               <ShieldAlert className="w-4 h-4" />
             </div>
             <div className="space-y-0.5">
-              <p className="font-semibold uppercase tracking-wider font-mono text-[#0F172A] text-[11px]">{t('reportPage.regulatoryNoticeTitle')}</p>
-              <p className="text-[#475569] font-normal">{t('common.disclaimer', NON_DIAGNOSTIC_DISCLAIMER)}</p>
+              <p className="font-semibold uppercase tracking-[0.12em] font-mono text-[#18191B] text-[11px]">
+                {t('reportPage.regulatoryNoticeTitle')}
+              </p>
+              <p className="text-[#52555A]">{t('common.disclaimer', NON_DIAGNOSTIC_DISCLAIMER)}</p>
             </div>
           </div>
         </div>
@@ -1046,3 +1045,5 @@ export const AssessmentReportPage: React.FC = () => {
     </div>
   );
 };
+
+export default AssessmentReportPage;

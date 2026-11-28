@@ -10,7 +10,6 @@ export const HelloMondayHero: React.FC = () => {
   const [ambientLux, setAmbientLux] = useState<number>(0.35); // 0 (dark) to 1 (bright)
   const [isFlashing, setIsFlashing] = useState<boolean>(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [panelTilt, setPanelTilt] = useState({ rx: 0, ry: 0 });
   const [isHoveringCanvas, setIsHoveringCanvas] = useState<boolean>(false);
 
   const heroSectionRef = useRef<HTMLElement>(null);
@@ -30,7 +29,7 @@ export const HelloMondayHero: React.FC = () => {
     }, 1200);
   };
 
-  // IntersectionObserver to pause RAF when Hero is scrolled out of view (Zero Scroll Lag)
+  // Pause RAF when hero exits viewport
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.IntersectionObserver !== 'function') return;
     const section = heroSectionRef.current;
@@ -47,7 +46,7 @@ export const HelloMondayHero: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Interactive Living Iris Canvas with 60/120 FPS throttling
+  // Precision Living Iris Canvas
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -75,78 +74,90 @@ export const HelloMondayHero: React.FC = () => {
         const displayH = canvas.offsetHeight;
         ctx.clearRect(0, 0, displayW, displayH);
 
-        // Smooth radius transition
+        // Subtle calibrated grid background inside optical chamber
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+        ctx.lineWidth = 1;
+        const step = 32;
+        for (let gx = step; gx < displayW; gx += step) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, displayH);
+          ctx.stroke();
+        }
+        for (let gy = step; gy < displayH; gy += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(displayW, gy);
+          ctx.stroke();
+        }
+
         currentRadius += (targetRadius - currentRadius) * 0.12;
-        angle += 0.015;
+        angle += 0.012;
 
-        const centerX = displayW / 2 + mousePos.x * 14;
-        const centerY = displayH / 2 + mousePos.y * 12;
+        const centerX = displayW / 2 + mousePos.x * 12;
+        const centerY = displayH / 2 + mousePos.y * 10;
 
-        // Outer Iris Ring (11.7mm Anthropometric Ruler Representation)
-        const irisRadius = Math.min(displayW, displayH) * 0.32;
+        // Outer Iris Ring (11.7mm Anthropometric Calibration Reference)
+        const irisRadius = Math.min(displayW, displayH) * 0.31;
         const irisGrad = ctx.createRadialGradient(centerX, centerY, currentRadius, centerX, centerY, irisRadius);
-        irisGrad.addColorStop(0, '#0F172A');
-        irisGrad.addColorStop(0.5, '#1E293B');
-        irisGrad.addColorStop(0.9, '#334155');
-        irisGrad.addColorStop(1, '#475569');
+        irisGrad.addColorStop(0, '#091413');
+        irisGrad.addColorStop(0.55, '#162C2A');
+        irisGrad.addColorStop(0.9, '#244542');
+        irisGrad.addColorStop(1, '#37615D');
 
         ctx.fillStyle = irisGrad;
         ctx.beginPath();
         ctx.arc(centerX, centerY, irisRadius, 0, Math.PI * 2);
         ctx.fill();
 
-        // Dynamic Iris Crypts & Radial Fibers
+        // Radial iris fibers
         const fibers = 36;
         for (let i = 0; i < fibers; i++) {
-          const rad = (i / fibers) * Math.PI * 2 + angle * (i % 2 === 0 ? 0.2 : -0.15);
+          const rad = (i / fibers) * Math.PI * 2 + angle * (i % 2 === 0 ? 0.16 : -0.12);
           const x1 = centerX + Math.cos(rad) * (currentRadius + 3);
           const y1 = centerY + Math.sin(rad) * (currentRadius + 3);
           const x2 = centerX + Math.cos(rad) * (irisRadius - 3);
           const y2 = centerY + Math.sin(rad) * (irisRadius - 3);
 
-          ctx.strokeStyle = i % 4 === 0 ? 'rgba(15, 118, 110, 0.7)' : 'rgba(255, 255, 255, 0.18)';
-          ctx.lineWidth = i % 2 === 0 ? 1.2 : 0.6;
+          ctx.strokeStyle = i % 4 === 0 ? 'rgba(13, 148, 136, 0.55)' : 'rgba(242, 244, 239, 0.14)';
+          ctx.lineWidth = i % 2 === 0 ? 1.1 : 0.6;
           ctx.beginPath();
           ctx.moveTo(x1, y1);
           ctx.lineTo(x2, y2);
           ctx.stroke();
         }
 
-        // Constricted or Dilated Dark Pupil Void
-        ctx.fillStyle = '#020617';
+        // Pupil aperture
+        ctx.fillStyle = '#050908';
         ctx.beginPath();
         ctx.arc(centerX, centerY, currentRadius, 0, Math.PI * 2);
         ctx.fill();
 
-        // Specular Cornea Highlight
+        // Specular corneal highlight
         ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
         ctx.beginPath();
-        ctx.arc(centerX - currentRadius * 0.35, centerY - currentRadius * 0.35, currentRadius * 0.2, 0, Math.PI * 2);
+        ctx.arc(centerX - currentRadius * 0.35, centerY - currentRadius * 0.35, currentRadius * 0.18, 0, Math.PI * 2);
         ctx.fill();
 
-        // Precision Caliper Crosshairs (Clinical Instrumentation Reticle)
-        ctx.strokeStyle = isHoveringCanvas ? 'rgba(15, 118, 110, 0.9)' : 'rgba(15, 118, 110, 0.5)';
+        // Precision caliper reticle
+        ctx.strokeStyle = isHoveringCanvas ? 'rgba(13, 148, 136, 0.95)' : 'rgba(13, 148, 136, 0.55)';
         ctx.lineWidth = 1;
         ctx.setLineDash([3, 3]);
         ctx.beginPath();
-        ctx.arc(centerX, centerY, irisRadius + 8, 0, Math.PI * 2);
+        ctx.arc(centerX, centerY, irisRadius + 10, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Horizontal caliper tick marks
+        // Cardinal caliper ticks
         ctx.setLineDash([]);
         ctx.beginPath();
-        ctx.moveTo(centerX - irisRadius - 14, centerY);
-        ctx.lineTo(centerX - irisRadius - 2, centerY);
-        ctx.moveTo(centerX + irisRadius + 2, centerY);
-        ctx.lineTo(centerX + irisRadius + 14, centerY);
-        ctx.stroke();
-
-        // Vertical caliper tick marks
-        ctx.beginPath();
-        ctx.moveTo(centerX, centerY - irisRadius - 14);
-        ctx.lineTo(centerX, centerY - irisRadius - 2);
-        ctx.moveTo(centerX, centerY + irisRadius + 2);
-        ctx.lineTo(centerX, centerY + irisRadius + 14);
+        ctx.moveTo(centerX - irisRadius - 18, centerY);
+        ctx.lineTo(centerX - irisRadius - 4, centerY);
+        ctx.moveTo(centerX + irisRadius + 4, centerY);
+        ctx.lineTo(centerX + irisRadius + 18, centerY);
+        ctx.moveTo(centerX, centerY - irisRadius - 18);
+        ctx.lineTo(centerX, centerY - irisRadius - 4);
+        ctx.moveTo(centerX, centerY + irisRadius + 4);
+        ctx.lineTo(centerX, centerY + irisRadius + 18);
         ctx.stroke();
       }
 
@@ -161,169 +172,200 @@ export const HelloMondayHero: React.FC = () => {
     };
   }, [ambientLux, isFlashing, mousePos, isHoveringCanvas]);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleCanvasMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
     setMousePos({ x, y });
-    setPanelTilt({ rx: -y * 3, ry: x * 4 });
   };
 
-  const handleMouseLeave = () => {
+  const handleCanvasMouseLeave = () => {
     setMousePos({ x: 0, y: 0 });
-    setPanelTilt({ rx: 0, ry: 0 });
     setIsHoveringCanvas(false);
   };
 
   return (
     <section
       ref={heroSectionRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="relative min-h-[84vh] flex items-center bg-slate-50 text-[#0F172A] border-b border-slate-200 py-16 lg:py-24 overflow-hidden"
+      className="relative bg-[#F9F9F7] text-[#18191B] border-b border-[#E2E3E0] py-14 sm:py-18 lg:py-24 overflow-hidden"
     >
-      <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div className="max-w-[1380px] w-full mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start lg:items-center">
 
-          {/* Left Column: Direct, Product-Focused Editorial Typography & Action */}
+          {/* Left Column: GoShuin-Inspired Editorial Title Spread */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 space-y-6"
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 space-y-7"
           >
-
-            {/* Structured Status Badge (Rectangular, NO Pill) */}
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] font-mono font-medium bg-white text-[#0F172A] border border-slate-200 shadow-xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E]" />
+            {/* Architectural Protocol Eyebrow Strip */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pb-4 border-b border-[#E2E3E0]">
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] font-semibold text-[#A6362F]">
+                <span className="w-1.5 h-1.5 bg-[#A6362F] rounded-[1px]" />
                 {t('hero.badgeProtocol', { version: PROTOCOL_VERSION })}
               </span>
-              <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono text-[#0F766E] font-medium bg-[#F0FDF4] px-2 py-0.5 rounded border border-[#BBF7D0]">
+              <span className="hidden sm:inline text-[#C8CAC4]">/</span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#0F766E] font-medium">
                 {t('hero.badgeIris')}
               </span>
             </div>
 
-            {/* Clear, Product-Focused Headline */}
-            <h1 className="font-mono text-4xl sm:text-5xl lg:text-[52px] font-bold leading-[1.12] tracking-tight text-[#0F172A]">
-              {t('hero.title', 'Quantitative Ocular Telemetry and Involuntary Reflex Screening')}
-            </h1>
+            {/* Expressive Serif Display Title */}
+            <div className="space-y-4">
+              <h1 className="font-serif text-[38px] sm:text-[50px] lg:text-[58px] font-normal leading-[1.06] tracking-[-0.02em] text-[#18191B]">
+                {t('hero.title', 'Quantitative Ocular Telemetry and Involuntary Reflex Screening')}
+              </h1>
 
-            {/* Product-Focused Sub-headline */}
-            <p className="font-sans text-base sm:text-lg leading-relaxed text-[#475569] font-normal max-w-2xl">
-              {t('hero.subtitle', 'A hardware-agnostic clinical screening platform measuring autonomic pupillary constriction latency and cerebellar smooth pursuit gain through standard consumer optical sensors.')}
-            </p>
+              <p className="font-sans text-[15px] sm:text-[17px] leading-[1.7] text-[#52555A] font-normal max-w-[60ch]">
+                {t('hero.subtitle', 'A hardware-agnostic clinical screening platform measuring autonomic pupillary constriction latency and cerebellar smooth pursuit gain through standard consumer optical sensors.')}
+              </p>
+            </div>
 
-            {/* Action Buttons (Clean Rectangular, Subtle Corner Radii) */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            {/* Crisp Rectangular Actions (No Pill Buttons) */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 to="/console"
-                className="btn-ramp-primary group text-xs py-3 px-6 shadow-sm flex items-center gap-2 font-medium"
+                className="btn-editorial-primary group rounded-[2px]"
               >
                 <span>{t('hero.enterConsole', 'ENTER RESEARCH CONSOLE')}</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </Link>
 
               <Link
                 to="/assessments/new"
-                className="btn-ramp-secondary text-xs py-3 px-6 shadow-xs flex items-center gap-2 font-medium"
+                className="btn-editorial-secondary rounded-[2px]"
               >
-                <Eye className="w-3.5 h-3.5 text-[#475569]" />
+                <Eye className="w-3.5 h-3.5 text-[#52555A]" />
                 <span>{t('hero.startScreening', 'Start Clinical Screening')}</span>
               </Link>
             </div>
 
-            {/* Specifications Strip */}
-            <div className="pt-8 border-t border-slate-200 grid grid-cols-3 gap-6 max-w-xl text-[#475569] font-mono text-[11px]">
-              <div className="space-y-1">
-                <span className="block text-[#64748B] uppercase tracking-wider text-[10px]">{t('hero.specScaleLabel')}</span>
-                <span className="text-[#0F172A] font-semibold text-xs sm:text-sm">{t('hero.specScaleVal')}</span>
+            {/* Technical Specifications Folio Ledger */}
+            <div className="pt-7 border-t border-[#E2E3E0] grid grid-cols-1 sm:grid-cols-3 gap-0 sm:divide-x divide-y sm:divide-y-0 divide-[#E2E3E0]">
+              <div className="py-3 sm:py-0 sm:pr-6 space-y-1">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-[#7A7E85]">
+                  {t('hero.specScaleLabel')}
+                </span>
+                <span className="block font-serif text-lg sm:text-xl text-[#18191B]">
+                  {t('hero.specScaleVal')}
+                </span>
               </div>
-              <div className="space-y-1">
-                <span className="block text-[#64748B] uppercase tracking-wider text-[10px]">{t('hero.specSamplingLabel')}</span>
-                <span className="text-[#0F172A] font-semibold text-xs sm:text-sm">{t('hero.specSamplingVal')}</span>
+              <div className="py-3 sm:py-0 sm:px-6 space-y-1">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-[#7A7E85]">
+                  {t('hero.specSamplingLabel')}
+                </span>
+                <span className="block font-serif text-lg sm:text-xl text-[#18191B]">
+                  {t('hero.specSamplingVal')}
+                </span>
               </div>
-              <div className="space-y-1">
-                <span className="block text-[#64748B] uppercase tracking-wider text-[10px]">{t('hero.specPrivacyLabel')}</span>
-                <span className="text-[#0F172A] font-semibold text-xs sm:text-sm">{t('hero.specPrivacyVal')}</span>
+              <div className="py-3 sm:py-0 sm:pl-6 space-y-1">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-[#7A7E85]">
+                  {t('hero.specPrivacyLabel')}
+                </span>
+                <span className="block font-serif text-lg sm:text-xl text-[#18191B]">
+                  {t('hero.specPrivacyVal')}
+                </span>
               </div>
             </div>
-
           </motion.div>
 
-          {/* Right Column: Precision Clinical Viewfinder Centerpiece */}
-          <div className="lg:col-span-5 perspective-1000">
-            <motion.div
-              style={{
-                transform: `perspective(1000px) rotateX(${panelTilt.rx}deg) rotateY(${panelTilt.ry}deg)`,
-                transition: 'transform 0.15s ease-out',
-              }}
-              className="panel-ramp p-6 space-y-5 shadow-ramp-card will-change-transform bg-white"
-            >
+          {/* Right Column: Precision Optical Folio Plate */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5"
+          >
+            <div className="bg-[#FFFFFF] border border-[#C8CAC4] border-t-[3px] border-t-[#132826] rounded-[2px] p-5 sm:p-6 space-y-5 shadow-[0_8px_28px_rgba(24,25,27,0.06)]">
 
-              {/* Header of Viewfinder */}
-              <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+              {/* Folio Masthead */}
+              <div className="flex items-center justify-between pb-3 border-b border-[#E2E3E0]">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#0F766E]" />
-                  <span className="font-mono text-xs uppercase tracking-wider text-[#0F172A] font-semibold">
+                  <span className="w-1.5 h-1.5 bg-[#0F766E] rounded-[1px]" />
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#18191B] font-semibold">
                     {t('hero.simTitle')}
                   </span>
                 </div>
-                <span className="font-mono text-[10px] text-[#475569] bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#52555A] bg-[#F4F3EF] px-2 py-0.5 rounded-[2px] border border-[#E2E3E0]">
                   {t('hero.simFps')}
                 </span>
               </div>
 
-              {/* Viewfinder Canvas */}
+              {/* Optical Aperture Viewfinder */}
               <div
+                onMouseMove={handleCanvasMouseMove}
                 onMouseEnter={() => setIsHoveringCanvas(true)}
-                onMouseLeave={() => setIsHoveringCanvas(false)}
-                className="relative aspect-square w-full rounded-md overflow-hidden bg-[#090D16] border border-slate-800 flex items-center justify-center cursor-crosshair group shadow-inner"
+                onMouseLeave={handleCanvasMouseLeave}
+                className="relative aspect-square w-full rounded-[2px] overflow-hidden bg-[#0E1C1B] border border-[#243D3B] flex items-center justify-center cursor-crosshair"
               >
-                <canvas
-                  ref={canvasRef}
-                  className="w-full h-full block"
-                />
+                {/* Calibration Frame Corner Ticks */}
+                <span className="pointer-events-none absolute top-2.5 left-2.5 font-mono text-[9px] uppercase tracking-widest text-[#F2F4EF]/45">
+                  FIG. 00 / RETICLE
+                </span>
+                <span className="pointer-events-none absolute top-2.5 right-2.5 font-mono text-[9px] uppercase tracking-widest text-[#0D9488]">
+                  {effectiveLux <= 0.2 ? 'SCOTOPIC' : effectiveLux >= 0.7 ? 'PHOTOPIC' : 'MESOPIC'}
+                </span>
+
+                <canvas ref={canvasRef} className="w-full h-full block" />
 
                 {/* Stimulus Flash Effect */}
                 {isFlashing && (
-                  <div className="absolute inset-0 bg-white flex items-center justify-center pointer-events-none transition-opacity duration-200 z-20">
-                    <span className="px-3 py-1 rounded bg-[#0F172A] text-white font-mono text-xs font-bold tracking-widest">
+                  <div className="absolute inset-0 bg-[#FFFFFF] flex items-center justify-center pointer-events-none transition-opacity duration-150 z-20">
+                    <span className="px-3 py-1.5 rounded-[2px] bg-[#132826] text-[#F2F4EF] font-mono text-[11px] font-semibold tracking-[0.16em] uppercase border border-[#243D3B]">
                       {t('hero.flashBanner')}
                     </span>
                   </div>
                 )}
 
-                {/* Overlaid Telemetry Readout */}
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3 py-2.5 rounded bg-[#0F172A]/90 backdrop-blur-md border border-white/10 text-xs font-mono text-white shadow-lg">
+                {/* Bottom Instrument Telemetry Ledger */}
+                <div className="absolute bottom-3 left-3 right-3 grid grid-cols-3 px-3 py-2.5 rounded-[2px] bg-[#132826]/95 border border-[#243D3B] text-xs font-mono text-[#F2F4EF]">
                   <div className="space-y-0.5">
-                    <span className="text-[9px] text-slate-400 uppercase tracking-wider block">{t('hero.pupilDia')}</span>
-                    <span className="font-bold text-sm text-[#0D9488]">{pupilDiameterMm} mm</span>
+                    <span className="text-[9px] text-[#9FB3AF] uppercase tracking-[0.1em] block">
+                      {t('hero.pupilDia')}
+                    </span>
+                    <span className="font-semibold text-sm text-[#5EEAD4]">
+                      {pupilDiameterMm} mm
+                    </span>
                   </div>
-                  <div className="space-y-0.5 text-center">
-                    <span className="text-[9px] text-slate-400 uppercase tracking-wider block">{t('hero.latency')}</span>
-                    <span className="font-bold text-sm text-white">{latencyMs} ms</span>
+                  <div className="space-y-0.5 text-center border-x border-[#243D3B]">
+                    <span className="text-[9px] text-[#9FB3AF] uppercase tracking-[0.1em] block">
+                      {t('hero.latency')}
+                    </span>
+                    <span className="font-semibold text-sm text-[#FFFFFF]">
+                      {latencyMs} ms
+                    </span>
                   </div>
                   <div className="space-y-0.5 text-right">
-                    <span className="text-[9px] text-slate-400 uppercase tracking-wider block">{t('hero.state')}</span>
-                    <span className={`text-[10px] font-semibold ${isFlashing ? 'text-amber-400' : 'text-emerald-400'}`}>
+                    <span className="text-[9px] text-[#9FB3AF] uppercase tracking-[0.1em] block">
+                      {t('hero.state')}
+                    </span>
+                    <span
+                      className={`text-[10px] font-semibold uppercase tracking-wider ${
+                        isFlashing ? 'text-[#F59E0B]' : 'text-[#5EEAD4]'
+                      }`}
+                    >
                       {isFlashing ? t('hero.constricting') : t('hero.steady')}
                     </span>
                   </div>
                 </div>
               </div>
 
-              {/* Viewfinder Interactive Controls */}
+              {/* Calibrated Interactive Controls */}
               <div className="space-y-3.5 pt-1 font-mono text-xs">
-                {/* Quick Presets */}
-                <div className="flex items-center justify-between gap-1.5 pt-0.5">
-                  <span className="text-[10px] text-[#64748B] uppercase tracking-wider">{t('hero.presets')}</span>
-                  <div className="flex items-center gap-1">
+                {/* Lighting Presets */}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] text-[#7A7E85] uppercase tracking-[0.12em]">
+                    {t('hero.presets')}
+                  </span>
+                  <div className="inline-flex border border-[#C8CAC4] rounded-[2px] divide-x divide-[#C8CAC4] overflow-hidden">
                     <button
                       type="button"
                       onClick={() => setAmbientLux(0.1)}
-                      className={`px-2 py-0.5 rounded text-[10px] transition-colors flex items-center gap-1 ${
-                        ambientLux <= 0.15 ? 'bg-[#0F172A] text-white font-semibold' : 'bg-slate-100 text-[#475569] hover:bg-slate-200'
+                      className={`px-2.5 py-1 text-[10px] uppercase tracking-wider transition-colors flex items-center gap-1 ${
+                        ambientLux <= 0.15
+                          ? 'bg-[#18191B] text-[#FFFFFF] font-semibold'
+                          : 'bg-[#FFFFFF] text-[#52555A] hover:bg-[#F4F3EF]'
                       }`}
                     >
                       <Moon className="w-2.5 h-2.5" />
@@ -332,8 +374,10 @@ export const HelloMondayHero: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setAmbientLux(0.35)}
-                      className={`px-2 py-0.5 rounded text-[10px] transition-colors ${
-                        ambientLux > 0.25 && ambientLux < 0.55 ? 'bg-[#0F172A] text-white font-semibold' : 'bg-slate-100 text-[#475569] hover:bg-slate-200'
+                      className={`px-2.5 py-1 text-[10px] uppercase tracking-wider transition-colors ${
+                        ambientLux > 0.25 && ambientLux < 0.55
+                          ? 'bg-[#18191B] text-[#FFFFFF] font-semibold'
+                          : 'bg-[#FFFFFF] text-[#52555A] hover:bg-[#F4F3EF]'
                       }`}
                     >
                       <span>{t('hero.clinic')}</span>
@@ -341,8 +385,10 @@ export const HelloMondayHero: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setAmbientLux(0.85)}
-                      className={`px-2 py-0.5 rounded text-[10px] transition-colors flex items-center gap-1 ${
-                        ambientLux >= 0.75 ? 'bg-[#0F172A] text-white font-semibold' : 'bg-slate-100 text-[#475569] hover:bg-slate-200'
+                      className={`px-2.5 py-1 text-[10px] uppercase tracking-wider transition-colors flex items-center gap-1 ${
+                        ambientLux >= 0.75
+                          ? 'bg-[#18191B] text-[#FFFFFF] font-semibold'
+                          : 'bg-[#FFFFFF] text-[#52555A] hover:bg-[#F4F3EF]'
                       }`}
                     >
                       <Sun className="w-2.5 h-2.5" />
@@ -352,13 +398,15 @@ export const HelloMondayHero: React.FC = () => {
                 </div>
 
                 {/* Ambient Lux Slider */}
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-[#475569]">
-                    <span className="flex items-center gap-1.5 text-[11px]">
-                      <Sliders className="w-3.5 h-3.5 text-[#0F172A]" />
+                <div className="space-y-1.5 pt-1">
+                  <div className="flex items-center justify-between text-[#52555A]">
+                    <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider">
+                      <Sliders className="w-3.5 h-3.5 text-[#18191B]" />
                       {t('hero.ambientLux')}
                     </span>
-                    <span className="text-[#0F172A] font-semibold">{t('hero.luxUnit', { lux: (ambientLux * 500).toFixed(0) })}</span>
+                    <span className="text-[#18191B] font-semibold">
+                      {t('hero.luxUnit', { lux: (ambientLux * 500).toFixed(0) })}
+                    </span>
                   </div>
                   <input
                     type="range"
@@ -367,24 +415,24 @@ export const HelloMondayHero: React.FC = () => {
                     step="0.05"
                     value={ambientLux}
                     onChange={(e) => setAmbientLux(parseFloat(e.target.value))}
-                    className="w-full accent-[#0F172A] bg-slate-200 h-2 rounded appearance-none cursor-pointer"
+                    aria-label={t('hero.ambientLux')}
+                    className="w-full accent-[#132826] bg-[#E2E3E0] h-1.5 rounded-[1px] appearance-none cursor-pointer"
                   />
                 </div>
 
-                {/* Stimulus Flash Trigger Button */}
+                {/* Stimulus Flash Trigger */}
                 <button
                   type="button"
                   onClick={handleSimulateFlash}
                   disabled={isFlashing}
-                  className="btn-ramp-primary w-full justify-center text-xs py-2.5 shadow-xs"
+                  className="btn-editorial-accent w-full justify-center rounded-[2px] py-2.5 text-[11px]"
                 >
-                  <Zap className={`w-3.5 h-3.5 text-[#0D9488] ${isFlashing ? 'animate-bounce' : ''}`} />
+                  <Zap className="w-3.5 h-3.5" />
                   <span>{isFlashing ? t('hero.pulseActive') : t('hero.triggerPulse')}</span>
                 </button>
               </div>
-
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
 
         </div>
       </div>

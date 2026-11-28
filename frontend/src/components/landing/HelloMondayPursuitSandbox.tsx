@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
 import { Crosshair, MousePointer } from 'lucide-react';
 import { soundFx } from '../../lib/soundFx';
 import { useTranslation } from '../../i18n';
+import { EditorialSectionHeader } from '../design-system';
 
 type TrajectoryType = 'sinusoid' | 'lissajous' | 'stepramp' | 'manual';
 
@@ -34,7 +34,6 @@ export const HelloMondayPursuitSandbox: React.FC = () => {
     manualTargetY: 0.5,
   });
 
-  // Pause canvas loop when section is offscreen to guarantee 0 scroll lag
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.IntersectionObserver !== 'function') return;
     const el = sectionRef.current;
@@ -66,7 +65,6 @@ export const HelloMondayPursuitSandbox: React.FC = () => {
         const state = stateRef.current;
         state.t += dt * speed;
 
-        // Trajectory coordinates (normalized 0 to 1)
         let tx = 0.5;
         let ty = 0.5;
 
@@ -89,16 +87,12 @@ export const HelloMondayPursuitSandbox: React.FC = () => {
         state.targetX = tx;
         state.targetY = ty;
 
-        // Realistic physiological pursuit lag (~120ms exponential smoothing)
         const lag = 0.12;
         const smoothFactor = 1 - Math.exp(-dt / lag);
         state.eyeX += (state.targetX - state.eyeX) * smoothFactor;
         state.eyeY += (state.targetY - state.eyeY) * smoothFactor;
-
-        // Saccade decay
         state.saccadeOffset *= 0.88;
 
-        // Canvas dimensions & high DPI scaling
         const displayW = canvas.offsetWidth;
         const displayH = canvas.offsetHeight;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -109,15 +103,11 @@ export const HelloMondayPursuitSandbox: React.FC = () => {
         }
 
         ctx.clearRect(0, 0, displayW, displayH);
-
-        // Background
-        ctx.fillStyle = '#0F1117';
+        ctx.fillStyle = '#0E1C1B';
         ctx.fillRect(0, 0, displayW, displayH);
 
-        // Subtle Reticle Grid
-        ctx.strokeStyle = '#1E232F';
+        ctx.strokeStyle = '#243D3B';
         ctx.lineWidth = 1;
-
         ctx.beginPath();
         ctx.moveTo(0, displayH / 2);
         ctx.lineTo(displayW, displayH / 2);
@@ -125,26 +115,24 @@ export const HelloMondayPursuitSandbox: React.FC = () => {
         ctx.lineTo(displayW / 2, displayH);
         ctx.stroke();
 
-        // Horizontal calibration limits (80% width arena)
-        ctx.strokeStyle = 'rgba(228, 242, 255, 0.08)';
+        ctx.strokeStyle = 'rgba(242, 244, 239, 0.1)';
         ctx.setLineDash([4, 4]);
         ctx.strokeRect(displayW * 0.1, displayH * 0.2, displayW * 0.8, displayH * 0.6);
         ctx.setLineDash([]);
 
-        // Center Occlusion Barrier (if enabled)
         if (hasOcclusion) {
           const occW = displayW * 0.18;
           const occX = (displayW - occW) / 2;
-          ctx.fillStyle = 'rgba(185, 28, 28, 0.15)';
+          ctx.fillStyle = 'rgba(166, 54, 47, 0.18)';
           ctx.fillRect(occX, 0, occW, displayH);
 
-          ctx.strokeStyle = 'rgba(185, 28, 28, 0.4)';
+          ctx.strokeStyle = 'rgba(252, 165, 165, 0.5)';
           ctx.setLineDash([4, 4]);
           ctx.strokeRect(occX, 0, occW, displayH);
           ctx.setLineDash([]);
 
-          ctx.fillStyle = '#F87171';
-          ctx.font = '10px JetBrains Mono';
+          ctx.fillStyle = '#FCA5A5';
+          ctx.font = '10px JetBrains Mono, monospace';
           ctx.fillText('OCCLUSION GAP', occX + 8, 20);
         }
 
@@ -153,30 +141,22 @@ export const HelloMondayPursuitSandbox: React.FC = () => {
         const eyePxX = (state.eyeX + state.saccadeOffset) * displayW;
         const eyePxY = state.eyeY * displayH;
 
-        // Occlusion check
         const isOccluded = hasOcclusion && Math.abs(state.targetX - 0.5) < 0.09;
 
-        // Draw Target (Chartreuse / Lime dot with reticle)
         if (!isOccluded) {
-          ctx.fillStyle = '#0F766E';
-          ctx.beginPath();
-          ctx.arc(targetPxX, targetPxY, 6, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.fillStyle = '#5EEAD4';
+          ctx.fillRect(targetPxX - 5, targetPxY - 5, 10, 10);
 
-          ctx.strokeStyle = '#0F766E';
-          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = '#5EEAD4';
+          ctx.lineWidth = 1.25;
           ctx.strokeRect(targetPxX - 11, targetPxY - 11, 22, 22);
         }
 
-        // Draw Eye Gaze Point (Crisp White dot with crosshair)
         ctx.fillStyle = '#FFFFFF';
-        ctx.beginPath();
-        ctx.arc(eyePxX, eyePxY, 4.5, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillRect(eyePxX - 4, eyePxY - 4, 8, 8);
 
-        // Vector connection line between target and gaze
         if (!isOccluded) {
-          ctx.strokeStyle = 'rgba(228, 253, 83, 0.45)';
+          ctx.strokeStyle = 'rgba(94, 234, 212, 0.45)';
           ctx.setLineDash([3, 3]);
           ctx.lineWidth = 1;
           ctx.beginPath();
@@ -229,76 +209,56 @@ export const HelloMondayPursuitSandbox: React.FC = () => {
     <section
       ref={sectionRef}
       id="pursuit-chapter"
-      className="py-20 sm:py-28 px-6 sm:px-10 lg:px-12 border-b border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A]"
+      className="py-20 sm:py-24 px-5 sm:px-8 lg:px-12 border-b border-[#E2E3E0] bg-[#FFFFFF] text-[#18191B]"
     >
-      <div className="max-w-[1440px] mx-auto space-y-10">
-
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#E2E8F0] pb-6"
-        >
-          <div className="space-y-2 max-w-2xl">
-            <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#64748B] font-semibold">
-              {t('pursuitSandbox.eyebrow')}
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#0F172A]">
-              {t('pursuitSandbox.headingMain')} <span className="italic text-[#475569]">{t('pursuitSandbox.headingItalic')}</span>
-            </h2>
-            <p className="font-sans text-sm text-[#475569] leading-relaxed">
-              {t('pursuitSandbox.subtitle')}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] font-mono font-medium bg-white text-[#0F172A] border border-[#E2E8F0]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E]" />
+      <div className="max-w-[1380px] mx-auto space-y-10">
+        <EditorialSectionHeader
+          eyebrow={t('pursuitSandbox.eyebrow')}
+          title={t('pursuitSandbox.headingMain')}
+          italicTitle={t('pursuitSandbox.headingItalic')}
+          subtitle={t('pursuitSandbox.subtitle')}
+          rightSlot={
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[2px] text-[10px] font-mono uppercase tracking-[0.1em] bg-[#F9F9F7] text-[#18191B] border border-[#C8CAC4]">
+              <span className="w-1.5 h-1.5 rounded-[1px] bg-[#0F766E]" />
               {t('pursuitSandbox.continuousBadge')}
             </span>
-          </div>
-        </motion.div>
+          }
+        />
 
-        {/* Ramp Split Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-          {/* Left Column: Visual Sweep Arena */}
-          <div className="lg:col-span-8 panel-ramp p-6 sm:p-8 space-y-6 bg-white shadow-ramp-card">
-
-            {/* Trajectory Selectors & Canvas Header */}
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] pb-4">
-              <div className="flex items-center gap-1.5 p-1 bg-[#F1F5F9] rounded-lg border border-[#E2E8F0] text-xs font-mono">
+          {/* Left: Sweep Arena */}
+          <div className="lg:col-span-8 panel-folio p-6 sm:p-8 space-y-5 bg-[#F9F9F7]">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E3E0] pb-4">
+              <div className="inline-flex flex-wrap border border-[#C8CAC4] rounded-[2px] divide-x divide-[#C8CAC4] bg-[#FFFFFF] text-[11px] font-mono">
                 {(['sinusoid', 'lissajous', 'stepramp', 'manual'] as const).map((traj) => (
                   <button
                     key={traj}
                     type="button"
                     onClick={() => handleTrajectoryChange(traj)}
-                    className={`px-3 py-1 rounded font-medium capitalize transition-colors ${trajectory === traj
-                      ? 'bg-white text-[#0F172A] shadow-sm font-semibold'
-                      : 'text-[#475569] hover:text-[#0F172A]'
-                      }`}
+                    className={`px-3 py-1.5 uppercase tracking-wider transition-colors ${
+                      trajectory === traj
+                        ? 'bg-[#18191B] text-[#FFFFFF] font-semibold'
+                        : 'text-[#52555A] hover:bg-[#F4F3EF]'
+                    }`}
                   >
                     {dict.pursuitSandbox.trajectories[traj]}
                   </button>
                 ))}
               </div>
 
-              <div className="flex items-center gap-3 text-xs font-mono">
-                <span className="flex items-center gap-1.5 text-[#0F172A] font-semibold">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#0F766E] border border-[#0F172A]" />
+              <div className="flex items-center gap-4 text-[11px] font-mono">
+                <span className="flex items-center gap-1.5 text-[#18191B] font-semibold">
+                  <span className="w-2.5 h-2.5 rounded-[1px] bg-[#0F766E] border border-[#18191B]" />
                   {t('pursuitSandbox.stimulus')}
                 </span>
-                <span className="flex items-center gap-1.5 text-[#475569]">
-                  <span className="w-2.5 h-2.5 rounded-full bg-white border border-[#0F172A]" />
+                <span className="flex items-center gap-1.5 text-[#52555A]">
+                  <span className="w-2.5 h-2.5 rounded-[1px] bg-[#FFFFFF] border border-[#18191B]" />
                   {t('pursuitSandbox.trackedGaze')}
                 </span>
               </div>
             </div>
 
-            {/* Sweep Canvas Arena */}
-            <div className="relative aspect-[16/9] w-full rounded-lg overflow-hidden bg-[#0F1117] border border-[#27282D] flex items-center justify-center shadow-inner cursor-crosshair">
+            <div className="relative aspect-[16/9] w-full rounded-[2px] overflow-hidden bg-[#0E1C1B] border border-[#243D3B] cursor-crosshair">
               <canvas
                 ref={canvasRef}
                 onMouseMove={handleCanvasMouseMove}
@@ -306,18 +266,16 @@ export const HelloMondayPursuitSandbox: React.FC = () => {
               />
 
               {trajectory === 'manual' && (
-                <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-xs px-2.5 py-1 rounded text-[11px] font-mono text-[#0F766E] border border-white/10 flex items-center gap-1.5">
+                <div className="absolute top-3 left-3 bg-[#132826]/90 px-2.5 py-1 rounded-[2px] text-[11px] font-mono text-[#5EEAD4] border border-[#243D3B] flex items-center gap-1.5">
                   <MousePointer className="w-3 h-3" />
                   <span>{t('pursuitSandbox.manualHint')}</span>
                 </div>
               )}
             </div>
 
-            {/* Controls Bar Below Arena */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-2 font-mono text-xs">
-              {/* Velocity Sweep Rate Slider */}
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-1 font-mono text-xs">
               <div className="flex items-center gap-3">
-                <span className="text-[#475569]">{t('pursuitSandbox.sweepFreq')}</span>
+                <span className="text-[#52555A]">{t('pursuitSandbox.sweepFreq')}</span>
                 <input
                   type="range"
                   min="0.5"
@@ -325,77 +283,69 @@ export const HelloMondayPursuitSandbox: React.FC = () => {
                   step="0.1"
                   value={speed}
                   onChange={(e) => setSpeed(parseFloat(e.target.value))}
-                  className="w-28 accent-[#0F172A] bg-[#E2E8F0] h-1.5 rounded appearance-none cursor-pointer"
+                  aria-label={t('pursuitSandbox.sweepFreq')}
+                  className="w-28 accent-[#132826] bg-[#E2E3E0] h-1.5 rounded-[1px] appearance-none cursor-pointer"
                 />
-                <span className="font-semibold text-[#0F172A]">{speed.toFixed(1)}x ({((speed * 0.4).toFixed(2))} Hz)</span>
+                <span className="font-semibold text-[#18191B]">
+                  {speed.toFixed(1)}x ({(speed * 0.4).toFixed(2)} Hz)
+                </span>
               </div>
 
               <div className="flex items-center gap-3">
-                {/* Occlusion Toggle */}
-                <label className="flex items-center gap-1.5 cursor-pointer text-[#475569] hover:text-[#0F172A]">
+                <label className="flex items-center gap-1.5 cursor-pointer text-[#52555A] hover:text-[#18191B]">
                   <input
                     type="checkbox"
                     checked={hasOcclusion}
                     onChange={(e) => setHasOcclusion(e.target.checked)}
-                    className="accent-[#0F172A] rounded cursor-pointer"
+                    className="accent-[#132826] rounded-[2px] cursor-pointer"
                   />
                   <span>{t('pursuitSandbox.testOcclusion')}</span>
                 </label>
 
-                {/* Induce Saccade Button */}
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                <button
                   type="button"
                   onClick={handleTriggerSaccade}
-                  className="btn-ramp-secondary text-xs py-1 px-3 flex items-center gap-1"
+                  className="btn-editorial-secondary py-1.5 px-3 rounded-[2px]"
                 >
-                  <Crosshair className="w-3 h-3 text-[#B91C1C]" />
+                  <Crosshair className="w-3.5 h-3.5 text-[#A6362F]" />
                   <span>{t('pursuitSandbox.induceSaccade')}</span>
-                </motion.button>
+                </button>
               </div>
             </div>
-
           </div>
 
-          {/* Right Column: Quantitative Telemetry Panel */}
-          <div className="lg:col-span-4 panel-ramp p-6 sm:p-8 space-y-6 bg-white shadow-ramp-card">
-
-            <h3 className="font-mono text-xs uppercase tracking-wider text-[#64748B] font-semibold pb-3 border-b border-[#E2E8F0]">
+          {/* Right: Telemetry Metrics Folio */}
+          <div className="lg:col-span-4 panel-folio p-6 sm:p-8 space-y-5">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#7A7E85] font-semibold pb-3 border-b border-[#E2E3E0]">
               {t('pursuitSandbox.telemetryHeader')}
             </h3>
 
-            {/* Quantitative Numbers */}
-            <div className="space-y-3 font-mono text-xs">
-              <div className="flex items-center justify-between p-3.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg">
-                <span className="text-[#475569]">{t('pursuitSandbox.velocityGain')}</span>
-                <span className="text-base font-semibold text-[#0F766E]">{trackingStats.gainRatio.toFixed(2)}</span>
+            <div className="border border-[#E2E3E0] divide-y divide-[#E2E3E0] bg-[#F9F9F7] rounded-[2px] font-mono text-xs">
+              <div className="flex items-center justify-between p-3.5">
+                <span className="text-[#52555A]">{t('pursuitSandbox.velocityGain')}</span>
+                <span className="font-serif text-xl text-[#0F766E]">{trackingStats.gainRatio.toFixed(2)}</span>
               </div>
-
-              <div className="flex items-center justify-between p-3.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg">
-                <span className="text-[#475569]">{t('pursuitSandbox.rmseError')}</span>
-                <span className="text-base font-semibold text-[#0F172A]">{trackingStats.rmseNorm.toFixed(3)}</span>
+              <div className="flex items-center justify-between p-3.5">
+                <span className="text-[#52555A]">{t('pursuitSandbox.rmseError')}</span>
+                <span className="font-serif text-xl text-[#18191B]">{trackingStats.rmseNorm.toFixed(3)}</span>
               </div>
-
-              <div className="flex items-center justify-between p-3.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg">
-                <span className="text-[#475569]">{t('pursuitSandbox.catchUpSaccades')}</span>
-                <span className="text-base font-semibold text-[#B45309]">{t('pursuitSandbox.jumpsSuffix', { count: trackingStats.saccades })}</span>
+              <div className="flex items-center justify-between p-3.5">
+                <span className="text-[#52555A]">{t('pursuitSandbox.catchUpSaccades')}</span>
+                <span className="font-serif text-xl text-[#B45309]">
+                  {t('pursuitSandbox.jumpsSuffix', { count: trackingStats.saccades })}
+                </span>
               </div>
-
-              <div className="flex items-center justify-between p-3.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg">
-                <span className="text-[#475569]">{t('pursuitSandbox.samplingFloor')}</span>
-                <span className="text-base font-semibold text-[#0F172A]">{trackingStats.fps} FPS</span>
+              <div className="flex items-center justify-between p-3.5">
+                <span className="text-[#52555A]">{t('pursuitSandbox.samplingFloor')}</span>
+                <span className="font-serif text-xl text-[#18191B]">{trackingStats.fps} FPS</span>
               </div>
             </div>
 
-            <p className="text-xs text-[#475569] leading-relaxed font-normal">
+            <p className="text-xs text-[#52555A] leading-relaxed font-normal">
               {t('pursuitSandbox.clinicalNote')}
             </p>
-
           </div>
-
         </div>
-
       </div>
     </section>
   );

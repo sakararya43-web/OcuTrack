@@ -22,15 +22,19 @@ export const ErrorAlert: React.FC<ErrorAlertProps> = ({
 
   return (
     <div
-      className={`rounded-xl p-5 border transition-all ${isUnavailable
-        ? 'bg-[#FFFBEB] border-[#FDE68A] text-[#0F172A]'
-        : 'bg-[#FEF2F2] border-[#FECACA] text-[#0F172A]'
-        } ${className}`}
+      className={`rounded-[2px] p-5 border transition-colors ${
+        isUnavailable
+          ? 'bg-[#FFFDF5] border-[#EBD6B3] border-l-[3px] border-l-[#9A5B13] text-[#18191B]'
+          : 'bg-[#FDF6F5] border-[#E8C5C2] border-l-[3px] border-l-[#A6362F] text-[#18191B]'
+      } ${className}`}
     >
       <div className="flex items-start gap-3.5">
         <div
-          className={`p-2 rounded-lg flex-shrink-0 mt-0.5 ${isUnavailable ? 'bg-[#FEF3C7] text-[#B45309]' : 'bg-[#FEE2E2] text-[#B91C1C]'
-            }`}
+          className={`p-2 rounded-[2px] border flex-shrink-0 mt-0.5 ${
+            isUnavailable
+              ? 'bg-white border-[#EBD6B3] text-[#9A5B13]'
+              : 'bg-white border-[#E8C5C2] text-[#A6362F]'
+          }`}
         >
           {isUnavailable ? (
             <ServerCrash className="w-4 h-4" />
@@ -39,19 +43,19 @@ export const ErrorAlert: React.FC<ErrorAlertProps> = ({
           )}
         </div>
         <div className="flex-1 space-y-1.5">
-          <h4 className="text-sm font-semibold tracking-tight">
+          <h4 className="font-serif text-base font-normal tracking-tight text-[#18191B]">
             {isUnavailable ? t('errors.backendUnavailable') : t('errors.requestError')}
           </h4>
-          <p className="text-xs text-[#475569] leading-relaxed font-sans">{message}</p>
+          <p className="text-xs text-[#4F535A] leading-relaxed font-sans">{message}</p>
           {isUnavailable && (
-            <div className="mt-3 text-xs bg-white/80 p-3 rounded-lg border border-[#E2E8F0] space-y-1 text-[#475569] font-mono">
-              <p className="font-semibold text-[#0F172A]">{t('errors.connectionDiagnostic')}</p>
+            <div className="mt-3 text-xs bg-white p-3.5 rounded-[2px] border border-[#E2E3E0] space-y-1 text-[#4F535A] font-mono">
+              <p className="font-semibold text-[#18191B]">{t('errors.connectionDiagnostic')}</p>
               <p>
-                {t('errors.targetApi')} <code className="text-[#0F172A] font-mono font-medium">{baseUrl}</code>
+                {t('errors.targetApi')} <code className="text-[#18191B] font-mono font-medium">{baseUrl}</code>
               </p>
-              <p className="text-[11px] text-[#64748B]">
+              <p className="text-[11px] text-[#727780]">
                 {t('errors.runBackendHint')}{' '}
-                <code className="text-[#0F172A] font-mono">uvicorn backend.app.main:app --reload --port 8000</code>
+                <code className="text-[#18191B] font-mono">uvicorn backend.app.main:app --reload --port 8000</code>
               </p>
             </div>
           )}
@@ -63,10 +67,10 @@ export const ErrorAlert: React.FC<ErrorAlertProps> = ({
                   soundFx.playClick();
                   onRetry();
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-[#0F172A] border border-[#E2E8F0] shadow-sm hover:bg-[#F8FAFC] transition-colors"
+                className="btn-editorial-secondary py-1.5 px-3 text-xs"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
-                {t('errors.retryRequest')}
+                <span>{t('errors.retryRequest')}</span>
               </button>
             </div>
           )}

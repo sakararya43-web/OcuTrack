@@ -1,14 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  Layers,
-  Code2,
-  CheckCircle2,
-  Copy,
-  Check,
-} from 'lucide-react';
+import { Layers, Code2, CheckCircle2, Copy, Check } from 'lucide-react';
 import { soundFx } from '../../lib/soundFx';
 import { useTranslation } from '../../i18n';
+import { EditorialSectionHeader, EditorialAccordion } from '../design-system';
 
 const CODE_SNIPPETS: Record<string, string> = {
   frontend: `// Client-Side Rural-Clinic Adaptive Quality Gate
@@ -42,6 +37,37 @@ async def process_and_destroy_video(temp_video_path: Path):
             temp_video_path.unlink() # Permanent unrecoverable deletion`,
 };
 
+const CLINICAL_FAQ_ITEMS = [
+  {
+    id: 'faq-diagnostic',
+    tag: 'GOVERNANCE',
+    question: 'Is OcuTrack a cleared diagnostic medical device?',
+    answer:
+      'No. OcuTrack is an investigational screening and research telemetry platform. It produces standardized physical eye-movement measurements and within-subject baseline comparisons that support clinician review, never standalone clinical diagnosis.',
+  },
+  {
+    id: 'faq-camera',
+    tag: 'HARDWARE',
+    question: 'Why does the system work with standard laptop and clinic webcams?',
+    answer:
+      'Every capture frame normalizes pupil pixel diameter against the human white-to-white corneal iris constant (11.70 mm average), compensating for camera distance variations, while the pre-capture gate validates minimum cadence and luminance.',
+  },
+  {
+    id: 'faq-privacy',
+    tag: 'PRIVACY',
+    question: 'Are participant facial videos retained on the server?',
+    answer:
+      'No. Uploaded video buffers are processed ephemerally in isolated scratch memory to extract anonymized periocular kinematics and purged immediately once scalar and waveform telemetry are recorded.',
+  },
+  {
+    id: 'faq-offline',
+    tag: 'FIELD USE',
+    question: 'What happens in low-bandwidth or rural community health centers?',
+    answer:
+      'When client-side hardware fails to reach high-definition thresholds, the capture gate downgrades cleanly to Low-Bandwidth Lite Mode (QVGA >= 8 fps floor) or local pre-recorded evaluator datasets.',
+  },
+];
+
 export const TechnicalArchitectureMatrix: React.FC = () => {
   const { t, dict } = useTranslation();
   const [activeLayerId, setActiveLayerId] = useState<string>('frontend');
@@ -62,166 +88,150 @@ export const TechnicalArchitectureMatrix: React.FC = () => {
   };
 
   return (
-    <section id="technical-architecture" className="py-20 sm:py-28 px-6 sm:px-10 lg:px-12 bg-[#F1F5F9] border-b border-[#E2E8F0]">
-      <div className="max-w-[1440px] mx-auto space-y-12">
-
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#E2E8F0] pb-6"
-        >
-          <div className="space-y-3 max-w-2xl">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-[#64748B] font-semibold">
-              {t('techArch.eyebrow')}
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#0F172A]">
-              {t('techArch.headingMain')} <span className="italic text-[#475569]">{t('techArch.headingItalic')}</span>
-            </h2>
-            <p className="font-sans text-sm text-[#475569] leading-relaxed">
-              {t('techArch.subtitle')}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded text-xs font-mono font-medium bg-white text-[#0F172A] border border-[#E2E8F0]">
+    <section id="technical-architecture" className="py-20 sm:py-24 px-5 sm:px-8 lg:px-12 bg-[#F9F9F7] border-b border-[#E2E3E0]">
+      <div className="max-w-[1380px] mx-auto space-y-16">
+        <EditorialSectionHeader
+          chapterNumber="05"
+          eyebrow={t('techArch.eyebrow')}
+          title={t('techArch.headingMain')}
+          italicTitle={t('techArch.headingItalic')}
+          subtitle={t('techArch.subtitle')}
+          rightSlot={
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[2px] text-[10px] font-mono uppercase tracking-[0.1em] bg-[#FFFFFF] text-[#18191B] border border-[#C8CAC4]">
               <Layers className="w-3.5 h-3.5 text-[#0F766E]" />
               {t('techArch.tiersBadge')}
             </span>
-          </div>
-        </motion.div>
+          }
+        />
 
-        {/* Architecture Navigation Tabs */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          {layers.map((l) => {
-            const isActive = l.id === activeLayerId;
-            return (
-              <motion.button
-                key={l.id}
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => {
-                  setActiveLayerId(l.id);
-                  soundFx.playClick();
-                }}
-                className={`text-left p-4 rounded-xl border transition-all relative ${isActive
-                  ? 'bg-white border-[#0F172A] shadow-md ring-1 ring-[#0F172A]'
-                  : 'bg-[#EAE9E2]/70 border-[#E2E8F0] hover:bg-white hover:border-[#CBD5E1]'
+        {/* Architecture Layer Tabs (4-Col Hairline Ledger) */}
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#C8CAC4] divide-y sm:divide-y-0 sm:divide-x divide-[#C8CAC4] bg-[#FFFFFF] rounded-[2px]">
+            {layers.map((l) => {
+              const isActive = l.id === activeLayerId;
+              return (
+                <button
+                  key={l.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveLayerId(l.id);
+                    soundFx.playClick();
+                  }}
+                  className={`text-left p-5 transition-colors relative ${
+                    isActive ? 'bg-[#F4F3EF]' : 'bg-[#FFFFFF] hover:bg-[#F9F9F7]'
                   }`}
-              >
-                <span className="font-mono text-[10px] text-[#64748B] block mb-1">
-                  {t('techArch.tierPrefix', { num: l.number })}
-                </span>
-                <span className="font-serif text-base font-normal text-[#0F172A] block leading-snug">
-                  {l.name.split('&')[0]}
-                </span>
-                <span className="font-mono text-[10px] text-[#0F766E] block mt-2">
-                  {l.tech.split('·')[0]}
-                </span>
+                >
+                  {isActive && <span className="absolute top-0 left-0 right-0 h-[3px] bg-[#132826]" />}
+                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#7A7E85] block mb-1.5">
+                    {t('techArch.tierPrefix', { num: l.number })}
+                  </span>
+                  <span className="font-serif text-lg font-normal text-[#18191B] block leading-snug">
+                    {l.name.split('&')[0]}
+                  </span>
+                  <span className="font-mono text-[10px] text-[#0F766E] block mt-2">
+                    {l.tech.split('·')[0]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
-                {isActive && (
-                  <motion.div
-                    layoutId="activeArchPill"
-                    className="absolute -bottom-[1px] left-3 right-3 h-0.5 bg-[#0F172A]"
-                  />
-                )}
-              </motion.button>
-            );
-          })}
-        </div>
-
-        {/* Active Layer Deep Dive Card */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={current.id}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.2 }}
-            className="panel-ramp p-6 sm:p-8 space-y-8 shadow-ramp-card bg-white"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-
-              {/* Left: Description & Key Innovations */}
-              <div className="lg:col-span-7 space-y-6">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#0F766E] animate-pulse" />
-                    <span className="font-mono text-xs uppercase tracking-wider text-[#64748B] font-semibold">
-                      {current.lead}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current.id}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18 }}
+              className="panel-folio p-6 sm:p-8"
+            >
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                <div className="lg:col-span-7 space-y-5">
+                  <div className="space-y-2">
+                    <span className="folio-eyebrow">{current.lead}</span>
+                    <h3 className="font-serif text-2xl sm:text-3xl text-[#18191B] font-normal">
+                      {current.name}
+                    </h3>
+                    <span className="inline-block px-2.5 py-1 rounded-[2px] bg-[#F4F3EF] border border-[#E2E3E0] font-mono text-[11px] text-[#0F766E]">
+                      {current.tech}
                     </span>
                   </div>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-[#0F172A] font-normal">
-                    {current.name}
-                  </h3>
-                  <span className="inline-block px-2.5 py-1 rounded bg-[#F1F5F9] border border-[#E2E8F0] font-mono text-xs text-[#0F766E]">
-                    {current.tech}
-                  </span>
-                </div>
 
-                <p className="font-sans text-sm text-[#475569] leading-relaxed">
-                  {current.summary}
-                </p>
+                  <p className="font-sans text-sm text-[#52555A] leading-relaxed">
+                    {current.summary}
+                  </p>
 
-                {/* Key Architectural Innovations */}
-                <div className="space-y-3 pt-2">
-                  <span className="font-mono text-xs uppercase tracking-wider text-[#0F172A] font-bold block">
-                    {t('techArch.coreCapabilities')}
-                  </span>
-                  <div className="space-y-2.5">
-                    {current.keyInnovations.map((item, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5 font-sans text-xs text-[#475569]">
-                        <CheckCircle2 className="w-4 h-4 text-[#0F766E] shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </div>
-                    ))}
+                  <div className="space-y-2.5 pt-2 border-t border-[#E2E3E0]">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#18191B] font-semibold block">
+                      {t('techArch.coreCapabilities')}
+                    </span>
+                    <div className="space-y-2">
+                      {current.keyInnovations.map((item, idx) => (
+                        <div key={idx} className="flex items-start gap-2.5 font-sans text-xs text-[#52555A]">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#0F766E] shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Right: Code Implementation Artifact with Copy Button */}
-              <div className="lg:col-span-5 space-y-3">
-                <div className="flex items-center justify-between font-mono text-xs text-[#64748B] px-1">
-                  <span className="flex items-center gap-1.5">
-                    <Code2 className="w-3.5 h-3.5 text-[#0F766E]" />
-                    {t('techArch.prodLogic')}
-                  </span>
-                  <button
-                    onClick={handleCopyCode}
-                    className="flex items-center gap-1 text-[11px] text-[#475569] hover:text-[#0F172A] transition-colors p-1 rounded"
-                    title={t('techArch.copyTitle')}
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-[#0F766E]" />
-                        <span className="text-[#0F766E]">{t('techArch.copied')}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span>{t('techArch.copy')}</span>
-                      </>
-                    )}
-                  </button>
+                <div className="lg:col-span-5 space-y-2.5">
+                  <div className="flex items-center justify-between font-mono text-xs text-[#7A7E85]">
+                    <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider">
+                      <Code2 className="w-3.5 h-3.5 text-[#0F766E]" />
+                      {t('techArch.prodLogic')}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleCopyCode}
+                      className="flex items-center gap-1 text-[11px] text-[#52555A] hover:text-[#18191B] transition-colors px-2 py-1 border border-[#E2E3E0] bg-[#F9F9F7] rounded-[2px]"
+                      title={t('techArch.copyTitle')}
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="w-3 h-3 text-[#0F766E]" />
+                          <span className="text-[#0F766E]">{t('techArch.copied')}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3 h-3" />
+                          <span>{t('techArch.copy')}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  <div className="p-4 rounded-[2px] bg-[#0E1C1B] border border-[#243D3B] overflow-x-auto">
+                    <pre className="font-mono text-xs text-[#5EEAD4] leading-relaxed">
+                      <code>{current.codeSnippet}</code>
+                    </pre>
+                  </div>
+
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#7A7E85] text-right">
+                    {t('techArch.synthesizedNote')}
+                  </p>
                 </div>
-
-                <div className="p-4 rounded-xl bg-[#0F1117] border border-[#27282D] overflow-x-auto shadow-inner">
-                  <pre className="font-mono text-xs text-[#0F766E] leading-relaxed">
-                    <code>{current.codeSnippet}</code>
-                  </pre>
-                </div>
-
-                <p className="font-mono text-[10px] text-[#64748B] text-right">
-                  {t('techArch.synthesizedNote')}
-                </p>
               </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
 
-            </div>
-          </motion.div>
-        </AnimatePresence>
-
+        {/* GoShuin-Inspired Protocol FAQ Accordion Spread */}
+        <div className="pt-8 border-t border-[#E2E3E0] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+          <div className="lg:col-span-4 space-y-3">
+            <span className="folio-eyebrow">PROTOCOL QUESTIONS</span>
+            <h3 className="font-serif text-3xl text-[#18191B] font-normal leading-tight">
+              Governance, calibration &amp; <span className="italic text-[#52555A]">field constraints.</span>
+            </h3>
+            <p className="font-sans text-xs sm:text-sm text-[#52555A] leading-relaxed">
+              Essential clarifications regarding investigational scope, hardware compatibility, and ephemeral video retention.
+            </p>
+          </div>
+          <div className="lg:col-span-8">
+            <EditorialAccordion items={CLINICAL_FAQ_ITEMS} defaultOpenId="faq-diagnostic" />
+          </div>
+        </div>
       </div>
     </section>
   );

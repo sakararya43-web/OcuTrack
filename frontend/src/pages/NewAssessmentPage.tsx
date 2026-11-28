@@ -8,6 +8,7 @@ import { PROTOCOL_VERSION } from '../lib/constants';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
 import { ErrorAlert } from '../components/common/ErrorAlert';
 import { CreatePatientModal } from '../components/patients/CreatePatientModal';
+import { EditorialSectionHeader } from '../components/design-system';
 import { ApiClientError } from '../services/apiClient';
 import { soundFx } from '../lib/soundFx';
 import { useTranslation } from '../i18n';
@@ -31,7 +32,6 @@ export const NewAssessmentPage: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [creationError, setCreationError] = useState<string | null>(null);
   const [createdAssessment, setCreatedAssessment] = useState<AssessmentSummary | null>(null);
-
   const [isPatientModalOpen, setIsPatientModalOpen] = useState<boolean>(false);
 
   const fetchPatientList = async () => {
@@ -113,40 +113,47 @@ export const NewAssessmentPage: React.FC = () => {
   const selectedPatient = patients.find((p) => p.patient_id === selectedPatientId);
 
   return (
-    <div className="max-w-3xl mx-auto space-y-8 text-[#0F172A]">
-      {/* Title */}
-      <div className="border-b border-[#E2E8F0] pb-6 space-y-2">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#F1F5F9] text-[#0F172A] border border-[#E2E8F0]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E]" />
-            {t('newAssessmentPage.badge')}
-          </span>
-        </div>
-        <h1 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#0F172A] tracking-tight">
-          {t('newAssessmentPage.headingMain')} <span className="italic text-[#475569]">{t('newAssessmentPage.headingItalic')}</span>
-        </h1>
-        <p className="text-sm text-[#475569] font-normal leading-relaxed font-sans">
-          {t('newAssessmentPage.subtitle')}
-        </p>
-      </div>
+    <div className="max-w-3xl mx-auto space-y-8 text-[#18191B]">
+      <EditorialSectionHeader
+        as="h1"
+        eyebrow={t('newAssessmentPage.badge')}
+        title={t('newAssessmentPage.headingMain')}
+        italicTitle={t('newAssessmentPage.headingItalic')}
+        subtitle={t('newAssessmentPage.subtitle')}
+      />
 
       {createdAssessment ? (
-        <div className="panel-ramp p-8 sm:p-10 space-y-6 text-center shadow-ramp-card">
-          <div className="w-12 h-12 rounded-lg bg-[#F0FDF4] text-[#0F766E] border border-[#BBF7D0] flex items-center justify-center mx-auto">
+        <div className="panel-folio border-t-[3px] border-t-[#0F766E] p-8 sm:p-10 space-y-6 text-center">
+          <div className="w-12 h-12 rounded-[2px] bg-[#F0FDF4] text-[#0F766E] border border-[#BBF7D0] flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-6 h-6" />
           </div>
-          <div className="space-y-1.5">
-            <h2 className="text-xl sm:text-2xl font-semibold text-[#0F172A] tracking-tight">{t('newAssessmentPage.createdTitle')}</h2>
-            <p className="text-xs sm:text-sm text-[#475569] max-w-md mx-auto font-mono">
-              {t('newAssessmentPage.createdDescPrefix')} <code className="font-mono font-semibold text-[#0F172A] bg-[#F1F5F9] px-2 py-0.5 rounded border border-[#E2E8F0]">{createdAssessment.assessment_id}</code> {t('newAssessmentPage.createdDescMiddle')}{' '}
-              <span className="font-semibold text-[#0F172A]">{selectedPatient?.pseudonymous_code}</span>.
+          <div className="space-y-2">
+            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#18191B] tracking-tight">
+              {t('newAssessmentPage.createdTitle')}
+            </h2>
+            <p className="text-xs sm:text-sm text-[#52555A] max-w-md mx-auto font-mono">
+              {t('newAssessmentPage.createdDescPrefix')}{' '}
+              <code className="font-mono font-semibold text-[#18191B] bg-[#F4F3EF] px-2 py-0.5 rounded-[2px] border border-[#E2E3E0]">
+                {createdAssessment.assessment_id}
+              </code>{' '}
+              {t('newAssessmentPage.createdDescMiddle')}{' '}
+              <span className="font-semibold text-[#18191B]">{selectedPatient?.pseudonymous_code}</span>.
             </p>
           </div>
 
-          <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-4 text-xs text-left max-w-md mx-auto space-y-2 font-mono">
-            <div className="flex justify-between"><span className="text-[#64748B]">{t('newAssessmentPage.protocolLabel')}</span> <span className="text-[#0F172A] font-semibold">{createdAssessment.protocol_version || PROTOCOL_VERSION}</span></div>
-            <div className="flex justify-between"><span className="text-[#64748B]">{t('newAssessmentPage.statusLabel')}</span> <span className="text-[#0F766E] font-semibold">{createdAssessment.status}</span></div>
-            <div className="flex justify-between"><span className="text-[#64748B]">{t('newAssessmentPage.qualityGateLabel')}</span> <span className="text-[#0F172A]">{createdAssessment.quality_status}</span></div>
+          <div className="border border-[#E2E3E0] divide-y divide-[#E2E3E0] bg-[#F9F9F7] rounded-[2px] text-xs text-left max-w-md mx-auto font-mono">
+            <div className="p-3 flex justify-between">
+              <span className="text-[#7A7E85]">{t('newAssessmentPage.protocolLabel')}</span>
+              <span className="text-[#18191B] font-semibold">{createdAssessment.protocol_version || PROTOCOL_VERSION}</span>
+            </div>
+            <div className="p-3 flex justify-between">
+              <span className="text-[#7A7E85]">{t('newAssessmentPage.statusLabel')}</span>
+              <span className="text-[#0F766E] font-semibold">{createdAssessment.status}</span>
+            </div>
+            <div className="p-3 flex justify-between">
+              <span className="text-[#7A7E85]">{t('newAssessmentPage.qualityGateLabel')}</span>
+              <span className="text-[#18191B]">{createdAssessment.quality_status}</span>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -157,7 +164,7 @@ export const NewAssessmentPage: React.FC = () => {
                   : `/assessments/${createdAssessment.assessment_id}/pupil-test`
               }
               onClick={() => soundFx.playClick()}
-              className="btn-ramp-primary text-xs py-2.5 px-5 shadow-sm"
+              className="btn-editorial-primary rounded-[2px]"
             >
               <Video className="w-3.5 h-3.5" />
               <span>
@@ -174,7 +181,7 @@ export const NewAssessmentPage: React.FC = () => {
                 setCreatedAssessment(null);
                 setConsentConfirmed(false);
               }}
-              className="btn-ramp-secondary text-xs py-2.5 px-4"
+              className="btn-editorial-secondary rounded-[2px]"
             >
               {t('newAssessmentPage.startAnother')}
             </button>
@@ -182,14 +189,12 @@ export const NewAssessmentPage: React.FC = () => {
         </div>
       ) : (
         <form onSubmit={handleStartAssessment} className="space-y-6">
-          {creationError && (
-            <ErrorAlert message={creationError} />
-          )}
+          {creationError && <ErrorAlert message={creationError} />}
 
-          {/* Patient Selection Card */}
-          <div className="panel-ramp p-6 sm:p-8 space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
-              <h3 className="font-mono text-xs uppercase tracking-wider text-[#0F172A] font-semibold">
+          {/* Step 01: Participant Selection */}
+          <div className="panel-folio p-6 sm:p-8 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E2E3E0]">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#18191B] font-semibold">
                 {t('newAssessmentPage.step1Title')}
               </h3>
               <button
@@ -198,7 +203,7 @@ export const NewAssessmentPage: React.FC = () => {
                   soundFx.playClick();
                   setIsPatientModalOpen(true);
                 }}
-                className="text-xs font-mono text-[#0F172A] hover:underline font-medium"
+                className="text-xs font-mono text-[#0F766E] hover:underline underline-offset-4 font-semibold"
               >
                 {t('newAssessmentPage.registerNewPatient')}
               </button>
@@ -213,12 +218,12 @@ export const NewAssessmentPage: React.FC = () => {
                 onRetry={fetchPatientList}
               />
             ) : patients.length === 0 ? (
-              <div className="text-center py-6 bg-[#F8FAFC] rounded-lg border border-[#E2E8F0] p-5">
-                <p className="text-xs font-mono text-[#475569] mb-3">{t('newAssessmentPage.noParticipants')}</p>
+              <div className="text-center py-6 bg-[#F9F9F7] rounded-[2px] border border-[#E2E3E0] p-5">
+                <p className="text-xs font-mono text-[#52555A] mb-3">{t('newAssessmentPage.noParticipants')}</p>
                 <button
                   type="button"
                   onClick={() => setIsPatientModalOpen(true)}
-                  className="btn-ramp-primary text-xs py-2 px-4 shadow-sm"
+                  className="btn-editorial-primary rounded-[2px]"
                 >
                   {t('newAssessmentPage.createRecord')}
                 </button>
@@ -231,10 +236,10 @@ export const NewAssessmentPage: React.FC = () => {
                     soundFx.playHover();
                     setSelectedPatientId(e.target.value);
                   }}
-                  className="w-full px-3 py-2 text-xs border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] focus:outline-none focus:border-[#0F172A] focus:bg-white font-mono rounded-lg"
+                  className="w-full px-3 py-2.5 text-xs border border-[#C8CAC4] bg-[#F9F9F7] text-[#18191B] focus:outline-none focus:border-[#18191B] focus:bg-[#FFFFFF] font-mono rounded-[2px]"
                   required
                 >
-                  <option value="" disabled className="text-gray-400">
+                  <option value="" disabled>
                     {t('newAssessmentPage.selectPlaceholder')}
                   </option>
                   {patients.map((p) => (
@@ -244,97 +249,80 @@ export const NewAssessmentPage: React.FC = () => {
                   ))}
                 </select>
                 {selectedPatient && (
-                  <p className="mt-1.5 text-xs font-mono text-[#475569]">
-                    {t('newAssessmentPage.selectedPrefix')} <strong className="text-[#0F172A]">{selectedPatient.pseudonymous_code}</strong> &bull; {t('newAssessmentPage.consentStatusLabel')}{' '}
-                    <span className="text-[#0F766E] font-medium">{selectedPatient.consent_status}</span>
+                  <p className="mt-1.5 text-xs font-mono text-[#52555A]">
+                    {t('newAssessmentPage.selectedPrefix')}{' '}
+                    <strong className="text-[#18191B]">{selectedPatient.pseudonymous_code}</strong> ·{' '}
+                    {t('newAssessmentPage.consentStatusLabel')}{' '}
+                    <span className="text-[#0F766E] font-semibold">{selectedPatient.consent_status}</span>
                   </p>
                 )}
               </div>
             )}
           </div>
 
-          {/* Test Protocol & Environment Card */}
-          <div className="panel-ramp p-6 sm:p-8 space-y-5">
-            <h3 className="font-mono text-xs uppercase tracking-wider text-[#0F172A] font-semibold pb-3 border-b border-[#E2E8F0]">
+          {/* Step 02: Protocol Battery & Ambient Conditions */}
+          <div className="panel-folio p-6 sm:p-8 space-y-5">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#18191B] font-semibold pb-3 border-b border-[#E2E3E0]">
               {t('newAssessmentPage.step2Title')}
             </h3>
 
             <div className="space-y-2.5">
-              <label className="block text-xs font-mono text-[#475569] uppercase tracking-wider font-semibold">
+              <label className="block text-[10px] font-mono text-[#7A7E85] uppercase tracking-[0.12em] font-semibold">
                 {t('newAssessmentPage.evalBattery')}
               </label>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <label
-                  onClick={() => soundFx.playHover()}
-                  className={`p-4 rounded-lg border cursor-pointer flex flex-col justify-between text-xs transition-colors ${
-                    testType === 'both'
-                      ? 'border-[#0F172A] bg-[#F8FAFC] text-[#0F172A]'
-                      : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#CBD5E1]'
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="testType"
-                    value="both"
-                    checked={testType === 'both'}
-                    onChange={() => setTestType('both')}
-                    className="sr-only"
-                  />
-                  <span className="font-semibold text-[#0F172A] text-xs">{t('newAssessmentPage.batteryBoth')}</span>
-                  <span className="text-[11px] text-[#475569] mt-1.5 font-normal">{t('newAssessmentPage.batteryBothDesc')}</span>
-                </label>
-
-                <label
-                  onClick={() => soundFx.playHover()}
-                  className={`p-4 rounded-lg border cursor-pointer flex flex-col justify-between text-xs transition-colors ${
-                    testType === 'pupil_reflex'
-                      ? 'border-[#0F172A] bg-[#F8FAFC] text-[#0F172A]'
-                      : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#CBD5E1]'
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="testType"
-                    value="pupil_reflex"
-                    checked={testType === 'pupil_reflex'}
-                    onChange={() => setTestType('pupil_reflex')}
-                    className="sr-only"
-                  />
-                  <span className="font-semibold text-[#0F172A] text-xs">{t('newAssessmentPage.batteryPupil')}</span>
-                  <span className="text-[11px] text-[#475569] mt-1.5 font-normal">{t('newAssessmentPage.batteryPupilDesc')}</span>
-                </label>
-
-                <label
-                  onClick={() => soundFx.playHover()}
-                  className={`p-4 rounded-lg border cursor-pointer flex flex-col justify-between text-xs transition-colors ${
-                    testType === 'smooth_pursuit'
-                      ? 'border-[#0F172A] bg-[#F8FAFC] text-[#0F172A]'
-                      : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#CBD5E1]'
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="testType"
-                    value="smooth_pursuit"
-                    checked={testType === 'smooth_pursuit'}
-                    onChange={() => setTestType('smooth_pursuit')}
-                    className="sr-only"
-                  />
-                  <span className="font-semibold text-[#0F172A] text-xs">{t('newAssessmentPage.batteryPursuit')}</span>
-                  <span className="text-[11px] text-[#475569] mt-1.5 font-normal">{t('newAssessmentPage.batteryPursuitDesc')}</span>
-                </label>
+              <div className="grid grid-cols-1 sm:grid-cols-3 border border-[#C8CAC4] divide-y sm:divide-y-0 sm:divide-x divide-[#C8CAC4] rounded-[2px] bg-[#FFFFFF]">
+                {[
+                  {
+                    val: 'both' as const,
+                    title: t('newAssessmentPage.batteryBoth'),
+                    desc: t('newAssessmentPage.batteryBothDesc'),
+                  },
+                  {
+                    val: 'pupil_reflex' as const,
+                    title: t('newAssessmentPage.batteryPupil'),
+                    desc: t('newAssessmentPage.batteryPupilDesc'),
+                  },
+                  {
+                    val: 'smooth_pursuit' as const,
+                    title: t('newAssessmentPage.batteryPursuit'),
+                    desc: t('newAssessmentPage.batteryPursuitDesc'),
+                  },
+                ].map((opt) => {
+                  const selected = testType === opt.val;
+                  return (
+                    <label
+                      key={opt.val}
+                      onClick={() => soundFx.playHover()}
+                      className={`p-4 cursor-pointer flex flex-col justify-between text-xs transition-colors relative ${
+                        selected ? 'bg-[#F4F3EF]' : 'bg-[#FFFFFF] hover:bg-[#F9F9F7]'
+                      }`}
+                    >
+                      {selected && <span className="absolute top-0 left-0 right-0 h-[3px] bg-[#132826]" />}
+                      <input
+                        type="radio"
+                        name="testType"
+                        value={opt.val}
+                        checked={selected}
+                        onChange={() => setTestType(opt.val)}
+                        className="sr-only"
+                      />
+                      <span className="font-semibold text-[#18191B] text-xs">{opt.title}</span>
+                      <span className="text-[11px] text-[#52555A] mt-2 leading-relaxed">{opt.desc}</span>
+                    </label>
+                  );
+                })}
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div className="space-y-1.5">
-                <label className="block text-xs font-mono text-[#475569] uppercase tracking-wider font-semibold">
+                <label className="block text-[10px] font-mono text-[#7A7E85] uppercase tracking-[0.12em] font-semibold">
                   {t('newAssessmentPage.lightingMethodLabel')}
                 </label>
                 <select
                   value={lightingMethod}
                   onChange={(e) => setLightingMethod(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] focus:outline-none focus:border-[#0F172A] focus:bg-white font-mono rounded-lg"
+                  className="w-full px-3 py-2 text-xs border border-[#C8CAC4] bg-[#F9F9F7] text-[#18191B] focus:outline-none focus:border-[#18191B] focus:bg-[#FFFFFF] font-mono rounded-[2px]"
                 >
                   <option value="controlled_ambient">{t('newAssessmentPage.lightingMethods.controlled_ambient')}</option>
                   <option value="calibrated_external_luminaire">{t('newAssessmentPage.lightingMethods.calibrated_external_luminaire')}</option>
@@ -344,7 +332,7 @@ export const NewAssessmentPage: React.FC = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-mono text-[#475569] uppercase tracking-wider font-semibold">
+                <label className="block text-[10px] font-mono text-[#7A7E85] uppercase tracking-[0.12em] font-semibold">
                   {t('newAssessmentPage.notesLabel')}
                 </label>
                 <input
@@ -352,26 +340,24 @@ export const NewAssessmentPage: React.FC = () => {
                   value={lightingNotes}
                   onChange={(e) => setLightingNotes(e.target.value)}
                   placeholder={t('newAssessmentPage.notesPlaceholder')}
-                  className="w-full px-3 py-2 text-xs border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] focus:outline-none focus:border-[#0F172A] focus:bg-white font-mono rounded-lg"
+                  className="w-full px-3 py-2 text-xs border border-[#C8CAC4] bg-[#F9F9F7] text-[#18191B] focus:outline-none focus:border-[#18191B] focus:bg-[#FFFFFF] font-mono rounded-[2px]"
                 />
               </div>
             </div>
           </div>
 
-          {/* Consent & Safety Confirmation */}
-          <div className="panel-ramp p-6 sm:p-8 space-y-4">
-            <h3 className="font-mono text-xs uppercase tracking-wider text-[#0F172A] font-semibold pb-3 border-b border-[#E2E8F0]">
+          {/* Step 03: Informed Scope & Consent Gate */}
+          <div className="panel-folio p-6 sm:p-8 space-y-4">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#18191B] font-semibold pb-3 border-b border-[#E2E3E0]">
               {t('newAssessmentPage.step3Title')}
             </h3>
 
-            <div className="p-3.5 bg-[#FFFBEB] border border-[#FDE68A] rounded-lg text-xs text-[#475569] space-y-1 leading-relaxed font-sans">
+            <div className="p-4 bg-[#FFFBEB] border border-[#FDE68A] border-l-[3px] border-l-[#B45309] rounded-[2px] text-xs text-[#52555A] space-y-1 leading-relaxed font-sans">
               <div className="flex items-center gap-1.5 font-semibold text-[#B45309]">
                 <ShieldAlert className="w-4 h-4 shrink-0" />
                 <span>{t('newAssessmentPage.safetyNoticeTitle')}</span>
               </div>
-              <p className="font-normal">
-                {t('newAssessmentPage.safetyNoticeDesc')}
-              </p>
+              <p>{t('newAssessmentPage.safetyNoticeDesc')}</p>
             </div>
 
             <label className="flex items-start gap-2.5 cursor-pointer pt-1">
@@ -383,15 +369,15 @@ export const NewAssessmentPage: React.FC = () => {
                   soundFx.playClick();
                   setConsentConfirmed(e.target.checked);
                 }}
-                className="mt-0.5 accent-[#0F172A] rounded"
+                className="mt-0.5 accent-[#132826] rounded-[2px]"
               />
-              <span className="text-xs text-[#475569] leading-normal font-sans">
-                <strong className="text-[#0F172A] font-medium font-mono">{t('newAssessmentPage.consentBold')}</strong> {t('newAssessmentPage.consentDesc')}
+              <span className="text-xs text-[#52555A] leading-normal font-sans">
+                <strong className="text-[#18191B] font-semibold font-mono">{t('newAssessmentPage.consentBold')}</strong>{' '}
+                {t('newAssessmentPage.consentDesc')}
               </span>
             </label>
           </div>
 
-          {/* Submission Buttons */}
           <div className="flex items-center justify-end gap-3 pt-2">
             <button
               type="button"
@@ -399,14 +385,14 @@ export const NewAssessmentPage: React.FC = () => {
                 soundFx.playClick();
                 navigate('/patients');
               }}
-              className="btn-ramp-secondary text-xs py-2 px-4"
+              className="btn-editorial-secondary rounded-[2px]"
             >
               {t('newAssessmentPage.cancel')}
             </button>
             <button
               type="submit"
               disabled={isSubmitting || !consentConfirmed || !selectedPatientId}
-              className="btn-ramp-primary text-xs py-2.5 px-5 disabled:opacity-50 shadow-sm"
+              className="btn-editorial-primary rounded-[2px] disabled:opacity-50"
             >
               {isSubmitting ? (
                 t('newAssessmentPage.initializing')
@@ -432,3 +418,5 @@ export const NewAssessmentPage: React.FC = () => {
     </div>
   );
 };
+
+export default NewAssessmentPage;

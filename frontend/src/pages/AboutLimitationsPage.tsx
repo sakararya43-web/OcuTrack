@@ -14,87 +14,87 @@ import {
 import { APP_NAME, NON_DIAGNOSTIC_DISCLAIMER } from '../lib/constants';
 import { soundFx } from '../lib/soundFx';
 import { useTranslation } from '../i18n';
+import { EditorialSectionHeader } from '../components/design-system';
 
 export const AboutLimitationsPage: React.FC = () => {
   const { t, dict } = useTranslation();
 
   return (
-    <div className="max-w-4xl mx-auto space-y-10 text-[#0F172A]">
-      {/* Page Header */}
-      <div className="space-y-3 border-b border-[#E2E8F0] pb-6">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#F1F5F9] text-[#0F172A] border border-[#E2E8F0]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E]" />
-            {t('aboutPage.badge')}
-          </span>
-        </div>
-        <h1 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#0F172A] tracking-tight">
-          {t('aboutPage.headingPrefix')} {APP_NAME} {t('aboutPage.headingSuffix')}
-        </h1>
-        <p className="text-sm sm:text-base text-[#475569] font-normal leading-relaxed font-sans max-w-2xl">
-          {t('aboutPage.subtitle')}
-        </p>
-      </div>
+    <div className="max-w-4xl mx-auto space-y-10 text-[#18191B]">
+      <EditorialSectionHeader
+        as="h1"
+        eyebrow={t('aboutPage.badge')}
+        title={`${t('aboutPage.headingPrefix')} ${APP_NAME} ${t('aboutPage.headingSuffix')}`}
+        subtitle={t('aboutPage.subtitle')}
+      />
 
       {/* Mandatory Non-Diagnostic Notice */}
-      <div className="panel-ramp p-6 sm:p-8 space-y-4 shadow-sm border-l-4 border-l-[#B45309]">
+      <div className="panel-folio p-6 sm:p-8 space-y-4 border-l-[4px] border-l-[#B45309]">
         <div className="flex items-start gap-3.5">
-          <div className="p-2 rounded-md bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A] shrink-0">
+          <div className="p-2 rounded-[2px] bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A] shrink-0">
             <ShieldAlert className="w-5 h-5" />
           </div>
           <div className="space-y-1">
-            <h2 className="font-mono text-xs font-semibold text-[#0F172A] uppercase tracking-wider">
+            <h2 className="font-mono text-xs font-semibold text-[#18191B] uppercase tracking-[0.12em]">
               {t('aboutPage.notDiagnosticTitle')}
             </h2>
-            <p className="text-xs sm:text-sm text-[#475569] leading-relaxed font-sans font-normal">
+            <p className="text-xs sm:text-sm text-[#52555A] leading-relaxed font-sans">
               {t('common.disclaimer', NON_DIAGNOSTIC_DISCLAIMER)}
             </p>
           </div>
         </div>
-        <div className="pt-3 text-xs text-[#475569] border-t border-[#E2E8F0] font-sans font-normal">
-          <strong className="text-[#0F172A] font-mono uppercase text-[10px] block mb-0.5">{t('aboutPage.intendedScopeLabel')}</strong> {t('aboutPage.intendedScopeDesc')}
+        <div className="pt-3 text-xs text-[#52555A] border-t border-[#E2E3E0] font-sans">
+          <strong className="text-[#18191B] font-mono uppercase text-[10px] tracking-wider block mb-0.5">
+            {t('aboutPage.intendedScopeLabel')}
+          </strong>
+          {t('aboutPage.intendedScopeDesc')}
         </div>
       </div>
 
-      {/* Scope Comparison Table: Can vs Cannot */}
-      <div className="panel-ramp p-6 sm:p-8 space-y-6 shadow-sm">
-        <div>
-          <h2 className="font-mono text-xs uppercase tracking-wider text-[#64748B] font-semibold">
-            {t('aboutPage.scopeTitle')}
-          </h2>
-          <p className="text-xs text-[#475569] mt-0.5 font-normal font-sans">
-            {t('aboutPage.scopeSubtitle')}
-          </p>
+      {/* 01. Scope Comparison Folio: Measures vs Does NOT Conclude */}
+      <div className="panel-folio p-6 sm:p-8 space-y-6">
+        <div className="border-b border-[#E2E3E0] pb-4 flex items-baseline gap-2.5">
+          <span className="font-serif italic text-xl text-[#A6362F]">01.</span>
+          <div>
+            <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-[#18191B] font-semibold">
+              {t('aboutPage.scopeTitle')}
+            </h2>
+            <p className="text-xs text-[#52555A] mt-0.5 font-sans">
+              {t('aboutPage.scopeSubtitle')}
+            </p>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-mono text-xs">
-          {/* What OcuTrack Does */}
-          <div className="bg-[#F8FAFC] border border-[#BBF7D0] rounded-xl p-5 space-y-3.5">
-            <div className="flex items-center gap-2 text-[#0F766E] uppercase tracking-wider text-[11px] font-semibold">
+        <div className="grid grid-cols-1 md:grid-cols-2 border border-[#E2E3E0] divide-y md:divide-y-0 md:divide-x divide-[#E2E3E0] rounded-[2px] font-mono text-xs bg-[#F9F9F7]">
+          <div className="p-5 sm:p-6 space-y-3.5">
+            <div className="flex items-center gap-2 text-[#0F766E] uppercase tracking-[0.1em] text-[11px] font-semibold">
               <CheckCircle2 className="w-4 h-4" />
               <span>{t('aboutPage.whatMeasuresTitle')}</span>
             </div>
-            <ul className="text-[#475569] space-y-2.5 leading-relaxed font-sans text-xs font-normal">
+            <ul className="text-[#52555A] space-y-2.5 leading-relaxed font-sans text-xs">
               {dict.aboutPage.whatMeasures.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <span className="text-[#0F766E] font-bold">&bull;</span>
-                  <span><strong className="text-[#0F172A] font-medium font-mono">{item.strong}</strong> {item.text}</span>
+                  <span className="text-[#0F766E] font-bold">·</span>
+                  <span>
+                    <strong className="text-[#18191B] font-semibold font-mono">{item.strong}</strong> {item.text}
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* What OcuTrack Does NOT Do */}
-          <div className="bg-[#F8FAFC] border border-[#FECACA] rounded-xl p-5 space-y-3.5">
-            <div className="flex items-center gap-2 text-[#B91C1C] uppercase tracking-wider text-[11px] font-semibold">
+          <div className="p-5 sm:p-6 space-y-3.5">
+            <div className="flex items-center gap-2 text-[#A6362F] uppercase tracking-[0.1em] text-[11px] font-semibold">
               <XCircle className="w-4 h-4" />
               <span>{t('aboutPage.whatNotTitle')}</span>
             </div>
-            <ul className="text-[#475569] space-y-2.5 leading-relaxed font-sans text-xs font-normal">
+            <ul className="text-[#52555A] space-y-2.5 leading-relaxed font-sans text-xs">
               {dict.aboutPage.whatNot.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <span className="text-[#B91C1C] font-bold">&bull;</span>
-                  <span><strong className="text-[#0F172A] font-medium font-mono">{item.strong}</strong> {item.text}</span>
+                  <span className="text-[#A6362F] font-bold">·</span>
+                  <span>
+                    <strong className="text-[#18191B] font-semibold font-mono">{item.strong}</strong> {item.text}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -102,104 +102,107 @@ export const AboutLimitationsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Hardware & Constraints */}
-      <div className="panel-ramp p-6 sm:p-8 space-y-5 shadow-sm">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-md bg-[#F1F5F9] border border-[#E2E8F0] text-[#0F172A] flex items-center justify-center">
-            <Video className="w-4 h-4 text-[#475569]" />
+      {/* 02. Hardware & Constraints */}
+      <div className="panel-folio p-6 sm:p-8 space-y-5">
+        <div className="flex items-center gap-3 border-b border-[#E2E3E0] pb-4">
+          <span className="font-serif italic text-xl text-[#A6362F]">02.</span>
+          <div className="w-8 h-8 rounded-[2px] bg-[#F4F3EF] border border-[#E2E3E0] text-[#18191B] flex items-center justify-center shrink-0">
+            <Video className="w-4 h-4 text-[#52555A]" />
           </div>
           <div>
-            <h2 className="font-mono text-xs uppercase tracking-wider text-[#0F172A] font-semibold">
+            <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-[#18191B] font-semibold">
               {t('aboutPage.hardwareTitle')}
             </h2>
-            <p className="text-xs text-[#475569] font-normal font-sans">
+            <p className="text-xs text-[#52555A] font-sans">
               {t('aboutPage.hardwareSubtitle')}
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
-          <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-4 space-y-1.5">
-            <h3 className="text-[#0F172A] flex items-center gap-1.5 font-semibold uppercase text-[11px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 border border-[#E2E3E0] divide-y sm:divide-y-0 sm:divide-x divide-[#E2E3E0] bg-[#F9F9F7] rounded-[2px] text-xs font-mono">
+          <div className="p-5 space-y-1.5">
+            <h3 className="text-[#18191B] flex items-center gap-1.5 font-semibold uppercase text-[11px]">
               <AlertTriangle className="w-3.5 h-3.5 text-[#B45309]" />
               {t('aboutPage.fpsTitle')}
             </h3>
-            <p className="text-[#475569] leading-relaxed font-sans font-normal">
+            <p className="text-[#52555A] leading-relaxed font-sans">
               {t('aboutPage.fpsDesc')}
             </p>
           </div>
 
-          <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-4 space-y-1.5">
-            <h3 className="text-[#0F172A] flex items-center gap-1.5 font-semibold uppercase text-[11px]">
+          <div className="p-5 space-y-1.5">
+            <h3 className="text-[#18191B] flex items-center gap-1.5 font-semibold uppercase text-[11px]">
               <AlertTriangle className="w-3.5 h-3.5 text-[#B45309]" />
               {t('aboutPage.exposureTitle')}
             </h3>
-            <p className="text-[#475569] leading-relaxed font-sans font-normal">
+            <p className="text-[#52555A] leading-relaxed font-sans">
               {t('aboutPage.exposureDesc')}
             </p>
           </div>
         </div>
       </div>
 
-      {/* Machine Learning Status */}
-      <div className="panel-ramp p-6 sm:p-8 space-y-4 shadow-sm">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-md bg-[#F1F5F9] border border-[#E2E8F0] text-[#0F172A] flex items-center justify-center">
-            <Cpu className="w-4 h-4 text-[#475569]" />
+      {/* 03. Machine Learning Status */}
+      <div id="tcn-model" className="panel-folio p-6 sm:p-8 space-y-4">
+        <div className="flex items-center gap-3 border-b border-[#E2E3E0] pb-4">
+          <span className="font-serif italic text-xl text-[#A6362F]">03.</span>
+          <div className="w-8 h-8 rounded-[2px] bg-[#F4F3EF] border border-[#E2E3E0] text-[#18191B] flex items-center justify-center shrink-0">
+            <Cpu className="w-4 h-4 text-[#52555A]" />
           </div>
           <div>
-            <h2 className="font-mono text-xs uppercase tracking-wider text-[#0F172A] font-semibold">
+            <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-[#18191B] font-semibold">
               {t('aboutPage.mlTitle')}
             </h2>
-            <p className="text-xs text-[#475569] font-normal font-sans">
+            <p className="text-xs text-[#52555A] font-sans">
               {t('aboutPage.mlSubtitle')}
             </p>
           </div>
         </div>
 
-        <div className="p-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-xs space-y-2 font-mono">
+        <div className="p-4 bg-[#F9F9F7] border border-[#E2E3E0] rounded-[2px] text-xs space-y-2 font-mono">
           <div className="flex items-center justify-between">
-            <span className="inline-flex px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-white text-[#0F172A] border border-[#E2E8F0] uppercase">
+            <span className="inline-flex px-2 py-0.5 rounded-[2px] text-[10px] font-mono font-semibold bg-[#FFFFFF] text-[#18191B] border border-[#C8CAC4] uppercase">
               {t('aboutPage.mlBadge')}
             </span>
-            <span className="text-[10px] text-[#64748B]">TCN-v0.1</span>
+            <span className="text-[10px] text-[#7A7E85]">TCN-v0.1</span>
           </div>
-          <p className="leading-relaxed text-[#475569] font-sans font-normal">
+          <p className="leading-relaxed text-[#52555A] font-sans">
             {t('aboutPage.mlDesc')}
           </p>
         </div>
       </div>
 
-      {/* Privacy & Data Governance */}
-      <div className="panel-ramp p-6 sm:p-8 space-y-4 shadow-sm" id="privacy">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-md bg-[#F1F5F9] border border-[#E2E8F0] text-[#0F172A] flex items-center justify-center">
-            <Lock className="w-4 h-4 text-[#475569]" />
+      {/* 04. Privacy & Ephemeral Retention */}
+      <div id="privacy" className="panel-folio p-6 sm:p-8 space-y-4">
+        <div className="flex items-center gap-3 border-b border-[#E2E3E0] pb-4">
+          <span className="font-serif italic text-xl text-[#A6362F]">04.</span>
+          <div className="w-8 h-8 rounded-[2px] bg-[#F4F3EF] border border-[#E2E3E0] text-[#18191B] flex items-center justify-center shrink-0">
+            <Lock className="w-4 h-4 text-[#52555A]" />
           </div>
           <div>
-            <h2 className="font-mono text-xs uppercase tracking-wider text-[#0F172A] font-semibold">
+            <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-[#18191B] font-semibold">
               {t('aboutPage.privacyTitle')}
             </h2>
-            <p className="text-xs text-[#475569] font-normal font-sans">
+            <p className="text-xs text-[#52555A] font-sans">
               {t('aboutPage.privacySubtitle')}
             </p>
           </div>
         </div>
 
-        <div className="space-y-3 text-xs text-[#475569] leading-relaxed font-sans font-normal">
-          <p>
-            {t('aboutPage.privacyIntro')}
-          </p>
-          <ul className="list-disc list-inside space-y-2 pl-1 font-mono text-[11px] text-[#475569]">
+        <div className="space-y-3 text-xs text-[#52555A] leading-relaxed font-sans">
+          <p>{t('aboutPage.privacyIntro')}</p>
+          <ul className="list-disc list-inside space-y-2 pl-1 font-mono text-[11px] text-[#52555A]">
             {dict.aboutPage.privacyItems.map((item, idx) => (
-              <li key={idx}><strong className="text-[#0F172A]">{item.strong}</strong> {item.text}</li>
+              <li key={idx}>
+                <strong className="text-[#18191B]">{item.strong}</strong> {item.text}
+              </li>
             ))}
           </ul>
         </div>
       </div>
 
       {/* Footer Navigation */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#E2E8F0] text-xs font-mono">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#E2E3E0] text-xs font-mono">
         <Link
           to="/console"
           onClick={() => soundFx.playClick()}
@@ -211,7 +214,7 @@ export const AboutLimitationsPage: React.FC = () => {
         <Link
           to="/"
           onClick={() => soundFx.playClick()}
-          className="btn-ramp-primary text-xs py-2 px-4 shadow-sm"
+          className="btn-editorial-primary rounded-[2px]"
         >
           <span>{t('aboutPage.exploreLanding')}</span>
           <ArrowRight className="w-3.5 h-3.5" />

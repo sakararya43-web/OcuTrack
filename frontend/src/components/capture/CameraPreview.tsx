@@ -49,7 +49,7 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
   }, [videoRef, stream, isCameraActive]);
 
   return (
-    <div className={`relative bg-[#0F1117] rounded-xl overflow-hidden aspect-video flex items-center justify-center border border-[#27282D] shadow-ramp-card ${className}`}>
+    <div className={`relative bg-[#0E1C1B] rounded-[2px] overflow-hidden aspect-video flex items-center justify-center border border-[#243D3B] ${className}`}>
       {/* Video Element */}
       <video
         ref={videoRef}
@@ -61,24 +61,20 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
         }`}
       />
 
-      {/* Positioning Guide Overlay */}
+      {/* Calibrated Eye Alignment Reticle Overlay */}
       {isCameraActive && showOverlay && (
         <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-          {/* Eye zone target reticle */}
-          <div className="relative w-72 sm:w-88 h-32 border border-dashed border-[#0F766E]/50 rounded-full flex items-center justify-around px-8">
-            {/* Left Eye guide */}
-            <div className="w-14 h-10 border border-[#0F766E]/70 rounded-full flex items-center justify-center">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E]" />
+          <div className="relative w-72 sm:w-88 h-32 border border-dashed border-[#5EEAD4]/55 rounded-[2px] flex items-center justify-around px-8">
+            <div className="w-14 h-10 border border-[#5EEAD4]/75 rounded-[2px] flex items-center justify-center">
+              <span className="w-1.5 h-1.5 rounded-[1px] bg-[#5EEAD4]" />
             </div>
-            {/* Center crosshair */}
-            <div className="w-3 h-3 border-t border-b border-[#0F766E]/40" />
-            {/* Right Eye guide */}
-            <div className="w-14 h-10 border border-[#0F766E]/70 rounded-full flex items-center justify-center">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E]" />
+            <div className="w-3 h-3 border-t border-b border-[#5EEAD4]/45" />
+            <div className="w-14 h-10 border border-[#5EEAD4]/75 rounded-[2px] flex items-center justify-center">
+              <span className="w-1.5 h-1.5 rounded-[1px] bg-[#5EEAD4]" />
             </div>
           </div>
 
-          <div className="absolute bottom-3 left-4 text-[10px] font-mono text-white/70 bg-black/60 px-2 py-0.5 rounded">
+          <div className="absolute bottom-3 left-4 text-[10px] font-mono text-[#F2F4EF]/85 bg-[#132826]/90 px-2.5 py-1 rounded-[2px] border border-[#243D3B]">
             {t('capture.camera.alignEyes')}
           </div>
         </div>
@@ -87,12 +83,12 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
       {/* Idle / Inactive Overlay */}
       {!isCameraActive && !isLoading && !error && (
         <div className="text-center p-6 space-y-3 font-mono text-xs">
-          <div className="w-10 h-10 rounded-lg bg-white/10 text-white flex items-center justify-center mx-auto border border-white/10">
-            <Camera className="w-5 h-5 text-gray-300" />
+          <div className="w-10 h-10 rounded-[2px] bg-[#132826] text-[#F2F4EF] flex items-center justify-center mx-auto border border-[#243D3B]">
+            <Camera className="w-5 h-5 text-[#5EEAD4]" />
           </div>
           <div>
-            <h4 className="font-semibold text-white">{t('capture.camera.inactiveTitle')}</h4>
-            <p className="text-[11px] text-gray-400 mt-0.5">
+            <h4 className="font-semibold text-[#F2F4EF]">{t('capture.camera.inactiveTitle')}</h4>
+            <p className="text-[11px] text-[#9FB3AF] mt-0.5">
               {t('capture.camera.inactiveDesc')}
             </p>
           </div>
@@ -102,7 +98,7 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
               soundFx.playClick();
               onStartCamera();
             }}
-            className="btn-ramp-primary text-xs py-2 px-4 shadow-sm"
+            className="btn-editorial-accent rounded-[2px]"
           >
             <Camera className="w-3.5 h-3.5" />
             <span>{t('capture.camera.enableBtn')}</span>
@@ -112,21 +108,21 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
 
       {/* Loading Stream State */}
       {isLoading && (
-        <div className="text-center p-6 space-y-2 font-mono text-xs text-white">
-          <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-gray-400">{t('capture.camera.requestingStream')}</p>
+        <div className="text-center p-6 space-y-2 font-mono text-xs text-[#F2F4EF]">
+          <div className="w-6 h-6 border-2 border-[#5EEAD4] border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-[#9FB3AF]">{t('capture.camera.requestingStream')}</p>
         </div>
       )}
 
       {/* Error / Permission State */}
       {error && !isLoading && (
         <div className="text-center p-6 space-y-3 font-mono text-xs max-w-md">
-          <div className="w-10 h-10 rounded-lg bg-[#FEF2F2]/10 text-[#F87171] border border-[#F87171]/20 flex items-center justify-center mx-auto">
+          <div className="w-10 h-10 rounded-[2px] bg-[#FEF2F2]/10 text-[#FCA5A5] border border-[#FCA5A5]/25 flex items-center justify-center mx-auto">
             <AlertCircle className="w-5 h-5" />
           </div>
           <div>
-            <h4 className="font-semibold text-[#F87171]">{t('capture.camera.errorTitle')}</h4>
-            <p className="text-[11px] text-gray-300 mt-1 leading-relaxed">
+            <h4 className="font-semibold text-[#FCA5A5]">{t('capture.camera.errorTitle')}</h4>
+            <p className="text-[11px] text-[#C9D6D3] mt-1 leading-relaxed">
               {error.message || t('capture.camera.errorDefault')}
             </p>
           </div>
@@ -136,24 +132,24 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
               soundFx.playClick();
               onStartCamera();
             }}
-            className="btn-ramp-primary text-xs py-2 px-4 shadow-sm"
+            className="btn-editorial-accent rounded-[2px]"
           >
             <span>{t('capture.camera.retryAccess')}</span>
           </button>
         </div>
       )}
 
-      {/* Floating Diagnostics Strip (When Active) */}
+      {/* Instrument Diagnostics Strip */}
       {isCameraActive && (
         <div className="absolute top-3 left-3 right-3 flex items-center justify-between text-xs font-mono pointer-events-auto">
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded bg-black/60 backdrop-blur-sm border border-white/15 text-[#34D399] font-medium flex items-center gap-1.5 text-[10px]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
+            <span className="px-2.5 py-1 rounded-[2px] bg-[#132826]/92 border border-[#243D3B] text-[#5EEAD4] font-semibold flex items-center gap-1.5 text-[10px] uppercase tracking-wider">
+              <span className={`w-1.5 h-1.5 rounded-[1px] ${isRecording ? 'bg-[#A6362F]' : 'bg-[#5EEAD4]'}`} />
               {isRecording ? t('capture.camera.liveRecording') : t('capture.camera.feedActive')}
             </span>
 
             {observedSettings && (
-              <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-black/60 backdrop-blur-sm border border-white/10 text-gray-300 text-[10px]">
+              <span className="hidden sm:inline-block px-2.5 py-1 rounded-[2px] bg-[#132826]/92 border border-[#243D3B] text-[#C9D6D3] text-[10px]">
                 {observedSettings.width}x{observedSettings.height} @ {Math.round(observedSettings.frameRate || 30)} FPS
               </span>
             )}
@@ -164,8 +160,8 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
               <button
                 type="button"
                 onClick={() => onToggleTorch(!torchActive)}
-                className={`p-1.5 rounded bg-black/60 backdrop-blur-sm border border-white/15 transition-colors ${
-                  torchActive ? 'text-[#0F766E]' : 'text-gray-300'
+                className={`p-1.5 rounded-[2px] bg-[#132826]/92 border border-[#243D3B] transition-colors ${
+                  torchActive ? 'text-[#5EEAD4]' : 'text-[#C9D6D3]'
                 }`}
                 title={t('capture.camera.toggleTorch')}
               >
@@ -180,7 +176,7 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
                 onStopCamera();
               }}
               disabled={isRecording}
-              className="px-2 py-0.5 rounded bg-black/60 hover:bg-black/80 backdrop-blur-sm border border-white/15 text-gray-300 text-[10px] transition-colors disabled:opacity-50"
+              className="px-2.5 py-1 rounded-[2px] bg-[#132826]/92 hover:bg-[#18191B] border border-[#243D3B] text-[#C9D6D3] text-[10px] uppercase tracking-wider transition-colors disabled:opacity-50"
             >
               <CameraOff className="w-3 h-3 inline mr-1" />
               <span>{t('capture.camera.disconnect')}</span>

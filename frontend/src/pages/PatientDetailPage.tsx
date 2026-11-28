@@ -53,7 +53,7 @@ export const PatientDetailPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="panel-ramp p-16">
+      <div className="panel-folio p-16">
         <LoadingSpinner label={t('patientDetailPage.loadingLabel')} />
       </div>
     );
@@ -79,15 +79,11 @@ export const PatientDetailPage: React.FC = () => {
     );
   }
 
-  // Sort history chronologically descending
   const sortedHistory = [...history].sort(
     (a, b) => new Date(b.assessment_at).getTime() - new Date(a.assessment_at).getTime()
   );
-
-  // Baseline candidate: usually the earliest accepted assessment
   const baselineCandidate = sortedHistory.length > 0 ? sortedHistory[sortedHistory.length - 1] : null;
 
-  // Prepare trend data points across visits using actual backend-extracted features
   const trendData: LongitudinalDataPoint[] = sortedHistory
     .slice()
     .reverse()
@@ -100,8 +96,7 @@ export const PatientDetailPage: React.FC = () => {
     }));
 
   return (
-    <div className="space-y-8 text-[#0F172A]">
-      {/* Back button */}
+    <div className="space-y-8 text-[#18191B]">
       <div>
         <Link
           to="/patients"
@@ -113,62 +108,61 @@ export const PatientDetailPage: React.FC = () => {
         </Link>
       </div>
 
-      {/* Patient Profile Header Card (Ramp Style) */}
-      <div className="panel-ramp p-8 space-y-6 shadow-ramp-card">
+      {/* Editorial Participant Dossier Header */}
+      <div className="panel-folio border-t-[3px] border-t-[#132826] p-6 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-lg bg-[#F1F5F9] border border-[#E2E8F0] flex items-center justify-center font-mono text-[#0F172A]">
-              <User className="w-6 h-6 text-[#475569]" />
+            <div className="w-12 h-12 rounded-[2px] bg-[#F4F3EF] border border-[#E2E3E0] flex items-center justify-center font-mono text-[#18191B]">
+              <User className="w-5 h-5 text-[#52555A]" />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-3">
-                <h1 className="text-2xl sm:text-3xl font-semibold text-[#0F172A] font-mono tracking-tight">
+                <h1 className="font-serif text-3xl sm:text-4xl font-normal text-[#18191B] tracking-tight">
                   {patient.pseudonymous_code}
                 </h1>
                 <StatusBadge type="consent" status={patient.consent_status} />
               </div>
-              <p className="text-xs font-mono text-[#475569]">
-                {t('patientDetailPage.ageBand')} <span className="font-semibold text-[#0F172A]">{patient.age_band}</span> &bull; {t('patientDetailPage.enrolled')}{' '}
-                {formatDate(patient.created_at)}
+              <p className="text-xs font-mono text-[#52555A]">
+                {t('patientDetailPage.ageBand')}{' '}
+                <span className="font-semibold text-[#18191B]">{patient.age_band}</span> ·{' '}
+                {t('patientDetailPage.enrolled')} {formatDate(patient.created_at)}
               </p>
               {patient.context_notes && (
-                <div className="mt-2 text-xs bg-[#F8FAFC] text-[#475569] p-3 rounded-lg border border-[#E2E8F0] max-w-xl font-sans leading-relaxed">
+                <div className="mt-2 text-xs bg-[#F9F9F7] text-[#52555A] p-3.5 rounded-[2px] border border-[#E2E3E0] max-w-xl font-sans leading-relaxed">
                   {patient.context_notes}
                 </div>
               )}
             </div>
           </div>
 
-          <div className="flex sm:flex-col items-center sm:items-end gap-3">
-            <Link
-              to={`/assessments/new?patientId=${patient.patient_id}`}
-              onClick={() => soundFx.playClick()}
-              className="btn-ramp-primary text-xs py-2 px-4 shadow-sm"
-            >
-              <PlusCircle className="w-3.5 h-3.5" />
-              <span>{t('patientDetailPage.newAssessment')}</span>
-            </Link>
-          </div>
+          <Link
+            to={`/assessments/new?patientId=${patient.patient_id}`}
+            onClick={() => soundFx.playClick()}
+            className="btn-editorial-primary rounded-[2px] self-start"
+          >
+            <PlusCircle className="w-3.5 h-3.5" />
+            <span>{t('patientDetailPage.newAssessment')}</span>
+          </Link>
         </div>
 
-        {/* Clinical Safety Note */}
-        <div className="p-3.5 bg-[#FFFBEB] border border-[#FDE68A] rounded-lg flex items-start gap-2.5 text-xs text-[#475569] leading-relaxed font-sans">
+        <div className="p-3.5 bg-[#FFFBEB] border border-[#FDE68A] border-l-[3px] border-l-[#B45309] rounded-[2px] flex items-start gap-2.5 text-xs text-[#52555A] leading-relaxed font-sans">
           <ShieldAlert className="w-4 h-4 shrink-0 text-[#B45309] mt-0.5" />
           <span>
-            <strong className="font-medium text-[#0F172A]">{t('patientDetailPage.safetyScopeTitle')}</strong> {t('patientDetailPage.safetyScopeDesc')}
+            <strong className="font-semibold text-[#18191B]">{t('patientDetailPage.safetyScopeTitle')}</strong>{' '}
+            {t('patientDetailPage.safetyScopeDesc')}
           </span>
         </div>
       </div>
 
-      {/* Longitudinal Trend Chart (if multiple visits) */}
+      {/* Longitudinal Trajectory Folio */}
       {sortedHistory.length >= 2 && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
-            <h2 className="text-xs font-mono uppercase tracking-wider text-[#0F172A] flex items-center gap-2 font-semibold">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E3E0] pb-3">
+            <h2 className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#18191B] flex items-center gap-2 font-semibold">
               <Activity className="w-3.5 h-3.5 text-[#0F766E]" />
               <span>{t('patientDetailPage.trajectoryHeading')}</span>
             </h2>
-            <div className="flex items-center gap-1 p-1 bg-[#F1F5F9] border border-[#E2E8F0] rounded-lg font-mono text-xs">
+            <div className="inline-flex border border-[#C8CAC4] rounded-[2px] divide-x divide-[#C8CAC4] bg-[#FFFFFF] font-mono text-xs">
               {(['latency', 'velocity', 'gain'] as const).map((m) => (
                 <button
                   key={m}
@@ -177,37 +171,38 @@ export const PatientDetailPage: React.FC = () => {
                     soundFx.playHover();
                     setTrendMetric(m);
                   }}
-                  className={`px-3 py-1 rounded text-[11px] font-medium transition-colors ${trendMetric === m
-                    ? 'bg-white text-[#0F172A] shadow-sm font-semibold'
-                    : 'text-[#475569] hover:text-[#0F172A]'
-                    }`}
+                  className={`px-3 py-1.5 text-[11px] uppercase tracking-wider transition-colors ${
+                    trendMetric === m
+                      ? 'bg-[#18191B] text-[#FFFFFF] font-semibold'
+                      : 'text-[#52555A] hover:text-[#18191B] hover:bg-[#F4F3EF]'
+                  }`}
                 >
                   {m === 'latency'
                     ? t('patientDetailPage.metricLatency')
                     : m === 'velocity'
-                    ? t('patientDetailPage.metricVelocity')
-                    : t('patientDetailPage.metricGain')}
+                      ? t('patientDetailPage.metricVelocity')
+                      : t('patientDetailPage.metricGain')}
                 </button>
               ))}
             </div>
           </div>
-          <div className="panel-ramp p-6 shadow-ramp-card">
+          <div className="panel-folio p-6">
             <LongitudinalTrendChart data={trendData} metric={trendMetric} />
           </div>
         </div>
       )}
 
-      {/* Assessment History Section */}
+      {/* Assessment History Ledger Table */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+        <div className="flex items-center justify-between border-b border-[#E2E3E0] pb-3">
           <div className="flex items-center gap-2">
-            <History className="w-3.5 h-3.5 text-[#475569]" />
-            <h2 className="text-xs font-mono uppercase tracking-wider text-[#0F172A] font-semibold">
+            <History className="w-3.5 h-3.5 text-[#52555A]" />
+            <h2 className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#18191B] font-semibold">
               {t('patientDetailPage.historyHeading')}
             </h2>
           </div>
-          <span className="text-xs font-mono text-[#475569]">
-            {t('patientDetailPage.totalVisits')} <strong className="text-[#0F172A]">{history.length}</strong>
+          <span className="text-xs font-mono text-[#52555A]">
+            {t('patientDetailPage.totalVisits')} <strong className="text-[#18191B]">{history.length}</strong>
           </span>
         </div>
 
@@ -215,12 +210,12 @@ export const PatientDetailPage: React.FC = () => {
           <EmptyState
             title={t('patientDetailPage.emptyTitle')}
             description={t('patientDetailPage.emptyDesc')}
-            icon={<Calendar className="w-5 h-5 text-[#475569]" />}
+            icon={<Calendar className="w-5 h-5 text-[#52555A]" />}
             action={
               <Link
                 to={`/assessments/new?patientId=${patient.patient_id}`}
                 onClick={() => soundFx.playClick()}
-                className="btn-ramp-primary text-xs py-2 px-4 shadow-sm"
+                className="btn-editorial-primary rounded-[2px]"
               >
                 <PlusCircle className="w-3.5 h-3.5" />
                 <span>{t('patientDetailPage.captureBaseline')}</span>
@@ -228,51 +223,51 @@ export const PatientDetailPage: React.FC = () => {
             }
           />
         ) : (
-          <div className="panel-ramp overflow-hidden">
+          <div className="panel-folio overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse font-mono text-xs">
                 <thead>
-                  <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[10px] text-[#64748B] uppercase tracking-wider">
-                    <th className="px-6 py-3.5 font-semibold">{t('patientDetailPage.thDate')}</th>
-                    <th className="px-6 py-3.5 font-semibold">{t('patientDetailPage.thProtocol')}</th>
-                    <th className="px-6 py-3.5 font-semibold">{t('patientDetailPage.thRunStatus')}</th>
-                    <th className="px-6 py-3.5 font-semibold">{t('patientDetailPage.thQuality')}</th>
-                    <th className="px-6 py-3.5 font-semibold">{t('patientDetailPage.thRole')}</th>
-                    <th className="px-6 py-3.5 font-semibold">{t('patientDetailPage.thReviewSummary')}</th>
-                    <th className="px-6 py-3.5 text-right font-semibold">{t('patientDetailPage.thAction')}</th>
+                  <tr className="bg-[#F4F3EF] border-b border-[#E2E3E0] text-[10px] text-[#7A7E85] uppercase tracking-[0.1em]">
+                    <th className="px-5 py-3.5 font-semibold">{t('patientDetailPage.thDate')}</th>
+                    <th className="px-5 py-3.5 font-semibold">{t('patientDetailPage.thProtocol')}</th>
+                    <th className="px-5 py-3.5 font-semibold">{t('patientDetailPage.thRunStatus')}</th>
+                    <th className="px-5 py-3.5 font-semibold">{t('patientDetailPage.thQuality')}</th>
+                    <th className="px-5 py-3.5 font-semibold">{t('patientDetailPage.thRole')}</th>
+                    <th className="px-5 py-3.5 font-semibold">{t('patientDetailPage.thReviewSummary')}</th>
+                    <th className="px-5 py-3.5 text-right font-semibold">{t('patientDetailPage.thAction')}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E2E8F0]">
+                <tbody className="divide-y divide-[#E2E3E0]">
                   {sortedHistory.map((item) => {
                     const isBaseline = baselineCandidate?.assessment_id === item.assessment_id;
                     return (
-                      <tr key={item.assessment_id} className="hover:bg-[#F8FAFC] transition-colors">
-                        <td className="px-6 py-4 font-semibold text-[#0F172A]">
+                      <tr key={item.assessment_id} className="hover:bg-[#F9F9F7] transition-colors">
+                        <td className="px-5 py-4 font-semibold text-[#18191B]">
                           {formatDate(item.assessment_at)}
                         </td>
-                        <td className="px-6 py-4 text-xs text-[#475569]">
+                        <td className="px-5 py-4 text-xs text-[#52555A]">
                           {item.protocol_version || 'standard'}
                         </td>
-                        <td className="px-6 py-4">
+                        <td className="px-5 py-4">
                           <StatusBadge type="assessment" status={item.status} />
                         </td>
-                        <td className="px-6 py-4">
+                        <td className="px-5 py-4">
                           <StatusBadge type="quality" status={item.quality_status} />
                         </td>
-                        <td className="px-6 py-4">
+                        <td className="px-5 py-4">
                           {isBaseline ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold rounded bg-[#F0FDF4] text-[#0F766E] border border-[#BBF7D0] font-mono">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold rounded-[2px] bg-[#F0FDF4] text-[#0F766E] border border-[#BBF7D0] font-mono uppercase tracking-wider">
                               <Award className="w-3 h-3" />
                               {t('patientDetailPage.baseline')}
                             </span>
                           ) : (
-                            <span className="text-xs text-[#475569]">{t('patientDetailPage.followup')}</span>
+                            <span className="text-xs text-[#52555A]">{t('patientDetailPage.followup')}</span>
                           )}
                         </td>
-                        <td className="px-6 py-4 text-xs text-[#475569] max-w-xs truncate font-sans">
+                        <td className="px-5 py-4 text-xs text-[#52555A] max-w-xs truncate font-sans">
                           {item.review_message || t('patientDetailPage.analysisPending')}
                         </td>
-                        <td className="px-6 py-4 text-right whitespace-nowrap space-x-3">
+                        <td className="px-5 py-4 text-right whitespace-nowrap space-x-3">
                           {item.status === 'created' && (
                             <Link
                               to={
@@ -281,7 +276,7 @@ export const PatientDetailPage: React.FC = () => {
                                   : `/assessments/${item.assessment_id}/pupil-test`
                               }
                               onClick={() => soundFx.playClick()}
-                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F766E] hover:underline transition-colors"
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F766E] hover:underline underline-offset-4"
                             >
                               <Video className="w-3.5 h-3.5" />
                               <span>Capture</span>
@@ -290,9 +285,9 @@ export const PatientDetailPage: React.FC = () => {
                           <Link
                             to={`/assessments/${item.assessment_id}/report`}
                             onClick={() => soundFx.playClick()}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F172A] hover:underline transition-colors"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#18191B] hover:underline underline-offset-4"
                           >
-                            <FileText className="w-3.5 h-3.5 text-[#475569]" />
+                            <FileText className="w-3.5 h-3.5 text-[#52555A]" />
                             <span>{t('patientDetailPage.reportArrow')}</span>
                           </Link>
                         </td>
@@ -308,3 +303,5 @@ export const PatientDetailPage: React.FC = () => {
     </div>
   );
 };
+
+export default PatientDetailPage;

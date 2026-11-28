@@ -17,8 +17,7 @@ import {
 import { useAuth, StaffRole } from '../context/AuthContext';
 import { useTranslation } from '../i18n';
 import { Button } from '../components/ui/Button';
-import { Badge } from '../components/ui/Badge';
-import { AnimatedPLRPath, PulseIndicator } from '../components/motion';
+import { AnimatedPLRPath } from '../components/motion';
 import { PROTOCOL_VERSION, NON_DIAGNOSTIC_DISCLAIMER } from '../lib/constants';
 
 export const LoginPage: React.FC = () => {
@@ -66,92 +65,82 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto py-2 sm:py-6">
-      <div className="grid grid-cols-1 lg:grid-cols-12 rounded-md border border-slate-300 bg-white shadow-xs overflow-hidden">
-        {/* Left Visual Panel: Clinical Telemetry Showcase */}
-        <div className="lg:col-span-5 bg-slate-950 text-slate-100 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden border-b lg:border-b-0 lg:border-r border-slate-800">
-          {/* Subtle Technical Backdrop Grid */}
-          <div
-            className="absolute inset-0 opacity-15 pointer-events-none"
-            style={{
-              backgroundImage:
-                'linear-gradient(to right, #38bdf8 1px, transparent 1px), linear-gradient(to bottom, #38bdf8 1px, transparent 1px)',
-              backgroundSize: '28px 28px',
-            }}
-          />
-
-          <div className="relative z-10 space-y-6">
-            <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-4">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded bg-slate-900 border border-slate-700 flex items-center justify-center text-sky-400">
+    <div className="max-w-6xl mx-auto py-4 sm:py-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 rounded-[2px] border border-[#C8CAC4] bg-[#FFFFFF] overflow-hidden shadow-[0_8px_28px_rgba(24,25,27,0.06)]">
+        {/* Left Panel: Architectural Optical Specimen Folio */}
+        <div className="lg:col-span-5 bg-[#132826] text-[#F2F4EF] p-7 sm:p-9 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#243D3B]">
+          <div className="space-y-6">
+            <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#243D3B]">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-[2px] bg-[#0E1C1B] border border-[#243D3B] flex items-center justify-center text-[#5EEAD4]">
                   <Eye className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <div>
-                  <span className="font-bold text-sm tracking-tight text-white font-mono block">
+                  <span className="font-serif text-lg tracking-tight text-[#FFFFFF] block leading-none">
                     {t('auth.telemetryBrand')}
                   </span>
-                  <span className="text-[10px] font-mono text-slate-400">{t('auth.suiteLabel')}</span>
+                  <span className="text-[10px] font-mono uppercase tracking-[0.1em] text-[#9FB3AF]">
+                    {t('auth.suiteLabel')}
+                  </span>
                 </div>
               </div>
-              <div className="flex items-center gap-1.5 px-2 py-0.5 rounded border border-slate-800 bg-slate-900/80 text-[11px] font-mono text-teal-400">
-                <PulseIndicator status="active" />
-                <span>{PROTOCOL_VERSION}</span>
-              </div>
+              <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-[2px] border border-[#243D3B] bg-[#0E1C1B] text-[#5EEAD4]">
+                {PROTOCOL_VERSION}
+              </span>
             </div>
 
-            <div className="space-y-2">
-              <span className="text-[11px] font-mono text-sky-400 uppercase tracking-widest block">
+            <div className="space-y-2.5">
+              <span className="font-mono text-[10px] text-[#5EEAD4] uppercase tracking-[0.14em] block">
                 {t('auth.instrumentationProtocol')}
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">
+              <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#FFFFFF] tracking-tight leading-[1.15]">
                 {t('auth.showcaseTitle')}
               </h2>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-[#C9D6D3] leading-relaxed font-sans">
                 {t('auth.showcaseDesc')}
               </p>
             </div>
 
-            {/* Live Real-Time PLR Waveform Visualizer */}
-            <div className="rounded border border-slate-800 bg-slate-900/90 p-4 space-y-3">
-              <div className="flex items-center justify-between text-xs font-mono text-slate-300">
-                <span className="text-sky-300 font-semibold">{t('auth.plrProfile')}</span>
-                <span className="text-teal-400 text-[10px]">{t('auth.fpsCalibrated')}</span>
+            {/* Calibrated Reference Trace Specimen */}
+            <div className="rounded-[2px] border border-[#243D3B] bg-[#0E1C1B] p-4 space-y-3">
+              <div className="flex items-center justify-between text-[11px] font-mono">
+                <span className="text-[#F2F4EF] uppercase tracking-wider font-semibold">{t('auth.plrProfile')}</span>
+                <span className="text-[#5EEAD4] text-[10px]">{t('auth.fpsCalibrated')}</span>
               </div>
 
-              <div className="w-full bg-slate-950 rounded border border-slate-800 p-2 overflow-hidden">
-                <AnimatedPLRPath variant="reflex" height={75} className="w-full" />
+              <div className="w-full bg-[#132826] rounded-[2px] border border-[#243D3B] p-2 overflow-hidden">
+                <AnimatedPLRPath variant="reflex" height={72} className="w-full" />
               </div>
 
-              <div className="grid grid-cols-2 gap-2 text-[11px] font-mono pt-1 text-slate-400">
-                <div className="border border-slate-800 rounded px-2 py-1 bg-slate-950/60">
-                  <span className="text-slate-500 block text-[9px] uppercase">{t('auth.latencyLabel')}</span>
-                  <span className="text-white font-semibold tabular-nums">245 ms</span>
+              <div className="grid grid-cols-2 border border-[#243D3B] divide-x divide-[#243D3B] text-[11px] font-mono bg-[#132826]">
+                <div className="p-2.5">
+                  <span className="text-[#9FB3AF] block text-[9px] uppercase tracking-wider">{t('auth.latencyLabel')}</span>
+                  <span className="text-[#FFFFFF] font-semibold tabular-nums">245 ms</span>
                 </div>
-                <div className="border border-slate-800 rounded px-2 py-1 bg-slate-950/60">
-                  <span className="text-slate-500 block text-[9px] uppercase">{t('auth.velocityLabel')}</span>
-                  <span className="text-teal-400 font-semibold tabular-nums">4.3 mm/s</span>
+                <div className="p-2.5">
+                  <span className="text-[#9FB3AF] block text-[9px] uppercase tracking-wider">{t('auth.velocityLabel')}</span>
+                  <span className="text-[#5EEAD4] font-semibold tabular-nums">4.3 mm/s</span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Non-Diagnostic Clinical Scope Notice */}
-          <div className="relative z-10 pt-6 mt-6 border-t border-slate-800 space-y-2">
-            <div className="flex items-start gap-2 text-slate-300 text-[11px] leading-relaxed">
-              <ShieldAlert className="w-4 h-4 text-teal-400 flex-shrink-0 mt-0.5" aria-hidden="true" />
-              <span>
-                <strong>{t('auth.regulatoryNotice')}</strong> {t('common.disclaimer', NON_DIAGNOSTIC_DISCLAIMER)}
-              </span>
-            </div>
+          {/* Non-Diagnostic Scope Notice */}
+          <div className="pt-6 mt-6 border-t border-[#243D3B] flex items-start gap-2.5 text-[#C9D6D3] text-[11px] leading-relaxed">
+            <ShieldAlert className="w-4 h-4 text-[#5EEAD4] shrink-0 mt-0.5" aria-hidden="true" />
+            <span>
+              <strong className="text-[#FFFFFF]">{t('auth.regulatoryNotice')}</strong>{' '}
+              {t('common.disclaimer', NON_DIAGNOSTIC_DISCLAIMER)}
+            </span>
           </div>
         </div>
 
-        {/* Right Auth Panel */}
-        <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center bg-white space-y-6">
+        {/* Right Panel: Staff Access & Evaluator Fast-Track */}
+        <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center bg-[#FFFFFF] space-y-6">
           {isAuthenticated && user && (
-            <div className="p-4 rounded-md border border-teal-200 bg-teal-50/50 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-teal-900 font-mono text-xs">
-                <CheckCircle2 className="w-4 h-4 text-teal-700 flex-shrink-0" aria-hidden="true" />
+            <div className="p-4 rounded-[2px] border border-[#BBF7D0] bg-[#F0FDF4] flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-[#065F46] font-mono text-xs">
+                <CheckCircle2 className="w-4 h-4 text-[#0F766E] shrink-0" aria-hidden="true" />
                 <span>
                   <strong>{t('auth.alreadyAuthenticated')}</strong> {user.name} ({user.ward})
                 </span>
@@ -162,190 +151,184 @@ export const LoginPage: React.FC = () => {
                   <ArrowRight className="w-3.5 h-3.5 ml-1" aria-hidden="true" />
                 </Button>
                 <Button size="sm" variant="outline" onClick={() => logout()}>
-                  <LogOut className="w-3.5 h-3.5 mr-1 text-slate-500" aria-hidden="true" />
+                  <LogOut className="w-3.5 h-3.5 mr-1 text-[#52555A]" aria-hidden="true" />
                   <span>{t('auth.signOut')}</span>
                 </Button>
               </div>
             </div>
           )}
 
-          {/* Form Header */}
-          <div className="space-y-1 border-b border-slate-200 pb-4">
-            <div className="flex items-center gap-2">
-              <Badge variant="navy">
-                <Lock className="w-3 h-3 text-sky-400" aria-hidden="true" />
-                <span>{t('auth.hospitalStaffAccess')}</span>
-              </Badge>
+          {/* Editorial Title */}
+          <div className="space-y-2 border-b border-[#E2E3E0] pb-4">
+            <div className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] font-semibold text-[#A6362F]">
+              <Lock className="w-3 h-3" aria-hidden="true" />
+              <span>{t('auth.hospitalStaffAccess')}</span>
             </div>
-            <h1 className="text-2xl font-bold text-slate-900 tracking-tight font-sans">
+            <h1 className="font-serif text-3xl font-normal text-[#18191B] tracking-tight">
               {t('auth.loginTitle')}
             </h1>
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-[#52555A] font-sans">
               {t('auth.loginSubtitle')}
             </p>
           </div>
 
-              {!isAuthenticated && wasRedirected && (
-                <div className="p-3 text-xs bg-sky-50 border border-sky-200 text-sky-900 rounded flex items-center gap-2 font-mono">
-                  <Lock className="w-3.5 h-3.5 text-sky-700 shrink-0" aria-hidden="true" />
-                  <span>{t('auth.loginRequiredNotice')}</span>
-                </div>
-              )}
+          {!isAuthenticated && wasRedirected && (
+            <div className="p-3 text-xs bg-[#FFFBEB] border border-[#FDE68A] border-l-[3px] border-l-[#B45309] text-[#92400E] rounded-[2px] flex items-center gap-2 font-mono">
+              <Lock className="w-3.5 h-3.5 text-[#B45309] shrink-0" aria-hidden="true" />
+              <span>{t('auth.loginRequiredNotice')}</span>
+            </div>
+          )}
 
-              {errorMessage && (
-                <div className="p-3 text-xs bg-rose-50 border border-rose-200 text-rose-800 rounded">
-                  {errorMessage}
-                </div>
-              )}
+          {errorMessage && (
+            <div className="p-3 text-xs bg-[#FEF2F2] border border-[#FECACA] text-[#A6362F] rounded-[2px]">
+              {errorMessage}
+            </div>
+          )}
 
-              {/* Staff Authentication Form */}
-              <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Role Selector Toggle */}
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider font-mono">
-                    {t('auth.role')}
-                  </label>
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setRole('supervising_clinician')}
-                      className={`flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-md border transition-all duration-150 ${
-                        role === 'supervising_clinician'
-                          ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                      }`}
-                    >
-                      <Stethoscope className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{t('auth.clinician')}</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setRole('community_health_worker')}
-                      className={`flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-md border transition-all duration-150 ${
-                        role === 'community_health_worker'
-                          ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-                      }`}
-                    >
-                      <UserCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{t('auth.communityWorker')}</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Email / Staff ID */}
-                <div className="space-y-1">
-                  <label htmlFor="staff-email" className="text-xs font-semibold text-slate-700 uppercase tracking-wider font-mono">
-                    {t('auth.staffId')}
-                  </label>
-                  <div className="relative">
-                    <Mail className="w-4 h-4 absolute left-3 top-2.5 text-slate-400 pointer-events-none" aria-hidden="true" />
-                    <input
-                      id="staff-email"
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder={t('auth.staffIdPlaceholder')}
-                      className="w-full pl-9 pr-3 py-2 text-xs font-mono border border-slate-300 rounded-md focus:border-sky-700 focus:outline-none focus:ring-1 focus:ring-sky-700 text-slate-900"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {/* Password */}
-                  <div className="space-y-1">
-                    <label htmlFor="staff-password" className="text-xs font-semibold text-slate-700 uppercase tracking-wider font-mono">
-                      {t('auth.password')}
-                    </label>
-                    <div className="relative">
-                      <KeyRound className="w-4 h-4 absolute left-3 top-2.5 text-slate-400 pointer-events-none" aria-hidden="true" />
-                      <input
-                        id="staff-password"
-                        type="password"
-                        required
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2 text-xs font-mono border border-slate-300 rounded-md focus:border-sky-700 focus:outline-none focus:ring-1 focus:ring-sky-700 text-slate-900"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Facility / Ward Code */}
-                  <div className="space-y-1">
-                    <label htmlFor="staff-ward" className="text-xs font-semibold text-slate-700 uppercase tracking-wider font-mono">
-                      {t('auth.ward')}
-                    </label>
-                    <div className="relative">
-                      <Building2 className="w-4 h-4 absolute left-3 top-2.5 text-slate-400 pointer-events-none" aria-hidden="true" />
-                      <input
-                        id="staff-ward"
-                        type="text"
-                        value={ward}
-                        onChange={(e) => setWard(e.target.value)}
-                        placeholder={t('auth.facilityPlaceholder')}
-                        className="w-full pl-9 pr-3 py-2 text-xs font-mono border border-slate-300 rounded-md focus:border-sky-700 focus:outline-none focus:ring-1 focus:ring-sky-700 text-slate-900 uppercase"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <Button
-                  type="submit"
-                  variant="navy"
-                  disabled={submitting}
-                  className="w-full py-2.5 font-semibold text-xs tracking-wider uppercase font-mono shadow-xs"
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-semibold text-[#52555A] uppercase tracking-[0.1em] font-mono block">
+                {t('auth.role')}
+              </label>
+              <div className="grid grid-cols-2 border border-[#C8CAC4] rounded-[2px] divide-x divide-[#C8CAC4] overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setRole('supervising_clinician')}
+                  className={`flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-mono uppercase tracking-wider transition-colors ${
+                    role === 'supervising_clinician'
+                      ? 'bg-[#18191B] text-[#FFFFFF] font-semibold'
+                      : 'bg-[#F9F9F7] text-[#52555A] hover:bg-[#F4F3EF]'
+                  }`}
                 >
-                  {submitting ? t('auth.authenticating') : t('auth.signIn')}
-                </Button>
-              </form>
+                  <Stethoscope className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{t('auth.clinician')}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRole('community_health_worker')}
+                  className={`flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-mono uppercase tracking-wider transition-colors ${
+                    role === 'community_health_worker'
+                      ? 'bg-[#18191B] text-[#FFFFFF] font-semibold'
+                      : 'bg-[#F9F9F7] text-[#52555A] hover:bg-[#F4F3EF]'
+                  }`}
+                >
+                  <UserCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{t('auth.communityWorker')}</span>
+                </button>
+              </div>
+            </div>
 
-              {/* Mandatory Judge / Evaluator Fast-Track Container */}
-              <div className="rounded-md border-2 border-sky-600 bg-sky-50/70 p-4 space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1.5 text-sky-950 font-bold text-xs uppercase font-mono tracking-wider">
-                    <ShieldCheck className="w-4 h-4 text-sky-700" aria-hidden="true" />
-                    <span>{t('auth.judgeFastTrack')}</span>
-                  </div>
-                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-200/80 text-sky-900 font-bold">
-                    {t('auth.evaluatorBypass')}
-                  </span>
-                </div>
+            <div className="space-y-1">
+              <label htmlFor="staff-email" className="text-[11px] font-semibold text-[#52555A] uppercase tracking-[0.1em] font-mono block">
+                {t('auth.staffId')}
+              </label>
+              <div className="relative">
+                <Mail className="w-4 h-4 absolute left-3 top-2.5 text-[#7A7E85] pointer-events-none" aria-hidden="true" />
+                <input
+                  id="staff-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder={t('auth.staffIdPlaceholder')}
+                  className="w-full pl-9 pr-3 py-2 text-xs font-mono border border-[#C8CAC4] rounded-[2px] bg-[#F9F9F7] focus:bg-[#FFFFFF] focus:border-[#18191B] focus:outline-none text-[#18191B]"
+                />
+              </div>
+            </div>
 
-                <p className="text-[11px] text-slate-600 leading-relaxed">
-                  {t('auth.demoNotice')}
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => handleDemoLogin('supervising_clinician')}
-                    className="flex items-center justify-start gap-2 p-2.5 rounded-md border border-sky-700 bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold transition-all duration-150 active:scale-[0.98] shadow-xs text-left"
-                  >
-                    <Stethoscope className="w-4 h-4 text-sky-200 flex-shrink-0" aria-hidden="true" />
-                    <div className="leading-tight">
-                      <div className="text-[11px] font-bold">{t('auth.clinicianTitle')}</div>
-                      <div className="text-[10px] text-sky-200 font-mono">{t('auth.clinicianSub')}</div>
-                    </div>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => handleDemoLogin('community_health_worker')}
-                    className="flex items-center justify-start gap-2 p-2.5 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold transition-all duration-150 active:scale-[0.98] shadow-xs text-left"
-                  >
-                    <UserCheck className="w-4 h-4 text-teal-700 flex-shrink-0" aria-hidden="true" />
-                    <div className="leading-tight">
-                      <div className="text-[11px] font-bold">{t('auth.chwTitle')}</div>
-                      <div className="text-[10px] text-slate-500 font-mono">{t('auth.chwSub')}</div>
-                    </div>
-                  </button>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <label htmlFor="staff-password" className="text-[11px] font-semibold text-[#52555A] uppercase tracking-[0.1em] font-mono block">
+                  {t('auth.password')}
+                </label>
+                <div className="relative">
+                  <KeyRound className="w-4 h-4 absolute left-3 top-2.5 text-[#7A7E85] pointer-events-none" aria-hidden="true" />
+                  <input
+                    id="staff-password"
+                    type="password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full pl-9 pr-3 py-2 text-xs font-mono border border-[#C8CAC4] rounded-[2px] bg-[#F9F9F7] focus:bg-[#FFFFFF] focus:border-[#18191B] focus:outline-none text-[#18191B]"
+                  />
                 </div>
               </div>
 
-          <div className="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-200 font-mono">
+              <div className="space-y-1">
+                <label htmlFor="staff-ward" className="text-[11px] font-semibold text-[#52555A] uppercase tracking-[0.1em] font-mono block">
+                  {t('auth.ward')}
+                </label>
+                <div className="relative">
+                  <Building2 className="w-4 h-4 absolute left-3 top-2.5 text-[#7A7E85] pointer-events-none" aria-hidden="true" />
+                  <input
+                    id="staff-ward"
+                    type="text"
+                    value={ward}
+                    onChange={(e) => setWard(e.target.value)}
+                    placeholder={t('auth.facilityPlaceholder')}
+                    className="w-full pl-9 pr-3 py-2 text-xs font-mono border border-[#C8CAC4] rounded-[2px] bg-[#F9F9F7] focus:bg-[#FFFFFF] focus:border-[#18191B] focus:outline-none text-[#18191B] uppercase"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <Button
+              type="submit"
+              variant="navy"
+              disabled={submitting}
+              className="w-full py-2.5 font-semibold text-xs tracking-[0.1em] uppercase font-mono"
+            >
+              {submitting ? t('auth.authenticating') : t('auth.signIn')}
+            </Button>
+          </form>
+
+          {/* Framed Evaluator Fast-Track Folio Box */}
+          <div className="rounded-[2px] border border-[#0F766E] bg-[#F0FDF4]/60 p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-[#132826] font-semibold text-[11px] uppercase font-mono tracking-[0.1em]">
+                <ShieldCheck className="w-4 h-4 text-[#0F766E]" aria-hidden="true" />
+                <span>{t('auth.judgeFastTrack')}</span>
+              </div>
+              <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-[2px] bg-[#FFFFFF] border border-[#BBF7D0] text-[#0F766E] font-semibold">
+                {t('auth.evaluatorBypass')}
+              </span>
+            </div>
+
+            <p className="text-[11px] text-[#52555A] leading-relaxed font-sans">
+              {t('auth.demoNotice')}
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
+              <button
+                type="button"
+                onClick={() => handleDemoLogin('supervising_clinician')}
+                className="flex items-center justify-start gap-2.5 p-3 rounded-[2px] border border-[#132826] bg-[#132826] hover:bg-[#0E1C1B] text-[#FFFFFF] transition-colors text-left"
+              >
+                <Stethoscope className="w-4 h-4 text-[#5EEAD4] shrink-0" aria-hidden="true" />
+                <div className="leading-tight">
+                  <div className="text-[11px] font-semibold">{t('auth.clinicianTitle')}</div>
+                  <div className="text-[10px] text-[#9FB3AF] font-mono">{t('auth.clinicianSub')}</div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleDemoLogin('community_health_worker')}
+                className="flex items-center justify-start gap-2.5 p-3 rounded-[2px] border border-[#C8CAC4] bg-[#FFFFFF] hover:border-[#18191B] text-[#18191B] transition-colors text-left"
+              >
+                <UserCheck className="w-4 h-4 text-[#0F766E] shrink-0" aria-hidden="true" />
+                <div className="leading-tight">
+                  <div className="text-[11px] font-semibold">{t('auth.chwTitle')}</div>
+                  <div className="text-[10px] text-[#52555A] font-mono">{t('auth.chwSub')}</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-[11px] text-[#7A7E85] pt-2 border-t border-[#E2E3E0] font-mono">
             <span>{t('auth.protocolBadge')}</span>
-            <Link to="/about" className="hover:text-slate-900 hover:underline">
+            <Link to="/about" className="hover:text-[#18191B] underline underline-offset-4">
               {t('nav.about')} OcuTrack &rarr;
             </Link>
           </div>
@@ -354,3 +337,5 @@ export const LoginPage: React.FC = () => {
     </div>
   );
 };
+
+export default LoginPage;

@@ -21,19 +21,19 @@ export interface ButtonProps
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: 'bg-sky-700 text-white hover:bg-sky-800 border border-sky-700 hover:border-sky-800 shadow-sm',
-  navy: 'bg-slate-900 text-white hover:bg-slate-800 border border-slate-900 hover:border-slate-800 shadow-sm',
-  teal: 'bg-teal-700 text-white hover:bg-teal-800 border border-teal-700 hover:border-teal-800 shadow-sm',
-  secondary: 'bg-slate-100 text-slate-900 hover:bg-slate-200 border border-slate-200 hover:border-slate-300',
-  outline: 'bg-white text-slate-700 hover:bg-slate-50 border border-slate-300 hover:border-slate-400 shadow-sm',
-  ghost: 'bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-transparent',
-  destructive: 'bg-rose-700 text-white hover:bg-rose-800 border border-rose-700 hover:border-rose-800 shadow-sm',
+  primary: 'bg-[#132826] text-white hover:bg-[#18191B] border border-[#132826] hover:border-[#18191B]',
+  navy: 'bg-[#132826] text-white hover:bg-[#18191B] border border-[#132826] hover:border-[#18191B]',
+  teal: 'bg-[#0F766E] text-white hover:bg-[#115E59] border border-[#0F766E] hover:border-[#115E59]',
+  secondary: 'bg-[#F2F2EE] text-[#18191B] hover:bg-[#E8E8E2] border border-[#C8CAC4] hover:border-[#18191B]',
+  outline: 'bg-white text-[#18191B] hover:bg-[#F2F2EE] border border-[#C8CAC4] hover:border-[#18191B]',
+  ghost: 'bg-transparent text-[#4F535A] hover:text-[#18191B] hover:bg-[#F2F2EE] border border-transparent',
+  destructive: 'bg-[#A6362F] text-white hover:bg-[#8A2B25] border border-[#A6362F] hover:border-[#8A2B25]',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
   sm: 'px-3 py-1.5 text-xs',
-  md: 'px-4 py-2 text-sm',
-  lg: 'px-5 py-2.5 text-sm',
+  md: 'px-4 py-2 text-[13px]',
+  lg: 'px-5 py-2.5 text-[13px]',
 };
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -42,11 +42,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <motion.button
         ref={ref}
         type={type}
-        whileHover={{ y: -1 }}
-        whileTap={{ scale: 0.97 }}
-        transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+        whileTap={{ scale: 0.985 }}
+        transition={{ duration: 0.14, ease: [0.22, 0.68, 0.2, 1] }}
         className={cn(
-          'group inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+          'group inline-flex items-center justify-center gap-2 rounded-[2px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A6362F] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
           variantClasses[variant],
           sizeClasses[size],
           className

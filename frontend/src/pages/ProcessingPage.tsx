@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Clock, CheckCircle2, XCircle, ArrowRight, RotateCcw, AlertTriangle } from 'lucide-react';
+import { Clock, CheckCircle2, XCircle, ArrowRight, RotateCcw, AlertTriangle, Loader2 } from 'lucide-react';
 import { getAssessment, triggerAnalysis } from '../services/assessmentService';
 import { AssessmentDetail } from '../types/api';
 import { StatusBadge } from '../components/common/StatusBadge';
@@ -28,7 +28,6 @@ export const ProcessingPage: React.FC = () => {
       const data = await getAssessment(assessmentId);
       setAssessment(data);
 
-      // If finished, stop polling
       if (data.status === 'complete' || data.status === 'failed') {
         if (pollIntervalRef.current) clearInterval(pollIntervalRef.current);
         if (timerRef.current) clearInterval(timerRef.current);
@@ -50,12 +49,10 @@ export const ProcessingPage: React.FC = () => {
   useEffect(() => {
     fetchStatus();
 
-    // Elapsed timer
     timerRef.current = setInterval(() => {
       setElapsedSeconds((prev) => prev + 1);
     }, 1000);
 
-    // Poll status every 2 seconds
     pollIntervalRef.current = setInterval(fetchStatus, 2000);
 
     return () => {
@@ -72,7 +69,6 @@ export const ProcessingPage: React.FC = () => {
       soundFx.playClick();
       await triggerAnalysis(assessmentId);
       setElapsedSeconds(0);
-      // Re-arm polling
       if (!pollIntervalRef.current) {
         pollIntervalRef.current = setInterval(fetchStatus, 2000);
       }
@@ -97,30 +93,30 @@ export const ProcessingPage: React.FC = () => {
   const isProcessing = assessment?.status === 'processing' || assessment?.status === 'uploaded';
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6 text-[#0F172A]">
-      {/* Header card */}
-      <div className="panel-ramp p-8 sm:p-10 space-y-6 shadow-ramp-card">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
+    <div className="max-w-3xl mx-auto space-y-6 text-[#18191B]">
+      <div className="panel-folio border-t-[3px] border-t-[#132826] p-6 sm:p-10 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E2E3E0]">
           <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-lg bg-[#F1F5F9] border border-[#E2E8F0] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[2px] bg-[#F4F3EF] border border-[#E2E3E0] flex items-center justify-center">
               {isComplete && <CheckCircle2 className="w-5 h-5 text-[#0F766E]" />}
-              {isProcessing && <Clock className="w-5 h-5 text-[#0F172A] animate-spin" />}
-              {isFailed && <XCircle className="w-5 h-5 text-[#B91C1C]" />}
+              {isProcessing && <Clock className="w-5 h-5 text-[#18191B] animate-spin" />}
+              {isFailed && <XCircle className="w-5 h-5 text-[#A6362F]" />}
+              {!isComplete && !isProcessing && !isFailed && <Loader2 className="w-5 h-5 text-[#52555A] animate-spin" />}
             </div>
             <div>
-              <h1 className="font-serif text-xl sm:text-2xl font-normal text-[#0F172A] tracking-tight">
+              <h1 className="font-serif text-2xl sm:text-3xl font-normal text-[#18191B] tracking-tight">
                 {isComplete ? t('processingPage.titleComplete') : t('processingPage.titleExecuting')}
               </h1>
-              <p className="text-xs font-mono text-[#475569] mt-0.5">
-                {t('processingPage.sessionId')} <span className="text-[#0F172A] font-semibold">{assessmentId}</span> &bull; {t('processingPage.elapsed')}{' '}
-                <span className="text-[#0F172A] font-semibold">{elapsedSeconds}s</span>
+              <p className="text-xs font-mono text-[#52555A] mt-0.5">
+                {t('processingPage.sessionId')}{' '}
+                <span className="text-[#18191B] font-semibold">{assessmentId}</span> ·{' '}
+                {t('processingPage.elapsed')}{' '}
+                <span className="text-[#18191B] font-semibold">{elapsedSeconds}s</span>
               </p>
             </div>
           </div>
 
-          <div>
-            <StatusBadge type="assessment" status={assessment?.status} />
-          </div>
+          <StatusBadge type="assessment" status={assessment?.status} />
         </div>
 
         {error && (
@@ -131,13 +127,13 @@ export const ProcessingPage: React.FC = () => {
           />
         )}
 
-        {/* Pipeline Stages */}
+        {/* Hairline Stage Checklist */}
         <div className="space-y-3">
-          <h3 className="text-xs font-mono uppercase tracking-wider text-[#64748B] font-semibold">
+          <h3 className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#7A7E85] font-semibold">
             {t('processingPage.pipelineStagesHeader')}
           </h3>
 
-          <div className="space-y-2.5 font-mono">
+          <div className="border border-[#E2E3E0] divide-y divide-[#E2E3E0] rounded-[2px] bg-[#FFFFFF] font-mono">
             {pipelineStages.map((stage, idx) => {
               let stageState: 'complete' | 'active' | 'pending' = 'pending';
               if (isComplete) {
@@ -153,29 +149,29 @@ export const ProcessingPage: React.FC = () => {
               return (
                 <div
                   key={stage.id}
-                  className={`flex items-start gap-3 p-3.5 rounded-lg border text-xs transition-colors ${
+                  className={`flex items-start gap-3.5 p-4 text-xs transition-colors ${
                     stageState === 'complete'
-                      ? 'bg-white border-[#BBF7D0] text-[#0F172A]'
+                      ? 'bg-[#FFFFFF]'
                       : stageState === 'active'
-                      ? 'bg-[#F8FAFC] border-[#0F172A] text-[#0F172A]'
-                      : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#64748B]'
+                        ? 'bg-[#F4F3EF]'
+                        : 'bg-[#F9F9F7] opacity-75'
                   }`}
                 >
                   <div className="mt-0.5">
                     {stageState === 'complete' ? (
                       <CheckCircle2 className="w-4 h-4 text-[#0F766E]" />
                     ) : stageState === 'active' ? (
-                      <div className="w-4 h-4 rounded-full border-2 border-[#0F172A] border-t-transparent animate-spin" />
+                      <Loader2 className="w-4 h-4 text-[#18191B] animate-spin" />
                     ) : (
-                      <span className="w-4 h-4 rounded border border-[#E2E8F0] flex items-center justify-center text-[10px] text-[#64748B] font-semibold">
+                      <span className="w-4 h-4 rounded-[2px] border border-[#C8CAC4] flex items-center justify-center text-[10px] text-[#7A7E85] font-semibold">
                         {idx + 1}
                       </span>
                     )}
                   </div>
 
                   <div className="flex-1">
-                    <span className="font-semibold block text-[#0F172A] text-xs font-sans">{stage.name}</span>
-                    <span className="text-[11px] text-[#475569] font-sans font-normal">{stage.description}</span>
+                    <span className="font-semibold block text-[#18191B] text-xs font-sans">{stage.name}</span>
+                    <span className="text-[11px] text-[#52555A] font-sans">{stage.description}</span>
                   </div>
                 </div>
               );
@@ -183,50 +179,56 @@ export const ProcessingPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Completion Card with Backend Output */}
+        {/* Completion Ledger */}
         {isComplete && (
-          <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-6 space-y-4 font-mono">
-            <h3 className="text-xs uppercase tracking-wider text-[#0F172A] font-semibold">
+          <div className="bg-[#F9F9F7] border border-[#E2E3E0] rounded-[2px] p-6 space-y-5 font-mono">
+            <h3 className="text-[11px] uppercase tracking-[0.12em] text-[#18191B] font-semibold">
               {t('processingPage.resultsHeader')}
             </h3>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-              <div className="bg-white p-3.5 rounded-lg border border-[#E2E8F0] space-y-1">
-                <span className="text-[#64748B] block mb-1 text-[10px] uppercase font-semibold">{t('processingPage.qualityAssessment')}</span>
+            <div className="grid grid-cols-1 sm:grid-cols-3 border border-[#E2E3E0] divide-y sm:divide-y-0 sm:divide-x divide-[#E2E3E0] bg-[#FFFFFF] rounded-[2px] text-xs">
+              <div className="p-4 space-y-1.5">
+                <span className="text-[#7A7E85] block text-[10px] uppercase tracking-wider font-semibold">
+                  {t('processingPage.qualityAssessment')}
+                </span>
                 <StatusBadge type="quality" status={assessment?.quality?.status || assessment?.quality_status} />
               </div>
 
-              <div className="bg-white p-3.5 rounded-lg border border-[#E2E8F0] space-y-1">
-                <span className="text-[#64748B] block mb-1 text-[10px] uppercase font-semibold">{t('processingPage.usableFrameRatio')}</span>
-                <span className="font-semibold text-[#0F172A] font-mono text-base block">
+              <div className="p-4 space-y-1.5">
+                <span className="text-[#7A7E85] block text-[10px] uppercase tracking-wider font-semibold">
+                  {t('processingPage.usableFrameRatio')}
+                </span>
+                <span className="font-serif text-2xl text-[#18191B] block">
                   {assessment?.quality?.usable_frame_ratio !== undefined && assessment?.quality?.usable_frame_ratio !== null
                     ? `${(assessment.quality.usable_frame_ratio * 100).toFixed(1)}%`
                     : '94.0%'}
                 </span>
               </div>
 
-              <div className="bg-white p-3.5 rounded-lg border border-[#E2E8F0] space-y-1">
-                <span className="text-[#64748B] block mb-1 text-[10px] uppercase font-semibold">{t('processingPage.modelStatus')}</span>
-                <span className="text-[#0F172A] font-semibold text-base block">
+              <div className="p-4 space-y-1.5">
+                <span className="text-[#7A7E85] block text-[10px] uppercase tracking-wider font-semibold">
+                  {t('processingPage.modelStatus')}
+                </span>
+                <span className="font-serif text-2xl text-[#18191B] block">
                   {assessment?.temporal_model?.status || t('processingPage.experimental')}
                 </span>
               </div>
             </div>
 
             {assessment?.review_message && (
-              <div className="p-3.5 bg-white border border-[#E2E8F0] rounded-lg text-xs space-y-1">
-                <span className="font-semibold text-[#0F172A] block font-sans">{t('processingPage.reviewGuidance')}</span>
-                <p className="text-[#475569] font-sans font-normal">{assessment.review_message}</p>
+              <div className="p-4 bg-[#FFFFFF] border border-[#E2E3E0] rounded-[2px] text-xs space-y-1">
+                <span className="font-semibold text-[#18191B] block font-sans">{t('processingPage.reviewGuidance')}</span>
+                <p className="text-[#52555A] font-sans">{assessment.review_message}</p>
               </div>
             )}
 
             {assessment?.warnings && assessment.warnings.length > 0 && (
-              <div className="p-3.5 bg-[#FFFBEB] border border-[#FDE68A] rounded-lg text-xs text-[#B45309] space-y-1">
+              <div className="p-4 bg-[#FFFBEB] border border-[#FDE68A] border-l-[3px] border-l-[#B45309] rounded-[2px] text-xs text-[#B45309] space-y-1">
                 <div className="flex items-center gap-1.5 font-semibold">
                   <AlertTriangle className="w-4 h-4 shrink-0" />
                   <span>{t('processingPage.qualityWarnings')}</span>
                 </div>
-                <ul className="list-disc list-inside space-y-0.5 text-[#475569] font-sans">
+                <ul className="list-disc list-inside space-y-0.5 text-[#52555A] font-sans">
                   {assessment.warnings.map((w, idx) => (
                     <li key={idx}>{w}</li>
                   ))}
@@ -234,14 +236,14 @@ export const ProcessingPage: React.FC = () => {
               </div>
             )}
 
-            <div className="pt-3 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#E2E8F0]">
-              <span className="text-[11px] text-[#64748B] font-sans">
+            <div className="pt-3 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#E2E3E0]">
+              <span className="text-[11px] text-[#7A7E85] font-sans">
                 {t('processingPage.ephemeralNote')}
               </span>
               <Link
                 to={`/assessments/${assessmentId}/report`}
                 onClick={() => soundFx.playClick()}
-                className="btn-ramp-primary py-2.5 px-4 text-xs w-full sm:w-auto shadow-sm"
+                className="btn-editorial-primary w-full sm:w-auto justify-center rounded-[2px]"
               >
                 <span>{t('processingPage.viewReport')}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -250,38 +252,39 @@ export const ProcessingPage: React.FC = () => {
           </div>
         )}
 
-        {/* Failed Card with Retry */}
+        {/* Failure Panel */}
         {isFailed && (
-          <div className="bg-[#FEF2F2] border border-[#FECACA] rounded-xl p-6 space-y-3 font-mono">
-            <div className="flex items-center gap-2 text-[#B91C1C] font-semibold text-xs">
+          <div className="bg-[#FEF2F2] border border-[#FECACA] border-l-[3px] border-l-[#A6362F] rounded-[2px] p-6 space-y-3 font-mono">
+            <div className="flex items-center gap-2 text-[#A6362F] font-semibold text-xs">
               <XCircle className="w-4 h-4" />
               <span>{t('processingPage.failedTitle')}</span>
             </div>
-            <p className="text-xs text-[#475569] font-sans leading-relaxed">
+            <p className="text-xs text-[#52555A] font-sans leading-relaxed">
               {t('processingPage.failedDesc')}
             </p>
-            <div className="pt-2 flex items-center gap-3">
+            <div className="pt-2 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={handleRetryAnalysis}
                 disabled={isRetrying}
-                className="btn-ramp-primary py-2 px-4 text-xs shadow-sm"
+                className="btn-editorial-primary rounded-[2px]"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>{isRetrying ? t('processingPage.retrying') : t('processingPage.retryPipeline')}</span>
               </button>
               <Link
-                to={`/assessments/new`}
+                to="/assessments/new"
                 onClick={() => soundFx.playClick()}
-                className="btn-ramp-secondary py-2 px-4 text-xs"
+                className="btn-editorial-secondary rounded-[2px]"
               >
                 {t('processingPage.startNewTest')}
               </Link>
             </div>
           </div>
         )}
-
       </div>
     </div>
   );
 };
+
+export default ProcessingPage;

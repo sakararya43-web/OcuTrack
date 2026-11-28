@@ -202,9 +202,9 @@ export const PupilCurveChart: React.FC<PupilCurveChartProps> = ({
 
   if (!series || series.length === 0) {
     return (
-      <div className={`flex flex-col items-center justify-center p-8 bg-white rounded-xl border border-[#E2E8F0] text-center ${className}`}>
-        <p className="text-xs font-mono font-semibold text-[#0F172A]">{t('charts.pupil.unavailableTitle')}</p>
-        <p className="text-[11px] text-[#475569] mt-1 font-normal font-sans max-w-sm">
+      <div className={`flex flex-col items-center justify-center p-8 bg-[#FFFFFF] rounded-[2px] border border-[#E2E3E0] text-center ${className}`}>
+        <p className="text-xs font-mono font-semibold text-[#18191B]">{t('charts.pupil.unavailableTitle')}</p>
+        <p className="text-[11px] text-[#52555A] mt-1 font-sans max-w-sm">
           {t('charts.pupil.unavailableDesc')}
         </p>
       </div>
@@ -226,14 +226,14 @@ export const PupilCurveChart: React.FC<PupilCurveChartProps> = ({
   const lineDataKey = viewMode === 'smoothed' ? 'smoothedDiameter' : 'rawDiameter';
 
   return (
-    <div className={`panel-ramp p-6 space-y-4 shadow-sm ${className}`}>
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#E2E8F0] pb-3">
+    <div className={`panel-folio p-5 sm:p-6 space-y-4 ${className}`}>
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#E2E3E0] pb-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h4 className="font-sans text-sm font-semibold text-[#0F172A]">{t('charts.pupil.title')}</h4>
+            <h4 className="font-sans text-sm font-semibold text-[#18191B]">{t('charts.pupil.title')}</h4>
             {peakDropPoint && peakDropPoint.pctChange !== null && (
               <span
-                className={`px-2 py-0.5 rounded text-[10px] font-mono font-semibold border ${
+                className={`px-2 py-0.5 rounded-[2px] text-[10px] font-mono font-semibold border ${
                   peakDropPoint.pctChange <= -15
                     ? 'bg-[#F0FDF4] text-[#0F766E] border-[#BBF7D0]'
                     : 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]'
@@ -243,18 +243,18 @@ export const PupilCurveChart: React.FC<PupilCurveChartProps> = ({
               </span>
             )}
           </div>
-          <p className="text-xs text-[#475569] font-sans font-normal mt-0.5">
+          <p className="text-xs text-[#52555A] font-sans mt-0.5">
             {t('charts.pupil.subtitle')} — hover or click any point on the curve to inspect.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
-          <span className="flex items-center gap-1.5 text-[#0F172A] font-medium text-[11px]">
-            <span className="w-3 h-0.5 bg-[#0F172A] rounded-full inline-block" />
+          <span className="flex items-center gap-1.5 text-[#18191B] font-medium text-[11px]">
+            <span className="w-3 h-0.5 bg-[#18191B] inline-block" />
             {t('charts.pupil.diameterLegend')}
           </span>
           <span className="flex items-center gap-1.5 text-[#B45309] font-medium text-[11px]">
-            <span className="w-2.5 h-2.5 bg-[#FEF3C7] border border-[#FDE68A] rounded inline-block" />
+            <span className="w-2.5 h-2.5 bg-[#FEF3C7] border border-[#FDE68A] rounded-[1px] inline-block" />
             {t('charts.pupil.stimulusWindow')}
           </span>
         </div>
@@ -262,7 +262,7 @@ export const PupilCurveChart: React.FC<PupilCurveChartProps> = ({
 
       {/* Interactive Zoom & Overlay Controls */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Zoom pupil phase">
+        <div className="inline-flex flex-wrap border border-[#C8CAC4] rounded-[2px] divide-x divide-[#C8CAC4] bg-[#FFFFFF]" role="group" aria-label="Zoom pupil phase">
           {(
             [
               { id: 'all', label: `Full Test (0–${Math.round(maxTimeSec)}s)` },
@@ -275,10 +275,10 @@ export const PupilCurveChart: React.FC<PupilCurveChartProps> = ({
               key={btn.id}
               type="button"
               onClick={() => setPhase(btn.id)}
-              className={`px-2.5 py-1 rounded border transition-colors ${
+              className={`px-2.5 py-1 transition-colors ${
                 phase === btn.id
-                  ? 'bg-[#0F172A] text-white border-[#0F172A] font-semibold'
-                  : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:border-[#94A3B8]'
+                  ? 'bg-[#18191B] text-[#FFFFFF] font-semibold'
+                  : 'text-[#52555A] hover:text-[#18191B] hover:bg-[#F4F3EF]'
               }`}
             >
               {btn.label}
@@ -287,14 +287,14 @@ export const PupilCurveChart: React.FC<PupilCurveChartProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded border border-[#E2E8F0] overflow-hidden" role="group" aria-label="Curve smoothing mode">
+          <div className="inline-flex rounded-[2px] border border-[#C8CAC4] overflow-hidden" role="group" aria-label="Curve smoothing mode">
             <button
               type="button"
               onClick={() => setViewMode('smoothed')}
               className={`px-2.5 py-1 transition-colors ${
                 viewMode === 'smoothed'
                   ? 'bg-[#0F172A] text-white font-semibold'
-                  : 'bg-white text-[#64748B] hover:text-[#0F172A]'
+                  : 'bg-[#FFFFFF] text-[#52555A] hover:text-[#18191B]'
               }`}
             >
               Smoothed
@@ -302,10 +302,10 @@ export const PupilCurveChart: React.FC<PupilCurveChartProps> = ({
             <button
               type="button"
               onClick={() => setViewMode('raw')}
-              className={`px-2.5 py-1 border-l border-[#E2E8F0] transition-colors ${
+              className={`px-2.5 py-1 border-l border-[#C8CAC4] transition-colors ${
                 viewMode === 'raw'
                   ? 'bg-[#0F172A] text-white font-semibold'
-                  : 'bg-white text-[#64748B] hover:text-[#0F172A]'
+                  : 'bg-[#FFFFFF] text-[#52555A] hover:text-[#18191B]'
               }`}
             >
               Raw Frames
@@ -314,10 +314,10 @@ export const PupilCurveChart: React.FC<PupilCurveChartProps> = ({
           <button
             type="button"
             onClick={() => setShowBaseline((v) => !v)}
-            className={`px-2.5 py-1 rounded border transition-colors ${
+            className={`px-2.5 py-1 rounded-[2px] border transition-colors ${
               showBaseline
                 ? 'bg-[#F0FDF4] text-[#0F766E] border-[#BBF7D0] font-semibold'
-                : 'bg-white text-[#64748B] border-[#E2E8F0]'
+                : 'bg-[#FFFFFF] text-[#52555A] border-[#C8CAC4]'
             }`}
           >
             {showBaseline ? '✓ Baseline Line' : 'Baseline Line'}
@@ -325,10 +325,10 @@ export const PupilCurveChart: React.FC<PupilCurveChartProps> = ({
           <button
             type="button"
             onClick={() => setHighlightBlinks((v) => !v)}
-            className={`px-2.5 py-1 rounded border transition-colors ${
+            className={`px-2.5 py-1 rounded-[2px] border transition-colors ${
               highlightBlinks
-                ? 'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA] font-semibold'
-                : 'bg-white text-[#64748B] border-[#E2E8F0]'
+                ? 'bg-[#FEF2F2] text-[#A6362F] border-[#FECACA] font-semibold'
+                : 'bg-[#FFFFFF] text-[#52555A] border-[#C8CAC4]'
             }`}
           >
             {highlightBlinks ? '✓ Mark Blinks' : 'Mark Blinks'}
@@ -337,7 +337,7 @@ export const PupilCurveChart: React.FC<PupilCurveChartProps> = ({
       </div>
 
       {validRatioPct < 75 && (
-        <div className="px-3 py-2 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] text-[11px] font-sans text-[#92400E]">
+        <div className="px-3 py-2 rounded-[2px] bg-[#FFFBEB] border border-[#FDE68A] border-l-[3px] border-l-[#B45309] text-[11px] font-sans text-[#92400E]">
           Only <strong>{validRatioPct}%</strong> of frames had a clean pupil lock (blinks, lashes, or dim light caused frame-to-frame jitter).{' '}
           Showing outlier-smoothed trend by default — switch to <strong>Raw Frames</strong> to inspect unfiltered readings.
         </div>
@@ -357,24 +357,24 @@ export const PupilCurveChart: React.FC<PupilCurveChartProps> = ({
               if (idx >= 0 && displayData[idx]) setInspectedPoint(displayData[idx]);
             }}
           >
-            <CartesianGrid strokeDasharray="3 3" stroke="#ECEBE5" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#E2E3E0" />
             <XAxis
               dataKey="timeSec"
               type="number"
               domain={['dataMin', 'dataMax']}
               tickFormatter={(v) => `${v}s`}
-              stroke="#64748B"
+              stroke="#7A7E85"
               fontSize={10}
               tickLine={false}
-              fontFamily="monospace"
+              fontFamily="JetBrains Mono, monospace"
             />
             <YAxis
               unit={unitDisplay ? ` ${unitDisplay}` : ''}
-              stroke="#64748B"
+              stroke="#7A7E85"
               fontSize={10}
               tickLine={false}
               domain={['auto', 'auto']}
-              fontFamily="monospace"
+              fontFamily="JetBrains Mono, monospace"
             />
             <Tooltip
               content={({ active, payload }) => {
@@ -382,14 +382,14 @@ export const PupilCurveChart: React.FC<PupilCurveChartProps> = ({
                   const data = payload[0].payload as PupilChartPoint;
                   const shown = viewMode === 'smoothed' ? data.smoothedDiameter : data.rawDiameter;
                   return (
-                    <div className="bg-white border border-[#E2E8F0] text-[#0F172A] p-2.5 rounded-lg text-xs shadow-ramp-card space-y-1 font-mono">
-                      <p className="text-[#475569]">{t('charts.pupil.timeLabel')} {data.timeSec}s ({data.phaseLabel})</p>
-                      <p className="font-semibold text-[#0F172A]">
+                    <div className="bg-[#FFFFFF] border border-[#C8CAC4] text-[#18191B] p-2.5 rounded-[2px] text-xs shadow-sm space-y-1 font-mono">
+                      <p className="text-[#52555A]">{t('charts.pupil.timeLabel')} {data.timeSec}s ({data.phaseLabel})</p>
+                      <p className="font-semibold text-[#18191B]">
                         {t('charts.pupil.diameterLabel')}{' '}
                         {shown !== null ? `${shown} ${unitDisplay}` : t('charts.pupil.notAvailable')}
                       </p>
                       {viewMode === 'smoothed' && data.rawDiameter !== null && data.rawDiameter !== data.smoothedDiameter && (
-                        <p className="text-[10px] text-[#64748B]">
+                        <p className="text-[10px] text-[#7A7E85]">
                           Raw reading: {data.rawDiameter} {unitDisplay}
                         </p>
                       )}
@@ -399,7 +399,7 @@ export const PupilCurveChart: React.FC<PupilCurveChartProps> = ({
                         </p>
                       )}
                       {!data.valid && (
-                        <p className="text-[10px] text-[#B91C1C]">{t('charts.pupil.motionWarning')}</p>
+                        <p className="text-[10px] text-[#A6362F]">{t('charts.pupil.motionWarning')}</p>
                       )}
                     </div>
                   );
@@ -407,7 +407,6 @@ export const PupilCurveChart: React.FC<PupilCurveChartProps> = ({
                 return null;
               }}
             />
-            {/* Shaded stimulus region */}
             <ReferenceArea
               x1={stimulusStartSec}
               x2={stimulusEndSec}
@@ -423,7 +422,7 @@ export const PupilCurveChart: React.FC<PupilCurveChartProps> = ({
                 position: 'insideTopLeft',
                 fill: '#B45309',
                 fontSize: 10,
-                fontFamily: 'monospace',
+                fontFamily: 'JetBrains Mono, monospace',
                 fontWeight: '600',
               }}
             />
@@ -437,14 +436,14 @@ export const PupilCurveChart: React.FC<PupilCurveChartProps> = ({
                   position: 'insideBottomRight',
                   fill: '#0F766E',
                   fontSize: 10,
-                  fontFamily: 'monospace',
+                  fontFamily: 'JetBrains Mono, monospace',
                 }}
               />
             )}
             <Line
               type="monotone"
               dataKey={lineDataKey}
-              stroke="#0F172A"
+              stroke="#18191B"
               strokeWidth={2}
               isAnimationActive={false}
               connectNulls={viewMode === 'smoothed'}
@@ -458,7 +457,7 @@ export const PupilCurveChart: React.FC<PupilCurveChartProps> = ({
                       cx={cx}
                       cy={cy}
                       r={3}
-                      fill="#B91C1C"
+                      fill="#A6362F"
                       stroke="#FFFFFF"
                       strokeWidth={1}
                     />
@@ -482,30 +481,29 @@ export const PupilCurveChart: React.FC<PupilCurveChartProps> = ({
         </ResponsiveContainer>
       </div>
 
-      {/* Live Interactive Readout Strip */}
       {activePoint && (
-        <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+        <div className="bg-[#F9F9F7] border border-[#E2E3E0] rounded-[2px] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
           <div className="flex flex-wrap items-center gap-4">
             <span>
-              <span className="text-[#64748B]">Selected Time:</span>{' '}
-              <strong className="text-[#0F172A]">{activePoint.timeSec}s</strong>
+              <span className="text-[#7A7E85]">Selected Time:</span>{' '}
+              <strong className="text-[#18191B]">{activePoint.timeSec}s</strong>
             </span>
             <span>
-              <span className="text-[#64748B]">Pupil Size:</span>{' '}
-              <strong className="text-[#0F172A]">
+              <span className="text-[#7A7E85]">Pupil Size:</span>{' '}
+              <strong className="text-[#18191B]">
                 {activePoint.diameter !== null ? `${activePoint.diameter} ${unitDisplay}` : 'Blink / Gap'}
               </strong>
             </span>
             {activePoint.pctChange !== null && (
               <span>
-                <span className="text-[#64748B]">vs Resting:</span>{' '}
-                <strong className={activePoint.pctChange <= -10 ? 'text-[#0F766E]' : 'text-[#0F172A]'}>
+                <span className="text-[#7A7E85]">vs Resting:</span>{' '}
+                <strong className={activePoint.pctChange <= -10 ? 'text-[#0F766E]' : 'text-[#18191B]'}>
                   {activePoint.pctChange > 0 ? `+${activePoint.pctChange}%` : `${activePoint.pctChange}%`}
                 </strong>
               </span>
             )}
           </div>
-          <span className="text-[11px] font-sans text-[#475569]">
+          <span className="text-[11px] font-sans text-[#52555A]">
             {activePoint.valid ? activePoint.phaseLabel : 'Eye blinked or moved briefly here'}
           </span>
         </div>

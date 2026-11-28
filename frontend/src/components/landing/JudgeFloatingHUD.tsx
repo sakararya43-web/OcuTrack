@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   BookOpen,
   Eye,
@@ -26,7 +25,7 @@ export const JudgeFloatingHUD: React.FC = () => {
       if (totalScroll > 0) {
         setScrollProgress(Math.min(100, Math.round((currentScroll / totalScroll) * 100)));
       }
-      setIsVisible(currentScroll > 280);
+      setIsVisible(currentScroll > 320);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -47,118 +46,82 @@ export const JudgeFloatingHUD: React.FC = () => {
   if (!isVisible) return null;
 
   return (
-    <motion.aside
-      initial={{ y: 40, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      exit={{ y: 40, opacity: 0 }}
-      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+    <aside
       aria-label={t('hud.ariaLabel')}
-      className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-2xl w-[92%] sm:w-auto shadow-xl"
+      className="fixed bottom-5 right-5 z-40 max-w-[92vw] shadow-[0_12px_32px_rgba(24,25,27,0.16)]"
     >
-      <div className="bg-[#0F172A]/95 backdrop-blur-xl border border-slate-700/60 rounded-md p-2 px-3 sm:px-4 text-white flex items-center justify-between gap-3 sm:gap-4 font-mono text-xs">
+      <div className="bg-[#FFFFFF] border border-[#C8CAC4] border-t-[2px] border-t-[#132826] rounded-[2px] px-2.5 py-2 text-[#18191B] flex items-center gap-2 font-mono text-[11px]">
+        {/* Top / Progress Indicator */}
+        <button
+          type="button"
+          onClick={scrollToTop}
+          title={t('hud.backToTop')}
+          className="px-2 py-1 border border-[#E2E3E0] bg-[#F9F9F7] hover:bg-[#18191B] hover:text-[#FFFFFF] rounded-[2px] transition-colors flex items-center gap-1.5 group"
+        >
+          <ArrowUp className="w-3 h-3 text-[#A6362F] group-hover:text-[#5EEAD4]" />
+          <span className="tabular-nums font-semibold">{scrollProgress}%</span>
+        </button>
 
-        {/* Scroll Progress Ring & Chapter Badge */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          <button
-            onClick={scrollToTop}
-            title={t('hud.backToTop')}
-            className="relative w-7 h-7 flex items-center justify-center group rounded-sm hover:bg-white/10 transition-colors"
-          >
-            <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
-              <path
-                className="text-white/15"
-                strokeWidth="3.5"
-                stroke="currentColor"
-                fill="none"
-                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-              />
-              <path
-                className="text-[#0D9488] transition-all duration-150"
-                strokeDasharray={`${scrollProgress}, 100`}
-                strokeWidth="3.5"
-                strokeLinecap="round"
-                stroke="currentColor"
-                fill="none"
-                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-              />
-            </svg>
-            <span className="absolute text-[9px] font-bold text-[#0D9488] group-hover:hidden">
-              {scrollProgress}%
-            </span>
-            <ArrowUp className="w-3 h-3 text-[#0D9488] absolute hidden group-hover:block" />
-          </button>
-
-          <span className="hidden md:inline font-semibold text-[11px] text-slate-300">
-            {t('hud.navigation')}
-          </span>
-        </div>
-
-        {/* Navigation Quick Buttons (Rectangular, Subtle Radius) */}
-        <AnimatePresence>
-          {!isCollapsed && (
-            <motion.div
-              initial={{ opacity: 0, width: 0 }}
-              animate={{ opacity: 1, width: 'auto' }}
-              exit={{ opacity: 0, width: 0 }}
-              className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar"
+        {/* Quick Folio Section Jumps */}
+        {!isCollapsed && (
+          <div className="hidden sm:flex items-center divide-x divide-[#E2E3E0] border border-[#E2E3E0] rounded-[2px] bg-[#F9F9F7]">
+            <button
+              type="button"
+              onClick={() => scrollTo('story-chronicle')}
+              className="px-2.5 py-1 hover:bg-[#FFFFFF] text-[#52555A] hover:text-[#18191B] transition-colors flex items-center gap-1.5 whitespace-nowrap"
             >
-              <button
-                onClick={() => scrollTo('story-chronicle')}
-                className="px-2.5 py-1 rounded hover:bg-white/10 text-slate-200 hover:text-white transition-colors flex items-center gap-1.5 whitespace-nowrap text-[11px]"
-              >
-                <BookOpen className="w-3.5 h-3.5 text-[#0D9488]" />
-                <span>{t('hud.story')}</span>
-              </button>
+              <BookOpen className="w-3 h-3 text-[#0F766E]" />
+              <span>{t('hud.story')}</span>
+            </button>
 
-              <button
-                onClick={() => scrollTo('ocular-3d-lab')}
-                className="px-2.5 py-1 rounded hover:bg-white/10 text-slate-200 hover:text-white transition-colors flex items-center gap-1.5 whitespace-nowrap text-[11px]"
-              >
-                <Eye className="w-3.5 h-3.5 text-sky-400" />
-                <span>{t('hud.globe3d')}</span>
-              </button>
+            <button
+              type="button"
+              onClick={() => scrollTo('ocular-3d-lab')}
+              className="px-2.5 py-1 hover:bg-[#FFFFFF] text-[#52555A] hover:text-[#18191B] transition-colors flex items-center gap-1.5 whitespace-nowrap"
+            >
+              <Eye className="w-3 h-3 text-[#18191B]" />
+              <span>{t('hud.globe3d')}</span>
+            </button>
 
-              <button
-                onClick={() => scrollTo('clinical-simulator')}
-                className="px-2.5 py-1 rounded hover:bg-white/10 text-slate-200 hover:text-white transition-colors flex items-center gap-1.5 whitespace-nowrap text-[11px]"
-              >
-                <Activity className="w-3.5 h-3.5 text-emerald-400" />
-                <span>{t('hud.simulator')}</span>
-              </button>
+            <button
+              type="button"
+              onClick={() => scrollTo('clinical-simulator')}
+              className="px-2.5 py-1 hover:bg-[#FFFFFF] text-[#52555A] hover:text-[#18191B] transition-colors flex items-center gap-1.5 whitespace-nowrap"
+            >
+              <Activity className="w-3 h-3 text-[#0F766E]" />
+              <span>{t('hud.simulator')}</span>
+            </button>
 
-              <button
-                onClick={() => scrollTo('technical-architecture')}
-                className="px-2.5 py-1 rounded hover:bg-white/10 text-slate-200 hover:text-white transition-colors flex items-center gap-1.5 whitespace-nowrap text-[11px] hidden sm:flex"
-              >
-                <Layers className="w-3.5 h-3.5 text-amber-400" />
-                <span>{t('hud.architecture')}</span>
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            <button
+              type="button"
+              onClick={() => scrollTo('technical-architecture')}
+              className="px-2.5 py-1 hover:bg-[#FFFFFF] text-[#52555A] hover:text-[#18191B] transition-colors flex items-center gap-1.5 whitespace-nowrap hidden md:flex"
+            >
+              <Layers className="w-3 h-3 text-[#B45309]" />
+              <span>{t('hud.architecture')}</span>
+            </button>
+          </div>
+        )}
 
-        {/* Right Action: Direct Test Link */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button
-            onClick={() => setIsCollapsed(!isCollapsed)}
-            aria-label={isCollapsed ? t('hud.expandAria') : t('hud.collapseAria')}
-            className="p-1.5 rounded text-white/70 hover:text-white hover:bg-white/10 transition-colors"
-            title={isCollapsed ? t('hud.expand') : t('hud.collapse')}
-          >
-            {isCollapsed ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-          </button>
+        <button
+          type="button"
+          onClick={() => setIsCollapsed(!isCollapsed)}
+          aria-label={isCollapsed ? t('hud.expandAria') : t('hud.collapseAria')}
+          title={isCollapsed ? t('hud.expand') : t('hud.collapse')}
+          className="hidden sm:inline-flex p-1.5 border border-[#E2E3E0] bg-[#F9F9F7] text-[#52555A] hover:text-[#18191B] rounded-[2px] transition-colors"
+        >
+          {isCollapsed ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+        </button>
 
-          <Link
-            to="/assessments/new"
-            className="bg-[#0F766E] hover:bg-[#115E59] text-white font-medium px-3 py-1.5 rounded text-xs flex items-center gap-1.5 transition-colors shadow-xs"
-          >
-            <span>{t('hud.liveTest')}</span>
-            <ArrowRight className="w-3 h-3" />
-          </Link>
-        </div>
-
+        <Link
+          to="/assessments/new"
+          className="bg-[#18191B] hover:bg-[#132826] text-[#FFFFFF] font-semibold px-3 py-1.5 rounded-[2px] uppercase tracking-wider text-[10px] flex items-center gap-1.5 transition-colors whitespace-nowrap"
+        >
+          <span>{t('hud.liveTest')}</span>
+          <ArrowRight className="w-3 h-3" />
+        </Link>
       </div>
-    </motion.aside>
+    </aside>
   );
 };
 

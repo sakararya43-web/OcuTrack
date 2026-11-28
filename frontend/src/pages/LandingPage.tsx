@@ -1,7 +1,7 @@
 import React from 'react';
 import { Header } from '../components/layout/Header';
 import { HelloMondayHero } from '../components/landing/HelloMondayHero';
-import { HelloMondayMarquee } from '../components/landing/HelloMondayMarquee';
+import { OcuTrackTourSection } from '../components/landing/OcuTrackTourSection';
 import { JudgeStoryScroll } from '../components/landing/JudgeStoryScroll';
 import { Ocular3DSection } from '../components/landing/Ocular3DSection';
 import { HelloMondayProtocols } from '../components/landing/HelloMondayProtocols';
@@ -16,49 +16,45 @@ import { JudgeFloatingHUD } from '../components/landing/JudgeFloatingHUD';
 
 export const LandingPage: React.FC = () => {
   return (
-    <div className="min-h-screen bg-slate-50 text-[#0F172A] selection:bg-[#0F172A] selection:text-white overflow-x-hidden">
-      {/* 1. Creative Studio Header with Mega-Menu & Patient Search */}
+    <div className="min-h-screen bg-[#F9F9F7] text-[#18191B] selection:bg-[#132826] selection:text-[#F2F4EF] overflow-x-hidden">
       <Header />
 
       <main>
-        {/* 4. Hero Section: Kinetic Typography, Living Iris Canvas, Sim Flash */}
+        {/* Cover Spread & Interactive Living Iris Optical Plate */}
         <HelloMondayHero />
 
-        {/* 5. Infinite Dual-Sliding Kinetic Marquee */}
-        <HelloMondayMarquee />
+        {/* Chapter 01: Interactive 4-Folio Screening Walkthrough + Lightbox */}
+        <OcuTrackTourSection />
 
-        {/* 6. Executive Chronicle for Judges: 5-Act Interactive Story */}
+        {/* Chapter 02: 3-Step Screening Timeline & 5-Act Engineering Chronicle */}
         <JudgeStoryScroll />
 
-        {/* 7. GPU-Accelerated WebGL 3D Ocular Globe & Reflex Pathway */}
-        <Ocular3DSection />
-
-        {/* 8. Standardized Clinical Formulations (Protocol Grid) */}
+        {/* Chapter 03: Contrast Clinical Protocol Spread */}
         <HelloMondayProtocols />
 
-        {/* 9. Interactive 1-Click Clinical Benchmark Simulator */}
+        {/* Chapter 04: Split Data Folio Cohort Simulator */}
         <JudgeBenchmarkSimulator />
 
-        {/* 10. Science & Metrology: 11.7mm Caliper Ruler & Ephemeral Destruction */}
-        <HelloMondayScience />
+        {/* Chapter: Real-Time 3D Ocular Anatomy & Pathway Explorer */}
+        <Ocular3DSection />
 
-        {/* 11. Chapter 01: Chrono-Rotary Pupillary Reflex Scrubber */}
+        {/* Chapter: Autonomic PLR Waveform Scrubber */}
         <HelloMondayPupilScrubber />
 
-        {/* 12. Chapter 02: Vector Kinematics Pursuit Sandbox */}
+        {/* Chapter: Smooth Pursuit Kinematics Arena */}
         <HelloMondayPursuitSandbox />
 
-        {/* 13. Chapter 03: Dual-Session Longitudinal Comparator */}
+        {/* Chapter: Dual-Session Longitudinal Split Comparator */}
         <HelloMondayLongitudinalSlider />
 
-        {/* 14. 4-Tier Full Stack Technical Architecture Deep Dive */}
+        {/* Editorial Scientific Pull-Quote & 11.7 mm Metrology */}
+        <HelloMondayScience />
+
+        {/* Chapter 05: 4-Tier Architecture Matrix & Governance FAQ */}
         <TechnicalArchitectureMatrix />
       </main>
 
-      {/* 15. Hello Monday Kinetic Footer */}
       <HelloMondayFooter />
-
-      {/* 16. Floating Judge Navigation HUD */}
       <JudgeFloatingHUD />
     </div>
   );

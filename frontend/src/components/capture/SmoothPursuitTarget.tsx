@@ -150,14 +150,14 @@ export const SmoothPursuitTarget: React.FC<SmoothPursuitTargetProps> = ({
 
   return (
     <div
-      className={`relative w-full h-64 sm:h-80 bg-[#0F1117] rounded-xl border border-[#27282D] overflow-hidden shadow-ramp-card flex flex-col justify-between p-4 ${className}`}
+      className={`relative w-full h-64 sm:h-80 bg-[#0E1C1B] rounded-[2px] border border-[#243D3B] overflow-hidden flex flex-col justify-between p-4 ${className}`}
     >
       {/* Top Banner info */}
       <div className="flex items-center justify-between z-10 text-xs">
-        <span className="font-mono text-[10px] text-white bg-black/60 px-2 py-0.5 rounded border border-white/10">
+        <span className="font-mono text-[10px] text-[#F2F4EF] bg-[#132826] px-2.5 py-1 rounded-[2px] border border-[#243D3B] uppercase tracking-wider">
           {t('capture.target.targetPrefix', { version: PURSUIT_PATH_VERSION })}
         </span>
-        <span className="text-gray-300 font-mono text-xs">
+        <span className="text-[#C9D6D3] font-mono text-xs tabular-nums">
           {(elapsedMs / 1000).toFixed(1)}s / {(PURSUIT_DURATION_MS / 1000).toFixed(0)}s
         </span>
       </div>
@@ -165,10 +165,10 @@ export const SmoothPursuitTarget: React.FC<SmoothPursuitTargetProps> = ({
       {/* Target arena */}
       <div className="relative w-full flex-1">
         {/* Horizontal Guide Axis */}
-        <div className="absolute top-1/2 left-0 right-0 h-px bg-white/15 -translate-y-1/2 pointer-events-none" />
+        <div className="absolute top-1/2 left-0 right-0 h-px bg-[#243D3B] -translate-y-1/2 pointer-events-none" />
 
         {/* Center fixation marker */}
-        <div className="absolute top-1/2 left-1/2 w-2.5 h-2.5 border border-white/30 -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 w-2.5 h-2.5 border border-[#5EEAD4]/40 -translate-x-1/2 -translate-y-1/2 rounded-[1px] pointer-events-none" />
 
         {/* High-contrast animated stimulus target */}
         <div
@@ -177,27 +177,26 @@ export const SmoothPursuitTarget: React.FC<SmoothPursuitTargetProps> = ({
             left: `${currentPos.x * 100}%`,
           }}
         >
-          {/* Target circle (Clinical High-Contrast Calibrated Target) */}
+          {/* Precision Target Circle (Optical Standard) */}
           <div className="relative flex items-center justify-center">
-            <div className="w-8 h-8 rounded-full bg-[#0F766E] border border-white flex items-center justify-center shadow-sm">
-              <div className="w-2.5 h-2.5 rounded-full bg-white" />
+            <div className="w-8 h-8 rounded-full bg-[#0F766E] border-2 border-[#FFFFFF] flex items-center justify-center">
+              <div className="w-2.5 h-2.5 rounded-full bg-[#FFFFFF]" />
             </div>
-            {/* Crosshair indicator */}
-            <div className="absolute w-12 h-px bg-[#0F766E]/50 pointer-events-none" />
-            <div className="absolute h-12 w-px bg-[#0F766E]/50 pointer-events-none" />
+            <div className="absolute w-12 h-px bg-[#5EEAD4]/55 pointer-events-none" />
+            <div className="absolute h-12 w-px bg-[#5EEAD4]/55 pointer-events-none" />
           </div>
         </div>
       </div>
 
       {/* Progress Bar & Instructions */}
       <div className="space-y-2 z-10">
-        <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+        <div className="w-full bg-[#243D3B] h-1.5 rounded-[1px] overflow-hidden">
           <div
-            className="bg-[#0F766E] h-full transition-all duration-100 ease-linear"
+            className="bg-[#5EEAD4] h-full transition-all duration-100 ease-linear"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
-        <p className="text-center text-[11px] text-gray-400 font-normal font-sans">
+        <p className="text-center text-[11px] text-[#9FB3AF] font-sans">
           {t('capture.target.instruction')}
         </p>
       </div>

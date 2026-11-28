@@ -22,9 +22,13 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   };
 
   return (
-    <div className={`flex flex-col items-center justify-center p-8 gap-2.5 ${className}`}>
-      <Loader2 className={`${sizeClasses[size]} animate-spin text-[#121316]`} />
-      {displayLabel && <p className="text-xs font-mono text-[#575965] font-medium tracking-normal">{displayLabel}</p>}
+    <div className={`flex flex-col items-center justify-center p-8 gap-3 ${className}`}>
+      <Loader2 className={`${sizeClasses[size]} animate-spin text-[#132826]`} />
+      {displayLabel && (
+        <p className="text-xs font-mono text-[#727780] font-medium tracking-[0.04em]">
+          {displayLabel}
+        </p>
+      )}
     </div>
   );
 };

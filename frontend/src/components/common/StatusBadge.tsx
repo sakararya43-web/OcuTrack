@@ -14,120 +14,116 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ type, status, classNam
 
   if (status === null || status === undefined) {
     return (
-      <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#F1F5F9] text-[#475569] border border-[#E2E8F0] ${className}`}>
+      <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10.5px] font-mono font-medium bg-[#F2F2EE] text-[#4F535A] border border-[#E2E3E0] ${className}`}>
         {t('status.unavailable')}
       </span>
     );
   }
 
-  // Quality Status: acceptable, insufficient, pending
   if (type === 'quality') {
     switch (status) {
       case 'acceptable':
         return (
-          <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#F0FDF4] text-[#0F766E] border border-[#BBF7D0] ${className}`}>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E]" />
+          <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10.5px] font-mono font-medium bg-[#F0FDF9] text-[#0F766E] border border-[#B9E4DC] ${className}`}>
+            <span className="w-1.5 h-1.5 bg-[#0F766E]" />
             {t('status.acceptable')}
           </span>
         );
       case 'insufficient':
         return (
-          <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#FEF2F2] text-[#B91C1C] border border-[#FECACA] ${className}`}>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#B91C1C]" />
+          <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10.5px] font-mono font-medium bg-[#FDF6F5] text-[#A6362F] border border-[#E8C5C2] ${className}`}>
+            <span className="w-1.5 h-1.5 bg-[#A6362F]" />
             {t('status.insufficient')}
           </span>
         );
       case 'pending':
       default:
         return (
-          <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#F1F5F9] text-[#475569] border border-[#E2E8F0] ${className}`}>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#64748B]" />
+          <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10.5px] font-mono font-medium bg-[#F2F2EE] text-[#4F535A] border border-[#E2E3E0] ${className}`}>
+            <span className="w-1.5 h-1.5 bg-[#727780]" />
             {t('status.pending')}
           </span>
         );
     }
   }
 
-  // Assessment Status: created, uploaded, processing, complete, failed
   if (type === 'assessment') {
     switch (status) {
       case 'complete':
         return (
-          <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#F0FDF4] text-[#0F766E] border border-[#BBF7D0] ${className}`}>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E]" />
+          <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10.5px] font-mono font-medium bg-[#F0FDF9] text-[#0F766E] border border-[#B9E4DC] ${className}`}>
+            <span className="w-1.5 h-1.5 bg-[#0F766E]" />
             {t('status.complete')}
           </span>
         );
       case 'processing':
         return (
-          <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A] ${className}`}>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#B45309] animate-pulse" />
+          <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10.5px] font-mono font-medium bg-[#FFFDF5] text-[#9A5B13] border border-[#EBD6B3] ${className}`}>
+            <span className="w-1.5 h-1.5 bg-[#9A5B13] animate-pulse" />
             {t('status.processing')}
           </span>
         );
       case 'uploaded':
         return (
-          <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] ${className}`}>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#1D4ED8]" />
+          <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10.5px] font-mono font-medium bg-[#F4F8FB] text-[#1F4B6E] border border-[#C5D7E6] ${className}`}>
+            <span className="w-1.5 h-1.5 bg-[#1F4B6E]" />
             {t('status.uploaded')}
           </span>
         );
       case 'failed':
         return (
-          <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#FEF2F2] text-[#B91C1C] border border-[#FECACA] ${className}`}>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#B91C1C]" />
+          <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10.5px] font-mono font-medium bg-[#FDF6F5] text-[#A6362F] border border-[#E8C5C2] ${className}`}>
+            <span className="w-1.5 h-1.5 bg-[#A6362F]" />
             {t('status.failed')}
           </span>
         );
       case 'created':
       default:
         return (
-          <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#F1F5F9] text-[#475569] border border-[#E2E8F0] ${className}`}>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#64748B]" />
+          <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10.5px] font-mono font-medium bg-[#F2F2EE] text-[#4F535A] border border-[#E2E3E0] ${className}`}>
+            <span className="w-1.5 h-1.5 bg-[#727780]" />
             {t('status.created')}
           </span>
         );
     }
   }
 
-  // Consent Status: granted, denied
   if (type === 'consent') {
     if (status === 'granted') {
       return (
-        <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#F0FDF4] text-[#0F766E] border border-[#BBF7D0] ${className}`}>
-          <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E]" />
+        <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10.5px] font-mono font-medium bg-[#F0FDF9] text-[#0F766E] border border-[#B9E4DC] ${className}`}>
+          <span className="w-1.5 h-1.5 bg-[#0F766E]" />
           {t('status.consentVerified')}
         </span>
       );
     }
     return (
-      <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#FEF2F2] text-[#B91C1C] border border-[#FECACA] ${className}`}>
-        <span className="w-1.5 h-1.5 rounded-full bg-[#B91C1C]" />
+      <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10.5px] font-mono font-medium bg-[#FDF6F5] text-[#A6362F] border border-[#E8C5C2] ${className}`}>
+        <span className="w-1.5 h-1.5 bg-[#A6362F]" />
         {t('status.consentDenied')}
       </span>
     );
   }
 
-  // Feature Delta Change Status: boolean
   if (type === 'change') {
     if (status === true) {
       return (
-        <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A] ${className}`}>
-          <span className="w-1.5 h-1.5 rounded-full bg-[#B45309]" />
+        <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10.5px] font-mono font-medium bg-[#FFFDF5] text-[#9A5B13] border border-[#EBD6B3] ${className}`}>
+          <span className="w-1.5 h-1.5 bg-[#9A5B13]" />
           {t('status.deltaObserved')}
         </span>
       );
     }
     return (
-      <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#F1F5F9] text-[#475569] border border-[#E2E8F0] ${className}`}>
-        <span className="w-1.5 h-1.5 rounded-full bg-[#64748B]" />
+      <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] text-[10.5px] font-mono font-medium bg-[#F2F2EE] text-[#4F535A] border border-[#E2E3E0] ${className}`}>
+        <span className="w-1.5 h-1.5 bg-[#727780]" />
         {t('status.stableNoDrift')}
       </span>
     );
   }
 
   return (
-    <span className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#F1F5F9] text-[#475569] border border-[#E2E8F0] ${className}`}>
+    <span className={`inline-flex items-center px-2 py-0.5 rounded-[2px] text-[10.5px] font-mono font-medium bg-[#F2F2EE] text-[#4F535A] border border-[#E2E3E0] ${className}`}>
       {formatStatusLabel(String(status))}
     </span>
   );

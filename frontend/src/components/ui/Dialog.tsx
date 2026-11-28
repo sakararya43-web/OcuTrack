@@ -38,7 +38,7 @@ export const Dialog: React.FC<DialogProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 overflow-y-auto bg-[#0E1C1B]/65 backdrop-blur-[2px] flex items-center justify-center p-4"
       role="presentation"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
@@ -51,14 +51,14 @@ export const Dialog: React.FC<DialogProps> = ({
         aria-modal="true"
         aria-labelledby={titleId}
         className={cn(
-          'bg-white rounded-md shadow-xl w-full border border-slate-200 overflow-hidden',
+          'bg-white rounded-[2px] shadow-folio-dialog w-full border border-[#C8CAC4] border-t-[3px] border-t-[#132826] overflow-hidden',
           maxWidthClassName
         )}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
-          <div className="flex items-center gap-2 text-slate-900">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E2E3E0] bg-[#F9F9F7]">
+          <div className="flex items-center gap-2.5 text-[#18191B]">
             {icon}
-            <h2 id={titleId} className="font-semibold text-base">
+            <h2 id={titleId} className="font-serif text-lg font-normal">
               {title}
             </h2>
           </div>
@@ -66,9 +66,9 @@ export const Dialog: React.FC<DialogProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="text-slate-500 hover:text-slate-900 p-1 rounded-md hover:bg-slate-200/70 transition-colors duration-150"
+            className="text-[#4F535A] hover:text-[#18191B] p-1.5 border border-transparent hover:border-[#C8CAC4] rounded-[2px] transition-colors duration-150"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
         {children}

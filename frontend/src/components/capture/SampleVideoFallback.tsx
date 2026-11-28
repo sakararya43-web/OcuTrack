@@ -175,20 +175,20 @@ export const SampleVideoFallback: React.FC<SampleVideoFallbackProps> = ({
   };
 
   return (
-    <div className={`panel-ramp p-5 space-y-3 ${className}`}>
-      <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-2.5">
+    <div className={`panel-folio p-5 space-y-3 ${className}`}>
+      <div className="flex items-center justify-between border-b border-[#E2E3E0] pb-2.5">
         <div className="flex items-center gap-2">
-          <Film className="w-4 h-4 text-[#475569]" />
-          <h4 className="font-mono text-xs uppercase tracking-wider text-[#0F172A] font-semibold">
+          <Film className="w-4 h-4 text-[#52555A]" />
+          <h4 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#18191B] font-semibold">
             {t('capture.fallback.title')}
           </h4>
         </div>
-        <span className="text-[10px] font-mono text-[#64748B]">
+        <span className="text-[10px] font-mono text-[#7A7E85]">
           {t('capture.fallback.subtitle')}
         </span>
       </div>
 
-      <p className="text-xs text-[#475569] font-normal font-sans leading-relaxed">
+      <p className="text-xs text-[#52555A] font-sans leading-relaxed">
         {t('capture.fallback.desc')}
       </p>
 
@@ -197,13 +197,13 @@ export const SampleVideoFallback: React.FC<SampleVideoFallbackProps> = ({
           type="button"
           onClick={handleGenerateSyntheticSample}
           disabled={isGenerating}
-          className="btn-ramp-secondary text-xs py-2 px-3.5 flex items-center gap-1.5"
+          className="btn-editorial-secondary rounded-[2px]"
         >
           <span>{isGenerating ? t('capture.fallback.rendering') : t('capture.fallback.generateBtn')}</span>
         </button>
 
-        <label className="btn-ramp-secondary text-xs py-2 px-3.5 flex items-center gap-1.5 cursor-pointer">
-          <Upload className="w-3.5 h-3.5 text-[#475569]" />
+        <label className="btn-editorial-secondary rounded-[2px] cursor-pointer">
+          <Upload className="w-3.5 h-3.5 text-[#52555A]" />
           <span>{selectedFileName ? t('capture.fallback.loadedPrefix', { name: selectedFileName }) : t('capture.fallback.uploadBtn')}</span>
           <input
             type="file"

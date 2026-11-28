@@ -17,12 +17,12 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`flex flex-col items-center justify-center p-12 text-center bg-white rounded-lg border border-dashed border-slate-200 ${className}`}>
-      <div className="w-12 h-12 rounded-md bg-slate-50 border border-slate-200 flex items-center justify-center text-[#475569] mb-4">
+    <div className={`flex flex-col items-center justify-center p-12 text-center bg-white rounded-[2px] border border-dashed border-[#C8CAC4] ${className}`}>
+      <div className="w-11 h-11 rounded-[2px] bg-[#F2F2EE] border border-[#E2E3E0] flex items-center justify-center text-[#4F535A] mb-4">
         {icon || <FolderOpen className="w-5 h-5" />}
       </div>
-      <h3 className="text-sm font-semibold text-[#0F172A] tracking-tight mb-1">{title}</h3>
-      <p className="text-xs text-[#475569] max-w-sm mb-5 leading-relaxed font-sans">{description}</p>
+      <h3 className="font-serif text-lg font-normal text-[#18191B] tracking-tight mb-1.5">{title}</h3>
+      <p className="text-xs text-[#4F535A] max-w-sm mb-5 leading-relaxed font-sans">{description}</p>
       {action && <div>{action}</div>}
     </div>
   );

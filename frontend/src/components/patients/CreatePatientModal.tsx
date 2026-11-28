@@ -76,17 +76,18 @@ export const CreatePatientModal: React.FC<CreatePatientModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white border border-[#E2E8F0] rounded-xl max-w-lg w-full p-6 shadow-ramp-dropdown space-y-5 animate-fade-in text-[#0F172A]">
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
-          <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-md bg-[#F1F5F9] text-[#0F172A] border border-[#E2E8F0]">
-              <UserPlus className="w-4 h-4" />
+    <div className="fixed inset-0 bg-[#18191B]/55 backdrop-blur-[2px] z-50 flex items-center justify-center p-4">
+      <div className="bg-[#FFFFFF] border border-[#C8CAC4] border-t-[3px] border-t-[#132826] rounded-[2px] max-w-lg w-full p-6 shadow-[0_20px_50px_rgba(24,25,27,0.2)] space-y-5 text-[#18191B]">
+        <div className="flex items-center justify-between border-b border-[#E2E3E0] pb-4">
+          <div className="flex items-center gap-3">
+            <div className="p-2 rounded-[2px] bg-[#F4F3EF] text-[#18191B] border border-[#E2E3E0]">
+              <UserPlus className="w-4 h-4 text-[#0F766E]" />
             </div>
             <div>
-              <h3 className="font-sans text-base font-semibold text-[#0F172A]">{t('modals.createPatient.title')}</h3>
-              <p className="text-xs text-[#64748B] font-mono">
+              <h3 className="font-serif text-xl font-normal text-[#18191B] leading-tight">
+                {t('modals.createPatient.title')}
+              </h3>
+              <p className="text-[11px] text-[#7A7E85] font-mono">
                 {t('modals.createPatient.subtitle')}
               </p>
             </div>
@@ -94,22 +95,22 @@ export const CreatePatientModal: React.FC<CreatePatientModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-md text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors"
+            aria-label={t('modals.createPatient.cancel')}
+            className="p-1.5 rounded-[2px] border border-transparent hover:border-[#E2E3E0] text-[#7A7E85] hover:text-[#18191B] hover:bg-[#F9F9F7] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {error && (
-          <div className="p-3 bg-[#FEF2F2] border border-[#FECACA] rounded-lg text-xs text-[#B91C1C]">
+          <div className="p-3 bg-[#FEF2F2] border border-[#FECACA] rounded-[2px] text-xs text-[#A6362F]">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Pseudonymous Code */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-mono text-[#475569] uppercase tracking-wider font-semibold">
+            <label className="block text-[11px] font-mono text-[#52555A] uppercase tracking-[0.1em] font-semibold">
               {t('modals.createPatient.codeLabel')}
             </label>
             <input
@@ -118,22 +119,21 @@ export const CreatePatientModal: React.FC<CreatePatientModalProps> = ({
               value={pseudonymousCode}
               onChange={(e) => setPseudonymousCode(e.target.value)}
               placeholder={t('modals.createPatient.codePlaceholder')}
-              className="w-full px-3 py-2 text-xs font-mono bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-[#0F172A] focus:outline-none focus:border-[#0F172A] focus:bg-white"
+              className="w-full px-3 py-2 text-xs font-mono bg-[#F9F9F7] border border-[#C8CAC4] rounded-[2px] text-[#18191B] focus:outline-none focus:border-[#18191B] focus:bg-[#FFFFFF]"
             />
-            <p className="text-[11px] text-[#64748B]">
+            <p className="text-[11px] text-[#7A7E85] font-sans">
               {t('modals.createPatient.codeHint')}
             </p>
           </div>
 
-          {/* Age Band */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-mono text-[#475569] uppercase tracking-wider font-semibold">
+            <label className="block text-[11px] font-mono text-[#52555A] uppercase tracking-[0.1em] font-semibold">
               {t('modals.createPatient.ageBandLabel')}
             </label>
             <select
               value={ageBand}
               onChange={(e) => setAgeBand(e.target.value)}
-              className="w-full px-3 py-2 text-xs font-mono bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-[#0F172A] focus:outline-none focus:border-[#0F172A] focus:bg-white"
+              className="w-full px-3 py-2 text-xs font-mono bg-[#F9F9F7] border border-[#C8CAC4] rounded-[2px] text-[#18191B] focus:outline-none focus:border-[#18191B] focus:bg-[#FFFFFF]"
             >
               {AGE_BANDS.map((band) => (
                 <option key={band} value={band}>
@@ -143,9 +143,8 @@ export const CreatePatientModal: React.FC<CreatePatientModalProps> = ({
             </select>
           </div>
 
-          {/* Context Notes */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-mono text-[#475569] uppercase tracking-wider font-semibold">
+            <label className="block text-[11px] font-mono text-[#52555A] uppercase tracking-[0.1em] font-semibold">
               {t('modals.createPatient.notesLabel')}
             </label>
             <textarea
@@ -153,46 +152,44 @@ export const CreatePatientModal: React.FC<CreatePatientModalProps> = ({
               value={contextNotes}
               onChange={(e) => setContextNotes(e.target.value)}
               placeholder={t('modals.createPatient.notesPlaceholder')}
-              className="w-full px-3 py-2 text-xs font-sans bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg text-[#0F172A] focus:outline-none focus:border-[#0F172A] focus:bg-white"
+              className="w-full px-3 py-2 text-xs font-sans bg-[#F9F9F7] border border-[#C8CAC4] rounded-[2px] text-[#18191B] focus:outline-none focus:border-[#18191B] focus:bg-[#FFFFFF]"
             />
           </div>
 
-          {/* Consent Checkbox */}
-          <div className="p-3.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg space-y-2">
+          <div className="p-3.5 bg-[#F9F9F7] border border-[#E2E3E0] rounded-[2px]">
             <label className="flex items-start gap-2.5 cursor-pointer">
               <input
                 type="checkbox"
                 required
                 checked={consentGranted}
                 onChange={(e) => setConsentGranted(e.target.checked)}
-                className="mt-0.5 accent-[#0F172A] rounded"
+                className="mt-0.5 accent-[#132826] rounded-[2px]"
               />
-              <span className="text-xs text-[#475569] leading-normal font-sans">
-                <strong className="text-[#0F172A] font-medium">{t('modals.createPatient.consentBold')}</strong> {t('modals.createPatient.consentText')}
+              <span className="text-xs text-[#52555A] leading-normal font-sans">
+                <strong className="text-[#18191B] font-semibold">{t('modals.createPatient.consentBold')}</strong>{' '}
+                {t('modals.createPatient.consentText')}
               </span>
             </label>
           </div>
 
-          {/* Notice */}
-          <div className="p-3 bg-[#FFFBEB] border border-[#FDE68A] rounded-lg flex items-start gap-2 text-xs text-[#475569] leading-relaxed">
+          <div className="p-3 bg-[#FFFBEB] border border-[#FDE68A] border-l-[3px] border-l-[#B45309] rounded-[2px] flex items-start gap-2 text-xs text-[#52555A] leading-relaxed">
             <ShieldAlert className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5" />
             <span>{t('modals.createPatient.notice')}</span>
           </div>
 
-          {/* Actions */}
-          <div className="flex items-center justify-end gap-3 pt-2">
+          <div className="flex items-center justify-end gap-3 pt-2 border-t border-[#E2E3E0]">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="btn-ramp-secondary text-xs py-2 px-3.5"
+              className="btn-editorial-secondary rounded-[2px]"
             >
               {t('modals.createPatient.cancel')}
             </button>
             <button
               type="submit"
               disabled={isSubmitting || !consentGranted}
-              className="btn-ramp-primary text-xs py-2 px-4 disabled:opacity-50 shadow-sm"
+              className="btn-editorial-primary rounded-[2px] disabled:opacity-50"
             >
               {isSubmitting ? t('modals.createPatient.submitting') : t('modals.createPatient.submit')}
             </button>
@@ -202,3 +199,5 @@ export const CreatePatientModal: React.FC<CreatePatientModalProps> = ({
     </div>
   );
 };
+
+export default CreatePatientModal;

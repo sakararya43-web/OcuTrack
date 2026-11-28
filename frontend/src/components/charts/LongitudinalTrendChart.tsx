@@ -39,9 +39,9 @@ export const LongitudinalTrendChart: React.FC<LongitudinalTrendChartProps> = ({
 
   if (!data || data.length < 2) {
     return (
-      <div className={`p-8 bg-white rounded-xl border border-[#E2E8F0] text-center text-xs text-[#475569] ${className}`}>
-        <p className="font-semibold text-[#0F172A] font-mono text-sm">{t('charts.longitudinal.buildingTitle')}</p>
-        <p className="mt-1 font-sans font-normal max-w-sm mx-auto">
+      <div className={`p-8 bg-[#FFFFFF] rounded-[2px] border border-[#E2E3E0] text-center text-xs text-[#52555A] ${className}`}>
+        <p className="font-semibold text-[#18191B] font-mono text-sm">{t('charts.longitudinal.buildingTitle')}</p>
+        <p className="mt-1 font-sans max-w-sm mx-auto">
           {t('charts.longitudinal.buildingDesc')}
         </p>
       </div>
@@ -53,21 +53,21 @@ export const LongitudinalTrendChart: React.FC<LongitudinalTrendChartProps> = ({
       key: 'latencyMs',
       title: t('charts.longitudinal.metrics.latency.title'),
       unit: 'ms',
-      color: '#0F172A',
+      color: '#18191B',
       description: t('charts.longitudinal.metrics.latency.desc'),
     },
     velocity: {
       key: 'velocityMmS',
       title: t('charts.longitudinal.metrics.velocity.title'),
       unit: 'mm/s',
-      color: '#0F172A',
+      color: '#18191B',
       description: t('charts.longitudinal.metrics.velocity.desc'),
     },
     gain: {
       key: 'trackingGain',
       title: t('charts.longitudinal.metrics.gain.title'),
       unit: 'ratio',
-      color: '#0F172A',
+      color: '#18191B',
       description: t('charts.longitudinal.metrics.gain.desc'),
     },
   };
@@ -82,21 +82,21 @@ export const LongitudinalTrendChart: React.FC<LongitudinalTrendChartProps> = ({
 
   return (
     <div className={`space-y-4 ${className}`}>
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#E2E8F0] pb-3 gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#E2E3E0] pb-3 gap-2">
         <div>
-          <h4 className="font-sans text-sm font-semibold text-[#0F172A]">{currentConfig.title}</h4>
-          <p className="text-xs text-[#475569] font-sans font-normal">{currentConfig.description}</p>
+          <h4 className="font-sans text-sm font-semibold text-[#18191B]">{currentConfig.title}</h4>
+          <p className="text-xs text-[#52555A] font-sans">{currentConfig.description}</p>
         </div>
-        <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+        <div className="inline-flex flex-wrap border border-[#C8CAC4] rounded-[2px] divide-x divide-[#C8CAC4] bg-[#FFFFFF] text-xs font-mono">
           {(['latency', 'velocity', 'gain'] as const).map((mKey) => (
             <button
               key={mKey}
               type="button"
               onClick={() => setActiveMetric(mKey)}
-              className={`px-2 py-1 rounded border text-[10px] transition-colors ${
+              className={`px-2.5 py-1 text-[10px] uppercase tracking-wider transition-colors ${
                 activeMetric === mKey
-                  ? 'bg-[#0F172A] text-white border-[#0F172A] font-semibold'
-                  : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:border-[#94A3B8]'
+                  ? 'bg-[#18191B] text-[#FFFFFF] font-semibold'
+                  : 'text-[#52555A] hover:text-[#18191B] hover:bg-[#F4F3EF]'
               }`}
             >
               {mKey === 'latency' ? 'Reaction Speed' : mKey === 'velocity' ? 'Narrowing Speed' : 'Eye Following'}
@@ -108,30 +108,30 @@ export const LongitudinalTrendChart: React.FC<LongitudinalTrendChartProps> = ({
       <div className="w-full h-56">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={chartData} margin={{ top: 10, right: 20, left: -10, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#ECEBE5" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#E2E3E0" />
             <XAxis
               dataKey="dateStr"
-              stroke="#64748B"
+              stroke="#7A7E85"
               fontSize={10}
               tickLine={false}
-              fontFamily="monospace"
+              fontFamily="JetBrains Mono, monospace"
             />
             <YAxis
               unit={` ${currentConfig.unit}`}
-              stroke="#64748B"
+              stroke="#7A7E85"
               fontSize={10}
               tickLine={false}
               domain={['auto', 'auto']}
-              fontFamily="monospace"
+              fontFamily="JetBrains Mono, monospace"
             />
             <Tooltip
               content={({ active, payload }) => {
                 if (active && payload && payload.length) {
                   const pt = payload[0].payload;
                   return (
-                    <div className="bg-white border border-[#E2E8F0] text-[#0F172A] p-2.5 rounded-lg text-xs shadow-ramp-card space-y-1 font-mono">
-                      <p className="text-[#475569]">{t('charts.longitudinal.dateLabel')} {pt.dateStr}</p>
-                      <p className="font-semibold text-[#0F172A]">
+                    <div className="bg-[#FFFFFF] border border-[#C8CAC4] text-[#18191B] p-2.5 rounded-[2px] text-xs shadow-sm space-y-1 font-mono">
+                      <p className="text-[#52555A]">{t('charts.longitudinal.dateLabel')} {pt.dateStr}</p>
+                      <p className="font-semibold text-[#18191B]">
                         {currentConfig.title}: {pt.val !== null ? `${pt.val} ${currentConfig.unit}` : t('charts.longitudinal.notAvailable')}
                       </p>
                       {pt.isBaseline && (
@@ -146,7 +146,7 @@ export const LongitudinalTrendChart: React.FC<LongitudinalTrendChartProps> = ({
             <Line
               type="monotone"
               dataKey="val"
-              stroke="#0F172A"
+              stroke="#18191B"
               strokeWidth={2}
               dot={(props: any) => {
                 const { cx, cy, payload } = props;
@@ -157,7 +157,7 @@ export const LongitudinalTrendChart: React.FC<LongitudinalTrendChartProps> = ({
                     cx={cx}
                     cy={cy}
                     r={payload.isBaseline ? 5 : 3.5}
-                    fill={payload.isBaseline ? '#0F766E' : '#0F172A'}
+                    fill={payload.isBaseline ? '#0F766E' : '#18191B'}
                     stroke="#FFFFFF"
                     strokeWidth={1.5}
                   />

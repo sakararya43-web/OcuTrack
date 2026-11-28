@@ -19,6 +19,7 @@ import { AssessmentSummary, Patient } from '../types/api';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
 import { ErrorAlert } from '../components/common/ErrorAlert';
 import { StatusBadge } from '../components/common/StatusBadge';
+import { EditorialSectionHeader } from '../components/design-system';
 import { ApiClientError } from '../services/apiClient';
 import { formatDate } from '../lib/formatters';
 import { soundFx } from '../lib/soundFx';
@@ -135,81 +136,72 @@ export const ReportsDirectoryPage: React.FC = () => {
   const pendingCount = assessments.filter((a) => a.status !== 'complete').length;
 
   return (
-    <div className="space-y-8 text-[#0F172A]">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-[#E2E8F0] pb-6">
-        <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#F1F5F9] text-[#0F172A] border border-[#E2E8F0]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E]" />
-              Clinical Reports Archive
-            </span>
-          </div>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#0F172A] tracking-tight">
-            Patient Reports &amp; <span className="italic text-[#475569]">Assessment Archive</span>
-          </h1>
-          <p className="text-sm text-[#475569] font-normal font-sans max-w-2xl">
-            Browse, search, and open any participant&apos;s quantitative ocular report anytime, or resume pending captures.
-          </p>
-        </div>
+    <div className="space-y-8 text-[#18191B]">
+      <EditorialSectionHeader
+        as="h1"
+        eyebrow="Clinical Reports Archive"
+        title="Patient Reports &"
+        italicTitle="Assessment Archive"
+        subtitle="Browse, search, and open any participant's quantitative ocular report anytime, or resume pending captures."
+        rightSlot={
+          <Link
+            to="/assessments/new"
+            onClick={() => soundFx.playClick()}
+            className="btn-editorial-primary rounded-[2px]"
+          >
+            <PlusCircle className="w-3.5 h-3.5" />
+            <span>New Assessment</span>
+          </Link>
+        }
+      />
 
-        <Link
-          to="/assessments/new"
-          onClick={() => soundFx.playClick()}
-          className="btn-ramp-primary self-start sm:self-auto text-xs py-2.5 px-4 shadow-sm"
-        >
-          <PlusCircle className="w-3.5 h-3.5" />
-          <span>New Assessment</span>
-        </Link>
-      </div>
-
-      {/* KPI Summary Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="panel-ramp p-4 space-y-1">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#64748B] font-semibold flex items-center gap-1.5">
+      {/* 4-Column Hairline KPI Ledger */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 border border-[#C8CAC4] border-t-[3px] border-t-[#132826] divide-y sm:divide-y-0 sm:divide-x divide-[#E2E3E0] bg-[#FFFFFF] rounded-[2px]">
+        <div className="p-5 space-y-1.5">
+          <span className="text-[10px] font-mono uppercase tracking-[0.12em] text-[#7A7E85] font-semibold flex items-center gap-1.5">
             <Users className="w-3.5 h-3.5" /> Participants
           </span>
-          <div className="text-2xl font-semibold font-sans text-[#0F172A]">
-            {loading ? '-' : patients.length}
+          <div className="font-serif text-3xl font-normal text-[#18191B]">
+            {loading ? '—' : patients.length}
           </div>
         </div>
-        <div className="panel-ramp p-4 space-y-1">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#64748B] font-semibold flex items-center gap-1.5">
+        <div className="p-5 space-y-1.5">
+          <span className="text-[10px] font-mono uppercase tracking-[0.12em] text-[#7A7E85] font-semibold flex items-center gap-1.5">
             <FileText className="w-3.5 h-3.5" /> Total Sessions
           </span>
-          <div className="text-2xl font-semibold font-sans text-[#0F172A]">
-            {loading ? '-' : assessments.length}
+          <div className="font-serif text-3xl font-normal text-[#18191B]">
+            {loading ? '—' : assessments.length}
           </div>
         </div>
-        <div className="panel-ramp p-4 space-y-1">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#0F766E] font-semibold flex items-center gap-1.5">
+        <div className="p-5 space-y-1.5">
+          <span className="text-[10px] font-mono uppercase tracking-[0.12em] text-[#0F766E] font-semibold flex items-center gap-1.5">
             <CheckCircle2 className="w-3.5 h-3.5" /> Completed Reports
           </span>
-          <div className="text-2xl font-semibold font-sans text-[#0F766E]">
-            {loading ? '-' : completedCount}
+          <div className="font-serif text-3xl font-normal text-[#0F766E]">
+            {loading ? '—' : completedCount}
           </div>
         </div>
-        <div className="panel-ramp p-4 space-y-1">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#B45309] font-semibold flex items-center gap-1.5">
+        <div className="p-5 space-y-1.5">
+          <span className="text-[10px] font-mono uppercase tracking-[0.12em] text-[#B45309] font-semibold flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5" /> Pending Capture / Analysis
           </span>
-          <div className="text-2xl font-semibold font-sans text-[#B45309]">
-            {loading ? '-' : pendingCount}
+          <div className="font-serif text-3xl font-normal text-[#B45309]">
+            {loading ? '—' : pendingCount}
           </div>
         </div>
       </div>
 
-      {/* Filters */}
+      {/* Filters Bar */}
       <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
         <div className="flex flex-col sm:flex-row gap-3 flex-1">
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748B]" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7A7E85]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by patient code (e.g. OT-5442), session ID, or summary..."
-              className="w-full pl-10 pr-4 py-2 text-xs font-mono bg-white border border-[#E2E8F0] rounded-lg text-[#0F172A] placeholder-[#64748B] focus:outline-none focus:border-[#0F172A]"
+              className="w-full pl-10 pr-4 py-2 text-xs font-mono bg-[#FFFFFF] border border-[#C8CAC4] rounded-[2px] text-[#18191B] placeholder-[#7A7E85] focus:outline-none focus:border-[#18191B]"
             />
           </div>
 
@@ -217,7 +209,7 @@ export const ReportsDirectoryPage: React.FC = () => {
             value={selectedPatientId}
             onChange={(e) => setSelectedPatientId(e.target.value)}
             aria-label="Filter by patient"
-            className="px-3 py-2 text-xs font-mono bg-white border border-[#E2E8F0] rounded-lg text-[#0F172A] focus:outline-none focus:border-[#0F172A]"
+            className="px-3 py-2 text-xs font-mono bg-[#FFFFFF] border border-[#C8CAC4] rounded-[2px] text-[#18191B] focus:outline-none focus:border-[#18191B]"
           >
             <option value="all">All Participants ({patients.length})</option>
             {patients.map((p) => (
@@ -228,7 +220,7 @@ export const ReportsDirectoryPage: React.FC = () => {
           </select>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 p-1 bg-[#F1F5F9] border border-[#E2E8F0] rounded-lg font-mono text-xs">
+        <div className="inline-flex flex-wrap border border-[#C8CAC4] rounded-[2px] divide-x divide-[#C8CAC4] bg-[#FFFFFF] font-mono text-xs">
           {(
             [
               ['all', 'All'],
@@ -244,10 +236,10 @@ export const ReportsDirectoryPage: React.FC = () => {
                 soundFx.playHover();
                 setStatusFilter(key);
               }}
-              className={`px-3 py-1 rounded text-[11px] font-medium transition-colors ${
+              className={`px-3.5 py-1.5 text-[11px] font-medium transition-colors ${
                 statusFilter === key
-                  ? 'bg-white text-[#0F172A] shadow-sm font-semibold'
-                  : 'text-[#475569] hover:text-[#0F172A]'
+                  ? 'bg-[#18191B] text-[#FFFFFF] font-semibold'
+                  : 'text-[#52555A] hover:text-[#18191B] hover:bg-[#F4F3EF]'
               }`}
             >
               {label}
@@ -259,7 +251,7 @@ export const ReportsDirectoryPage: React.FC = () => {
       {actionError && <ErrorAlert message={actionError} />}
 
       {loading ? (
-        <div className="panel-ramp p-16">
+        <div className="panel-folio p-16">
           <LoadingSpinner label="Loading clinical reports archive..." />
         </div>
       ) : error ? (
@@ -270,13 +262,12 @@ export const ReportsDirectoryPage: React.FC = () => {
         />
       ) : (
         <div className="space-y-8">
-          {/* Assessments & Reports Table */}
-          <div className="panel-ramp overflow-hidden">
+          <div className="panel-folio overflow-hidden">
             {filteredAssessments.length === 0 ? (
               <div className="p-10 text-center space-y-2">
-                <FileText className="w-6 h-6 text-[#64748B] mx-auto" />
-                <h3 className="text-sm font-semibold text-[#0F172A]">No matching assessment reports</h3>
-                <p className="text-xs text-[#475569] max-w-md mx-auto">
+                <FileText className="w-6 h-6 text-[#7A7E85] mx-auto" />
+                <h3 className="text-sm font-semibold text-[#18191B]">No matching assessment reports</h3>
+                <p className="text-xs text-[#52555A] max-w-md mx-auto">
                   Adjust your filter or initiate a new assessment for any participant.
                 </p>
               </div>
@@ -284,7 +275,7 @@ export const ReportsDirectoryPage: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse font-mono text-xs">
                   <thead>
-                    <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[10px] text-[#64748B] uppercase tracking-wider">
+                    <tr className="bg-[#F4F3EF] border-b border-[#E2E3E0] text-[10px] text-[#7A7E85] uppercase tracking-[0.1em]">
                       <th className="px-5 py-3.5 font-semibold">Participant</th>
                       <th className="px-5 py-3.5 font-semibold">Captured At</th>
                       <th className="px-5 py-3.5 font-semibold">Battery</th>
@@ -294,7 +285,7 @@ export const ReportsDirectoryPage: React.FC = () => {
                       <th className="px-5 py-3.5 text-right font-semibold">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2E8F0]">
+                  <tbody className="divide-y divide-[#E2E3E0]">
                     {filteredAssessments.map((item) => {
                       const patient = patientById.get(item.patient_id);
                       const code = item.pseudonymous_code || patient?.pseudonymous_code || item.patient_id;
@@ -304,34 +295,34 @@ export const ReportsDirectoryPage: React.FC = () => {
                           : `/assessments/${item.assessment_id}/pupil-test`;
 
                       return (
-                        <tr key={item.assessment_id} className="hover:bg-[#F8FAFC] transition-colors">
+                        <tr key={item.assessment_id} className="hover:bg-[#F9F9F7] transition-colors">
                           <td className="px-5 py-4">
                             <div className="flex items-center gap-2">
                               <Link
                                 to={`/patients/${item.patient_id}`}
                                 onClick={() => soundFx.playClick()}
-                                className="font-semibold text-[#0F172A] hover:underline"
+                                className="font-semibold text-[#18191B] hover:underline underline-offset-4"
                               >
                                 {code}
                               </Link>
                               {item.is_baseline && (
-                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[9px] font-semibold rounded bg-[#F0FDF4] text-[#0F766E] border border-[#BBF7D0]">
+                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[9px] font-semibold rounded-[2px] bg-[#F0FDF4] text-[#0F766E] border border-[#BBF7D0] uppercase">
                                   <Award className="w-2.5 h-2.5" />
                                   Baseline
                                 </span>
                               )}
                             </div>
-                            <span className="text-[10px] text-[#64748B] block">
+                            <span className="text-[10px] text-[#7A7E85] block">
                               {patient?.age_band ? `Age ${patient.age_band}` : item.assessment_id.slice(0, 8)}
                             </span>
                           </td>
-                          <td className="px-5 py-4 text-[#475569]">{formatDate(item.assessment_at)}</td>
-                          <td className="px-5 py-4 text-[#475569]">
+                          <td className="px-5 py-4 text-[#52555A]">{formatDate(item.assessment_at)}</td>
+                          <td className="px-5 py-4 text-[#52555A]">
                             {item.test_type === 'pupil_reflex'
                               ? 'Pupil Only'
                               : item.test_type === 'smooth_pursuit'
-                              ? 'Pursuit Only'
-                              : 'Both Tests'}
+                                ? 'Pursuit Only'
+                                : 'Both Tests'}
                           </td>
                           <td className="px-5 py-4">
                             <StatusBadge type="assessment" status={item.status} />
@@ -339,7 +330,7 @@ export const ReportsDirectoryPage: React.FC = () => {
                           <td className="px-5 py-4">
                             <StatusBadge type="quality" status={item.quality_status} />
                           </td>
-                          <td className="px-5 py-4 text-[#475569] max-w-xs truncate font-sans">
+                          <td className="px-5 py-4 text-[#52555A] max-w-xs truncate font-sans">
                             {item.review_message ||
                               (item.status === 'created'
                                 ? 'Awaiting video capture / upload'
@@ -351,7 +342,7 @@ export const ReportsDirectoryPage: React.FC = () => {
                                 <Link
                                   to={captureHref}
                                   onClick={() => soundFx.playClick()}
-                                  className="btn-ramp-secondary py-1 px-2.5 text-[11px]"
+                                  className="btn-editorial-secondary py-1.5 px-2.5 text-[11px] rounded-[2px]"
                                 >
                                   <Video className="w-3 h-3" />
                                   <span>Capture</span>
@@ -362,7 +353,7 @@ export const ReportsDirectoryPage: React.FC = () => {
                                   type="button"
                                   onClick={() => handleRunAnalysis(item.assessment_id)}
                                   disabled={analyzingId === item.assessment_id}
-                                  className="btn-ramp-secondary py-1 px-2.5 text-[11px]"
+                                  className="btn-editorial-secondary py-1.5 px-2.5 text-[11px] rounded-[2px]"
                                 >
                                   {analyzingId === item.assessment_id ? (
                                     <Loader2 className="w-3 h-3 animate-spin" />
@@ -375,7 +366,7 @@ export const ReportsDirectoryPage: React.FC = () => {
                               <Link
                                 to={`/assessments/${item.assessment_id}/report`}
                                 onClick={() => soundFx.playClick()}
-                                className="btn-ramp-primary py-1 px-3 text-[11px]"
+                                className="btn-editorial-primary py-1.5 px-3 text-[11px] rounded-[2px]"
                               >
                                 <FileText className="w-3 h-3" />
                                 <span>Report</span>
@@ -392,30 +383,29 @@ export const ReportsDirectoryPage: React.FC = () => {
             )}
           </div>
 
-          {/* Participants Registered Without Assessments Yet */}
           {patientsWithoutAssessments.length > 0 && statusFilter === 'all' && (
             <div className="space-y-3">
-              <h2 className="text-xs font-mono uppercase tracking-wider text-[#0F172A] font-semibold">
+              <h2 className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#18191B] font-semibold">
                 Participants Awaiting First Assessment ({patientsWithoutAssessments.length})
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {patientsWithoutAssessments.map((p) => (
-                  <div key={p.patient_id} className="panel-ramp p-5 flex items-center justify-between gap-4">
+                  <div key={p.patient_id} className="panel-folio p-5 flex items-center justify-between gap-4">
                     <div>
                       <Link
                         to={`/patients/${p.patient_id}`}
-                        className="font-mono font-semibold text-sm text-[#0F172A] hover:underline"
+                        className="font-mono font-semibold text-sm text-[#18191B] hover:underline"
                       >
                         {p.pseudonymous_code}
                       </Link>
-                      <p className="text-[11px] font-mono text-[#64748B]">
-                        Age {p.age_band || 'Unspecified'} &bull; No sessions yet
+                      <p className="text-[11px] font-mono text-[#7A7E85]">
+                        Age {p.age_band || 'Unspecified'} · No sessions yet
                       </p>
                     </div>
                     <Link
                       to={`/assessments/new?patientId=${p.patient_id}`}
                       onClick={() => soundFx.playClick()}
-                      className="btn-ramp-primary py-1.5 px-3 text-[11px] shrink-0"
+                      className="btn-editorial-primary py-1.5 px-3 text-[11px] shrink-0 rounded-[2px]"
                     >
                       <PlusCircle className="w-3 h-3" />
                       <span>Start Test</span>
@@ -430,3 +420,5 @@ export const ReportsDirectoryPage: React.FC = () => {
     </div>
   );
 };
+
+export default ReportsDirectoryPage;

@@ -10,10 +10,10 @@ export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const variantClasses: Record<AlertVariant, string> = {
-  clinical: 'bg-slate-100 border-slate-300 text-slate-900',
-  info: 'bg-sky-50 border-sky-200 text-sky-950',
-  teal: 'bg-teal-50 border-teal-200 text-teal-950',
-  destructive: 'bg-rose-50 border-rose-200 text-rose-950',
+  clinical: 'bg-[#F2F2EE] border-[#C8CAC4] text-[#18191B]',
+  info: 'bg-[#F4F8FB] border-[#C5D7E6] text-[#1F4B6E]',
+  teal: 'bg-[#F0FDF9] border-[#B9E4DC] text-[#0F766E]',
+  destructive: 'bg-[#FDF6F5] border-[#E8C5C2] text-[#A6362F]',
 };
 
 export const Alert: React.FC<AlertProps> = ({
@@ -30,13 +30,13 @@ export const Alert: React.FC<AlertProps> = ({
   return (
     <div
       role={computedRole}
-      className={cn('rounded-md border p-4 text-xs', variantClasses[variant], className)}
+      className={cn('rounded-[2px] border p-4 text-xs', variantClasses[variant], className)}
       {...props}
     >
       <div className="flex items-start gap-3">
         {icon && <div className="flex-shrink-0 mt-0.5">{icon}</div>}
         <div className="flex-1 space-y-1">
-          {title && <h4 className="text-sm font-semibold leading-snug">{title}</h4>}
+          {title && <h4 className="text-sm font-semibold leading-snug font-sans">{title}</h4>}
           <div className="leading-relaxed">{children}</div>
         </div>
       </div>

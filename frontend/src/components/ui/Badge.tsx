@@ -14,12 +14,12 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantClasses: Record<BadgeVariant, string> = {
-  default: 'bg-slate-100 text-slate-700 border border-slate-200',
-  navy: 'bg-slate-900 text-white border border-slate-900',
-  medical: 'bg-sky-50 text-sky-900 border border-sky-200',
-  teal: 'bg-teal-50 text-teal-900 border border-teal-200',
-  destructive: 'bg-rose-50 text-rose-800 border border-rose-200',
-  outline: 'bg-white text-slate-700 border border-slate-300',
+  default: 'bg-[#F2F2EE] text-[#4F535A] border border-[#C8CAC4]',
+  navy: 'bg-[#132826] text-[#F2F4EF] border border-[#132826]',
+  medical: 'bg-[#F4F8FB] text-[#1F4B6E] border border-[#C5D7E6]',
+  teal: 'bg-[#F0FDF9] text-[#0F766E] border border-[#B9E4DC]',
+  destructive: 'bg-[#FDF6F5] text-[#A6362F] border border-[#E8C5C2]',
+  outline: 'bg-white text-[#18191B] border border-[#C8CAC4]',
 };
 
 export const Badge: React.FC<BadgeProps> = ({
@@ -30,7 +30,7 @@ export const Badge: React.FC<BadgeProps> = ({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium whitespace-nowrap',
+        'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] font-mono text-[10px] tracking-[0.04em] uppercase font-medium whitespace-nowrap',
         variantClasses[variant],
         className
       )}

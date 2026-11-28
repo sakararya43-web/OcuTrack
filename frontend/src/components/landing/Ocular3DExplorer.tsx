@@ -422,60 +422,63 @@ export const Ocular3DExplorer: React.FC = () => {
   };
 
   return (
-    <div className="w-full bg-[#0F1117] border border-[#27282D] rounded-xl overflow-hidden shadow-2xl relative">
+    <div className="w-full bg-[#0E1C1B] border border-[#243D3B] rounded-[2px] overflow-hidden relative">
       {/* 1. Header Bar: Telemetry Status */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-[#27282D] bg-[#14161F]">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-[#243D3B] bg-[#132826]">
         <div className="flex items-center gap-2.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#0F766E] animate-pulse" />
-          <span className="font-mono text-xs uppercase tracking-wider text-white font-semibold">
+          <span className="w-1.5 h-1.5 rounded-[1px] bg-[#5EEAD4]" />
+          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F2F4EF] font-semibold">
             {t('ocular3d.globeTitle')}
           </span>
-          <span className="font-mono text-[10px] text-[#64748B] bg-[#1E2230] px-2 py-0.5 rounded border border-[#2B3145]">
+          <span className="font-mono text-[10px] text-[#9FB3AF] bg-[#0E1C1B] px-2 py-0.5 rounded-[2px] border border-[#243D3B]">
             {t('ocular3d.hwAccel')}
           </span>
         </div>
 
-        {/* Mode Switcher Tabs */}
-        <div className="flex items-center gap-1 bg-[#090A0E] p-1 rounded-lg border border-[#27282D]">
+        {/* Mode Switcher Tabs (Rectangular 2px corners) */}
+        <div className="inline-flex border border-[#243D3B] rounded-[2px] divide-x divide-[#243D3B] bg-[#0E1C1B]">
           <button
+            type="button"
             onClick={() => {
               setMode('anatomy');
               soundFx.playClick();
             }}
-            className={`px-3 py-1 rounded text-xs font-mono transition-colors flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider transition-colors flex items-center gap-1.5 ${
               mode === 'anatomy'
-                ? 'bg-[#1E232F] text-white font-medium border border-white/10'
-                : 'text-[#64748B] hover:text-white'
+                ? 'bg-[#1F3A37] text-[#FFFFFF] font-semibold'
+                : 'text-[#9FB3AF] hover:text-[#FFFFFF]'
             }`}
           >
-            <Eye className="w-3 h-3 text-[#0F766E]" />
+            <Eye className="w-3 h-3 text-[#5EEAD4]" />
             <span>{t('ocular3d.tabAnatomy')}</span>
           </button>
 
           <button
+            type="button"
             onClick={() => {
               setMode('landmarks');
               soundFx.playClick();
             }}
-            className={`px-3 py-1 rounded text-xs font-mono transition-colors flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider transition-colors flex items-center gap-1.5 ${
               mode === 'landmarks'
-                ? 'bg-[#1E232F] text-white font-medium border border-white/10'
-                : 'text-[#64748B] hover:text-white'
+                ? 'bg-[#1F3A37] text-[#FFFFFF] font-semibold'
+                : 'text-[#9FB3AF] hover:text-[#FFFFFF]'
             }`}
           >
-            <Layers className="w-3 h-3 text-[#0F766E]" />
+            <Layers className="w-3 h-3 text-[#5EEAD4]" />
             <span>{t('ocular3d.tabMesh')}</span>
           </button>
 
           <button
+            type="button"
             onClick={() => {
               setMode('neural');
               soundFx.playClick();
             }}
-            className={`px-3 py-1 rounded text-xs font-mono transition-colors flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider transition-colors flex items-center gap-1.5 ${
               mode === 'neural'
-                ? 'bg-[#1E232F] text-white font-medium border border-white/10'
-                : 'text-[#64748B] hover:text-white'
+                ? 'bg-[#1F3A37] text-[#FFFFFF] font-semibold'
+                : 'text-[#9FB3AF] hover:text-[#FFFFFF]'
             }`}
           >
             <Activity className="w-3 h-3 text-[#F59E0B]" />
@@ -491,34 +494,32 @@ export const Ocular3DExplorer: React.FC = () => {
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
       >
-        {/* Three.js Mount Container */}
         <div ref={mountRef} className="w-full h-full block" />
 
-        {/* Stimulus Flash Overlay */}
         {isFlashing && (
-          <div className="absolute inset-0 bg-white/95 pointer-events-none transition-opacity duration-150 flex items-center justify-center">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#0F172A] font-bold bg-white/90 px-3 py-1 rounded shadow">
+          <div className="absolute inset-0 bg-[#FFFFFF]/95 pointer-events-none transition-opacity duration-150 flex items-center justify-center">
+            <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#18191B] font-semibold bg-[#FFFFFF] px-3 py-1.5 rounded-[2px] border border-[#18191B]">
               {t('ocular3d.flashOverlay')}
             </span>
           </div>
         )}
 
-        {/* Real-Time Telemetry HUD Overlay (Top-Left) */}
-        <div className="absolute top-4 left-4 pointer-events-none space-y-2 font-mono text-xs">
-          <div className="bg-[#090A0E]/85 backdrop-blur-md px-3.5 py-2.5 rounded-lg border border-white/10 text-white space-y-1 shadow-lg">
+        {/* Top-Left Telemetry Readout */}
+        <div className="absolute top-4 left-4 pointer-events-none font-mono text-xs">
+          <div className="bg-[#132826]/92 px-3.5 py-2.5 rounded-[2px] border border-[#243D3B] text-[#F2F4EF] space-y-1.5">
             <div className="flex items-center justify-between gap-4">
-              <span className="text-[10px] text-[#64748B] uppercase tracking-wider">{t('ocular3d.apertureLabel')}</span>
-              <span className="font-bold text-sm text-[#0F766E]">{pupilMm.toFixed(2)} mm</span>
+              <span className="text-[10px] text-[#9FB3AF] uppercase tracking-wider">{t('ocular3d.apertureLabel')}</span>
+              <span className="font-semibold text-sm text-[#5EEAD4]">{pupilMm.toFixed(2)} mm</span>
             </div>
             <div className="flex items-center justify-between gap-4">
-              <span className="text-[10px] text-[#64748B] uppercase tracking-wider">{t('ocular3d.irisConstant')}</span>
-              <span className="text-xs text-white">11.70 mm</span>
+              <span className="text-[10px] text-[#9FB3AF] uppercase tracking-wider">{t('ocular3d.irisConstant')}</span>
+              <span className="text-xs text-[#FFFFFF]">11.70 mm</span>
             </div>
             <div className="flex items-center justify-between gap-4">
-              <span className="text-[10px] text-[#64748B] uppercase tracking-wider">{t('ocular3d.stateLabel')}</span>
+              <span className="text-[10px] text-[#9FB3AF] uppercase tracking-wider">{t('ocular3d.stateLabel')}</span>
               <span
-                className={`text-[10px] font-bold uppercase ${
-                  isFlashing ? 'text-[#F87171]' : pupilMm < 3.2 ? 'text-[#38BDF8]' : 'text-[#34D399]'
+                className={`text-[10px] font-semibold uppercase ${
+                  isFlashing ? 'text-[#FCA5A5]' : pupilMm < 3.2 ? 'text-[#5EEAD4]' : 'text-[#5EEAD4]'
                 }`}
               >
                 {latencyTimer !== null
@@ -533,66 +534,59 @@ export const Ocular3DExplorer: React.FC = () => {
 
         {/* Orbit Hint (Top-Right) */}
         <div className="absolute top-4 right-4 pointer-events-none">
-          <div className="bg-[#090A0E]/80 backdrop-blur-md px-2.5 py-1.5 rounded-md border border-white/10 text-[10px] font-mono text-[#64748B] flex items-center gap-1.5">
-            <RotateCw className="w-3 h-3 text-[#0F766E]" />
+          <div className="bg-[#132826]/90 px-2.5 py-1.5 rounded-[2px] border border-[#243D3B] text-[10px] font-mono text-[#9FB3AF] flex items-center gap-1.5">
+            <RotateCw className="w-3 h-3 text-[#5EEAD4]" />
             <span>{t('ocular3d.orbitHint')}</span>
           </div>
         </div>
 
-        {/* Mode Specific Telemetry Callout (Bottom-Left) */}
+        {/* Mode Specific Telemetry Callout */}
         <div className="absolute bottom-4 left-4 max-w-sm pointer-events-none">
           {mode === 'anatomy' && (
-            <div className="bg-[#090A0E]/85 backdrop-blur-md p-3 rounded-lg border border-white/10 text-xs font-mono text-[#A0A5B5] space-y-1">
-              <p className="text-white font-semibold text-[11px]">{t('ocular3d.anatomyTitle')}</p>
-              <p className="text-[10px] leading-relaxed">
-                {t('ocular3d.anatomyDesc')}
-              </p>
+            <div className="bg-[#132826]/92 p-3 rounded-[2px] border border-[#243D3B] text-xs font-mono text-[#C9D6D3] space-y-1">
+              <p className="text-[#FFFFFF] font-semibold text-[11px]">{t('ocular3d.anatomyTitle')}</p>
+              <p className="text-[10px] leading-relaxed">{t('ocular3d.anatomyDesc')}</p>
             </div>
           )}
           {mode === 'landmarks' && (
-            <div className="bg-[#090A0E]/85 backdrop-blur-md p-3 rounded-lg border border-[#0F766E]/40 text-xs font-mono text-[#A0A5B5] space-y-1">
-              <p className="text-[#0F766E] font-semibold text-[11px]">{t('ocular3d.landmarksTitle')}</p>
-              <p className="text-[10px] leading-relaxed">
-                {t('ocular3d.landmarksDesc')}
-              </p>
+            <div className="bg-[#132826]/92 p-3 rounded-[2px] border border-[#5EEAD4]/50 text-xs font-mono text-[#C9D6D3] space-y-1">
+              <p className="text-[#5EEAD4] font-semibold text-[11px]">{t('ocular3d.landmarksTitle')}</p>
+              <p className="text-[10px] leading-relaxed">{t('ocular3d.landmarksDesc')}</p>
             </div>
           )}
           {mode === 'neural' && (
-            <div className="bg-[#090A0E]/85 backdrop-blur-md p-3 rounded-lg border border-[#F59E0B]/40 text-xs font-mono text-[#A0A5B5] space-y-1">
+            <div className="bg-[#132826]/92 p-3 rounded-[2px] border border-[#F59E0B]/50 text-xs font-mono text-[#C9D6D3] space-y-1">
               <p className="text-[#F59E0B] font-semibold text-[11px]">{t('ocular3d.neuralTitle')}</p>
-              <p className="text-[10px] leading-relaxed">
-                {t('ocular3d.neuralDesc')}
-              </p>
+              <p className="text-[10px] leading-relaxed">{t('ocular3d.neuralDesc')}</p>
             </div>
           )}
         </div>
       </div>
 
-      {/* 3. Interactive Control Deck (Bottom Strip) */}
-      <div className="p-4 sm:p-5 bg-[#14161F] border-t border-[#27282D] grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-        {/* Flash Reflex Trigger Button */}
-        <div className="md:col-span-5 flex items-center gap-3">
+      {/* 3. Interactive Control Deck */}
+      <div className="p-4 sm:p-5 bg-[#132826] border-t border-[#243D3B] grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <div className="md:col-span-5">
           <button
+            type="button"
             onClick={handleTriggerFlash}
             disabled={isFlashing}
-            className={`w-full py-2.5 px-4 rounded-lg font-mono text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-md ${
+            className={`w-full py-2.5 px-4 rounded-[2px] font-mono text-[11px] font-semibold uppercase tracking-[0.12em] flex items-center justify-center gap-2 transition-colors ${
               isFlashing
-                ? 'bg-[#F87171] text-white opacity-80 cursor-not-allowed'
-                : 'bg-[#0F766E] hover:bg-[#d8f244] text-[#0F172A] active:scale-[0.98]'
+                ? 'bg-[#A6362F] text-[#FFFFFF] opacity-85 cursor-not-allowed'
+                : 'bg-[#0F766E] hover:bg-[#115E59] text-[#FFFFFF]'
             }`}
           >
-            <Zap className="w-4 h-4 fill-current" />
+            <Zap className="w-3.5 h-3.5" />
             <span>{isFlashing ? t('ocular3d.stimulusActive') : t('ocular3d.triggerFlash')}</span>
           </button>
         </div>
 
-        {/* Ambient Lux Range Slider */}
-        <div className="md:col-span-4 flex items-center gap-3 font-mono text-xs text-white">
-          <Sliders className="w-4 h-4 text-[#64748B] shrink-0" />
+        <div className="md:col-span-4 flex items-center gap-3 font-mono text-xs text-[#F2F4EF]">
+          <Sliders className="w-4 h-4 text-[#9FB3AF] shrink-0" />
           <div className="w-full space-y-1">
-            <div className="flex justify-between text-[10px] text-[#64748B]">
+            <div className="flex justify-between text-[10px] text-[#9FB3AF]">
               <span>{t('ocular3d.scotopicDark')}</span>
-              <span className="text-[#0F766E]">{t('ocular3d.luxLabel', { pct: Math.round(ambientLux * 100) })}</span>
+              <span className="text-[#5EEAD4]">{t('ocular3d.luxLabel', { pct: Math.round(ambientLux * 100) })}</span>
               <span>{t('ocular3d.photopicBright')}</span>
             </div>
             <input
@@ -602,21 +596,21 @@ export const Ocular3DExplorer: React.FC = () => {
               step="0.01"
               value={ambientLux}
               onChange={(e) => setAmbientLux(parseFloat(e.target.value))}
-              className="w-full h-1.5 bg-[#27282D] rounded-lg appearance-none cursor-pointer accent-[#0F766E]"
+              aria-label={t('ocular3d.scotopicDark')}
+              className="w-full h-1.5 bg-[#243D3B] rounded-[1px] appearance-none cursor-pointer accent-[#5EEAD4]"
             />
           </div>
         </div>
 
-        {/* Gaze Toggle */}
-        <div className="md:col-span-3 flex items-center justify-end gap-2 font-mono text-xs text-[#64748B]">
+        <div className="md:col-span-3 flex items-center justify-end gap-2 font-mono text-xs text-[#9FB3AF]">
           <label className="flex items-center gap-2 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={gazeFollow}
               onChange={(e) => setGazeFollow(e.target.checked)}
-              className="w-4 h-4 rounded border-[#27282D] text-[#0F766E] focus:ring-0 bg-[#090A0E]"
+              className="w-4 h-4 rounded-[2px] border-[#243D3B] text-[#0F766E] focus:ring-0 bg-[#0E1C1B]"
             />
-            <span className="text-xs text-white">{t('ocular3d.mousePursuit')}</span>
+            <span className="text-xs text-[#F2F4EF]">{t('ocular3d.mousePursuit')}</span>
           </label>
         </div>
       </div>
