@@ -1,0 +1,15 @@
+.git
+.github
+.vscode
+.agent
+node_modules
+frontend/
+tmp/
+backend/tmp/
+*.db
+*.sqlite3
+__pycache__
+*.pyc
+.pytest_cache
+.coverage
+htmlcov

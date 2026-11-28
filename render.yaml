@@ -5,10 +5,10 @@ services:
   - type: web
     name: ocutrack-backend
     runtime: python
-    buildCommand: "pip install -r backend/requirements.txt"
+    buildCommand: "pip install -r backend/requirements.txt && pip install -e ."
     startCommand: "cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT"
     healthCheckPath: /api/health
-    plan: standard
+    plan: free
     autoDeploy: true
     envVars:
       - key: PYTHON_VERSION
@@ -16,11 +16,9 @@ services:
       - key: APP_ENV
         value: production
       - key: FRONTEND_ORIGINS
-        sync: false
-        # e.g. "https://ocutrack.vercel.app,http://localhost:5173"
+        value: "http://localhost:5173,http://localhost:3000"
       - key: DATABASE_URL
-        sync: false
-        # Supabase PostgreSQL connection string e.g. "postgresql://postgres:...@...supabase.co:5432/postgres"
+        value: "sqlite:///./ocutrack.db"
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_SERVICE_ROLE_KEY
@@ -31,3 +29,4 @@ services:
         value: "30"
       - key: TEMP_UPLOAD_DIR
         value: "/tmp/ocutrack"
+

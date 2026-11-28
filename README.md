@@ -33,6 +33,29 @@
 
 ---
 
+## 🚀 1-Click Cloud Deployment
+
+Deploy the entire full-stack OcuTrack platform with automated zero-config blueprints:
+
+| Service | Target Component | One-Click Deploy Button |
+|---|---|---|
+| **Render** | **Backend API & CV Engine** (FastAPI) | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/sakararya43-web/OcuTrack) |
+| **Vercel** | **Clinical Frontend** (React + Vite SPA) | [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fsakararya43-web%2FOcuTrack&root-directory=frontend&env=VITE_API_BASE_URL&envDescription=Backend+FastAPI+Base+URL+(e.g.+https://ocutrack-backend.onrender.com)&project-name=ocutrack-frontend) |
+
+### 2-Step Deployment Flow:
+1. **Deploy Backend on Render First**:
+   - Click **Deploy to Render** above. Render will parse [`render.yaml`](render.yaml) automatically.
+   - Click **Apply Blueprint** (defaults to Render Free Tier).
+   - Once deployed, copy your backend URL (e.g., `https://ocutrack-backend.onrender.com`).
+   - Health endpoint: `https://<YOUR_RENDER_URL>/api/health`
+2. **Deploy Frontend on Vercel**:
+   - Click **Deploy with Vercel** above.
+   - When prompted for `VITE_API_BASE_URL`, paste your Render backend URL (e.g., `https://ocutrack-backend.onrender.com`).
+   - Click **Deploy**. Vercel will build and host the Vite SPA with SPA route rewrite protection.
+   - CORS is already pre-configured to automatically allow all `*.vercel.app` domains!
+
+---
+
 ## What is OcuTrack?
 
 OcuTrack turns standard laptop webcams into calibrated, objective ocular measurement tools for frontline health screeners and supervising neurologists. Instead of relying on expensive proprietary hardware, OcuTrack delivers:
