@@ -12,7 +12,6 @@ import {
   User,
 } from 'lucide-react';
 import { checkBackendHealth } from '../../services/healthService';
-import { getApiBaseUrl } from '../../services/apiClient';
 import { APP_NAME, PROTOCOL_VERSION } from '../../lib/constants';
 import { soundFx } from '../../lib/soundFx';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -348,21 +347,9 @@ export const Header: React.FC = () => {
             </button>
 
             {/* Minimal API Health Beacon */}
-            <button
-              type="button"
-              onClick={() => {
-                const current = getApiBaseUrl();
-                const input = window.prompt(
-                  `OcuTrack API Configuration\n\nCurrent Backend URL:\n${current}\n\nEnter your Render backend URL (e.g. https://ocutrack-backend.onrender.com):`,
-                  current.startsWith('http://localhost') ? '' : current
-                );
-                if (input !== null && input.trim() !== '') {
-                  localStorage.setItem('ocutrack_api_base_url', input.trim().replace(/\/+$/, ''));
-                  window.location.reload();
-                }
-              }}
-              title={`${t('nav.backendTelemetryHealth')} — Click to check or update API URL`}
-              className="hidden xl:flex items-center gap-1.5 font-mono text-[10px] px-2 py-1.5 rounded-[2px] bg-[#F9F9F7] border border-[#E2E3E0] shrink-0 cursor-pointer hover:border-[#18191B] transition-colors"
+            <div
+              title={t('nav.backendTelemetryHealth')}
+              className="hidden xl:flex items-center gap-1.5 font-mono text-[10px] px-2 py-1.5 rounded-[2px] bg-[#F9F9F7] border border-[#E2E3E0] shrink-0"
             >
               <span className="uppercase text-[#727780]">{t('nav.api')}</span>
               {backendStatus === 'connected' && (
@@ -382,7 +369,7 @@ export const Header: React.FC = () => {
                   <span className="hidden 2xl:inline">{t('nav.apiOffline', 'OFFLINE')}</span>
                 </span>
               )}
-            </button>
+            </div>
 
             {/* Primary Rectangular CTA */}
             <div className="hidden sm:inline-flex shrink-0">
