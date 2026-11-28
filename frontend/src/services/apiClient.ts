@@ -16,6 +16,19 @@ const DEFAULT_BASE_URL = 'http://localhost:8000';
 const DEFAULT_TIMEOUT_MS = 10000;
 
 export function getApiBaseUrl(): string {
+  // 1. Allow runtime localStorage override for instant URL switching without rebuilds
+  if (typeof window !== 'undefined' && window.localStorage) {
+    try {
+      const saved = window.localStorage.getItem('ocutrack_api_base_url');
+      if (saved && typeof saved === 'string' && saved.trim() !== '') {
+        return saved.replace(/\/+$/, '');
+      }
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  }
+
+  // 2. Build-time environment variable
   const envUrl = import.meta.env.VITE_API_BASE_URL;
   if (envUrl && typeof envUrl === 'string' && envUrl.trim() !== '') {
     return envUrl.replace(/\/+$/, '');
