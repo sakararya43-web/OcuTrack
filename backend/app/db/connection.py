@@ -39,5 +39,13 @@ def check_db_connection() -> bool:
 
 
 def init_db() -> None:
-    """Create all database tables defined in metadata."""
+    """Create all database tables defined in metadata and seed demo records if empty."""
     Base.metadata.create_all(bind=engine)
+    try:
+        from app.db.seed import seed_demo_data
+        with SessionLocal() as db:
+            seed_demo_data(db)
+    except Exception as exc:
+        # Never fail application startup if optional demo seed encounter errors
+        import logging
+        logging.getLogger("uvicorn.error").warning(f"Demo data seed skipped: {exc}")

@@ -34,14 +34,20 @@ export const NewAssessmentPage: React.FC = () => {
   const [createdAssessment, setCreatedAssessment] = useState<AssessmentSummary | null>(null);
   const [isPatientModalOpen, setIsPatientModalOpen] = useState<boolean>(false);
 
-  const fetchPatientList = async () => {
+  const fetchPatientList = async (preferredId?: string) => {
     setLoadingPatients(true);
     setPatientsError(null);
     try {
       const data = await getPatients();
       setPatients(data);
-      if (!selectedPatientId && data.length > 0) {
-        setSelectedPatientId(preselectedPatientId || data[0].patient_id);
+      const targetId = preferredId || selectedPatientId || preselectedPatientId;
+      const match = data.find((p) => p.patient_id === targetId);
+      if (match) {
+        setSelectedPatientId(match.patient_id);
+      } else if (data.length > 0) {
+        setSelectedPatientId(data[0].patient_id);
+      } else {
+        setSelectedPatientId('');
       }
     } catch (err: unknown) {
       if (err instanceof ApiClientError) {
@@ -59,6 +65,12 @@ export const NewAssessmentPage: React.FC = () => {
   useEffect(() => {
     fetchPatientList();
   }, []);
+
+  useEffect(() => {
+    if (patients.length > 0 && !patients.some((p) => p.patient_id === selectedPatientId)) {
+      setSelectedPatientId(patients[0].patient_id);
+    }
+  }, [patients, selectedPatientId]);
 
   const handleStartAssessment = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -100,6 +112,10 @@ export const NewAssessmentPage: React.FC = () => {
     } catch (err: unknown) {
       if (err instanceof ApiClientError) {
         setCreationError(err.message);
+        if (err.status === 404) {
+          // If the participant was not found on the backend, immediately resync the participant list
+          fetchPatientList();
+        }
       } else if (err instanceof Error) {
         setCreationError(err.message);
       } else {
@@ -189,7 +205,31 @@ export const NewAssessmentPage: React.FC = () => {
         </div>
       ) : (
         <form onSubmit={handleStartAssessment} className="space-y-6">
-          {creationError && <ErrorAlert message={creationError} />}
+          {creationError && (
+            <div className="space-y-2">
+              <ErrorAlert message={creationError} />
+              {creationError.toLowerCase().includes('not found') && (
+                <div className="flex items-center justify-between p-3 bg-[#F4F3EF] border border-[#E2E3E0] rounded-[2px] text-xs font-mono">
+                  <span className="text-[#52555A]">
+                    {t(
+                      'newAssessmentPage.patientNotFoundHint',
+                      'The selected participant record was not found on the backend. The participant list has been synchronized — please verify the selection or register a new participant.'
+                    )}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCreationError(null);
+                      fetchPatientList();
+                    }}
+                    className="text-[#0F766E] hover:underline font-semibold ml-3 shrink-0"
+                  >
+                    {t('common.refresh', 'Refresh List')}
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Step 01: Participant Selection */}
           <div className="panel-folio p-6 sm:p-8 space-y-4">
@@ -413,6 +453,7 @@ export const NewAssessmentPage: React.FC = () => {
         onSuccess={(newPatient: Patient) => {
           setPatients((prev) => [newPatient, ...prev]);
           setSelectedPatientId(newPatient.patient_id);
+          setCreationError(null);
         }}
       />
     </div>

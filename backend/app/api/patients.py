@@ -107,6 +107,17 @@ def create_patient(
     return _build_patient_response(patient)
 
 
+@router.post("/seed-demo", response_model=List[PatientResponse], summary="Seed demo participants")
+def seed_demo_participants(db: Session = Depends(get_db)):
+    """
+    Populates synthetic demonstration participants if not already present.
+    """
+    from app.db.seed import seed_demo_data
+    seed_demo_data(db)
+    patients = db.query(PatientModel).order_by(PatientModel.created_at.desc()).all()
+    return [_build_patient_response(p) for p in patients]
+
+
 @router.get("", response_model=List[PatientResponse], summary="List pseudonymous patients")
 def list_patients(db: Session = Depends(get_db)):
     """
