@@ -6,7 +6,7 @@ Adheres strictly to adityaImplementation.md Section 10 and Section 17.
 """
 
 import math
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 import cv2
 import numpy as np
 
@@ -148,7 +148,7 @@ class PursuitTracker:
 
     def track_sequence(
         self,
-        sampled_frames: List[SampledFrame],
+        sampled_frames: Iterable[SampledFrame],
     ) -> List[PursuitMeasurement]:
         """Runs pursuit eye-tracking across a sequence of sampled video frames."""
         self.reset()

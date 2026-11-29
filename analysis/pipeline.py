@@ -4,6 +4,7 @@ Exposes analyze_assessment() conforming strictly to adityaImplementation.md Sect
 and docs/integration-contract.md.
 """
 
+import gc
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -14,7 +15,7 @@ from analysis.contracts import (
     TestStatus,
     to_json_serializable,
 )
-from analysis.frame_sampling import sample_frames
+from analysis.frame_sampling import iter_sampled_frames
 from analysis.face_localization import FaceLocalizer
 from analysis.ml.inference import TemporalModelRunner
 from analysis.pupil_features import extract_pupil_features
@@ -124,14 +125,14 @@ def analyze_assessment(
             # Phase 2: Execute actual eye localization & pupil tracking
             try:
                 with VideoReader(pupil_video_path, cfg) as reader:
-                    sampled_frames, total_read, _ = sample_frames(reader, cfg)
                     preferred_eye = (pupil_metadata or {}).get("preferred_eye", "auto")
                     is_fallback_pupil = bool((pupil_metadata or {}).get("is_fallback_benchmark", False))
                     tracker = PupilTracker(
                         preferred_eye_side=preferred_eye,
                         face_localizer=FaceLocalizer(force_fallback=is_fallback_pupil),
                     )
-                    measurements = tracker.track_sequence(sampled_frames)
+                    measurements = tracker.track_sequence(iter_sampled_frames(reader, cfg))
+                    gc.collect()
 
                     series_data = [m.to_series_point() for m in measurements]
                     valid_count = sum(1 for m in measurements if m.valid)
@@ -201,14 +202,14 @@ def analyze_assessment(
         else:
             try:
                 with VideoReader(pursuit_video_path, cfg) as reader:
-                    sampled_frames, _, _ = sample_frames(reader, cfg)
                     preferred_eye = (pursuit_metadata or {}).get("preferred_eye", "auto")
                     is_fallback_pursuit = bool((pursuit_metadata or {}).get("is_fallback_benchmark", False))
                     tracker = PursuitTracker(
                         preferred_eye_side=preferred_eye,
                         face_localizer=FaceLocalizer(force_fallback=is_fallback_pursuit),
                     )
-                    raw_measurements = tracker.track_sequence(sampled_frames)
+                    raw_measurements = tracker.track_sequence(iter_sampled_frames(reader, cfg))
+                    gc.collect()
 
                     pursuit_feats, aligned_measurements, pursuit_warnings = (
                         PursuitTracker.align_and_extract_features(

@@ -9,7 +9,7 @@ from typing import Optional, List, Dict, Any
 from analysis.config import AnalysisConfig, DEFAULT_CONFIG
 from analysis.contracts import QualityStatus, QualityResult, to_json_serializable
 from analysis.video_io import VideoReader, VideoValidationError, validate_video_file
-from analysis.frame_sampling import sample_frames
+from analysis.frame_sampling import SamplingStats, iter_sampled_frames
 
 
 def assess_video_quality(
@@ -53,9 +53,13 @@ def assess_video_quality(
                     details={"path": str(path), "file_size_bytes": file_size},
                 )
 
-            # 3. Sample frames and detect corruption/dropped frames
+            # 3. Stream frames and detect corruption/dropped frames without buffering in RAM
+            stats = SamplingStats()
             try:
-                sampled, total_read, corrupt_count = sample_frames(reader, cfg)
+                for _ in iter_sampled_frames(reader, cfg, stats=stats):
+                    pass
+                total_read = stats.total_read
+                corrupt_count = stats.corrupt_count
             except Exception as e:
                 return QualityResult(
                     status=QualityStatus.INSUFFICIENT,
@@ -89,8 +93,13 @@ def assess_video_quality(
 
     # Compute effective FPS & duration (supports VFR WebM where container FPS header is 0 or 1000)
     effective_fps = meta.fps
-    if (effective_fps <= 0.0 or effective_fps > 240.0) and len(sampled) >= 2:
-        ts_span_sec = (sampled[-1].timestamp_ms - sampled[0].timestamp_ms) / 1000.0
+    has_ts_span = (
+        stats.sampled_count >= 2
+        and stats.first_timestamp_ms is not None
+        and stats.last_timestamp_ms is not None
+    )
+    if (effective_fps <= 0.0 or effective_fps > 240.0) and has_ts_span:
+        ts_span_sec = (stats.last_timestamp_ms - stats.first_timestamp_ms) / 1000.0
         if ts_span_sec > 0.0 and total_read > 1:
             effective_fps = (total_read - 1) / ts_span_sec
 
@@ -115,10 +124,10 @@ def assess_video_quality(
         )
 
     # Duration check (prefer hardware timestamp span when available, else frames / effective_fps)
-    if len(sampled) >= 2 and sampled[-1].timestamp_ms > sampled[0].timestamp_ms and (
+    if has_ts_span and stats.last_timestamp_ms > stats.first_timestamp_ms and (
         meta.timestamp_source == "hardware" or meta.fps <= 0.0
     ):
-        actual_duration = (sampled[-1].timestamp_ms - sampled[0].timestamp_ms) / 1000.0
+        actual_duration = (stats.last_timestamp_ms - stats.first_timestamp_ms) / 1000.0
     else:
         actual_duration = (total_read / effective_fps) if effective_fps > 0 else 0.0
 
@@ -172,7 +181,7 @@ def assess_video_quality(
         "file_size_bytes": file_size,
         "duration_seconds": round(actual_duration, 3),
         "frame_count": total_read,
-        "sampled_count": len(sampled),
+        "sampled_count": stats.sampled_count,
         "fps": round(effective_fps, 2),
         "width": meta.width,
         "height": meta.height,

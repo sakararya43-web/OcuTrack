@@ -5,7 +5,7 @@ Adheres strictly to adityaImplementation.md Section 8.
 """
 
 import math
-from typing import List, Optional, Tuple
+from typing import Iterable, List, Optional, Tuple
 import cv2
 import numpy as np
 
@@ -198,7 +198,7 @@ class PupilTracker:
 
     def track_sequence(
         self,
-        sampled_frames: List[SampledFrame],
+        sampled_frames: Iterable[SampledFrame],
     ) -> List[PupilMeasurement]:
         """Runs pupil tracking across a sequence of sampled video frames."""
         self.reset()
