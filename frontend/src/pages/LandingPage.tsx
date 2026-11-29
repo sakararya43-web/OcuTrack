@@ -7,6 +7,7 @@ import { HelloMondayPursuitSandbox } from '../components/landing/HelloMondayPurs
 import { HelloMondayLongitudinalSlider } from '../components/landing/HelloMondayLongitudinalSlider';
 import { HelloMondayFooter } from '../components/landing/HelloMondayFooter';
 import { JudgeFloatingHUD } from '../components/landing/JudgeFloatingHUD';
+import { LandingGuideBox } from '../components/landing/LandingGuideBox';
 
 export const LandingPage: React.FC = () => {
   return (
@@ -32,6 +33,7 @@ export const LandingPage: React.FC = () => {
 
       <HelloMondayFooter />
       <JudgeFloatingHUD />
+      <LandingGuideBox />
     </div>
   );
 };
