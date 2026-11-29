@@ -216,7 +216,7 @@ export async function uploadPupilVideo(
       method: 'POST',
       body: formData,
     },
-    30000 // Extended 30s timeout for video payload upload
+    60000 // Extended 60s timeout for video payload upload
   );
 }
 
@@ -235,7 +235,7 @@ export async function uploadPursuitVideo(
       method: 'POST',
       body: formData,
     },
-    30000 // Extended 30s timeout for video payload upload
+    60000 // Extended 60s timeout for video payload upload
   );
 }
 
@@ -245,7 +245,7 @@ export async function triggerAnalysis(assessmentId: string): Promise<AssessmentD
     {
       method: 'POST',
     },
-    15000
+    120000 // Extended 120s timeout for synchronous CV/ML video analysis
   );
 }
 

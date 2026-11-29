@@ -180,7 +180,14 @@ export const PursuitTestPage: React.FC = () => {
         'smooth_pursuit',
         async (targetId) => {
           await uploadPursuitVideo(targetId, recordedVideo.blob, uploadMetadata);
-          await triggerAnalysis(targetId);
+          try {
+            await triggerAnalysis(targetId);
+          } catch (analysisErr: unknown) {
+            // Video is already uploaded; if analysis times out client-side, let ProcessingPage poll
+            if (!(analysisErr instanceof ApiClientError && analysisErr.isUnavailable && analysisErr.status === 0)) {
+              throw analysisErr;
+            }
+          }
         }
       );
 
@@ -525,12 +532,12 @@ export const PursuitTestPage: React.FC = () => {
                       <Play className="w-3.5 h-3.5 fill-current" />
                       <span>{t('pursuitTestPage.startRecording')}</span>
                     </button>
-                    {camera.isCameraActive && !calibrationResult && (
+                    {camera.isCameraActive && !isCountingDown && !calibrationResult && (
                       <p className="text-[11px] font-mono text-[#52555A] leading-snug">
                         {t('capture.calibration.unlockHint')}
                       </p>
                     )}
-                    {camera.isCameraActive && calibrationResult && !isPreCaptureReady && (
+                    {camera.isCameraActive && !isCountingDown && calibrationResult && !isPreCaptureReady && (
                       <p className="text-[11px] font-mono text-[#B45309] leading-snug">
                         {t('capture.qualityGate.resolveOrOverrideHint')}
                       </p>

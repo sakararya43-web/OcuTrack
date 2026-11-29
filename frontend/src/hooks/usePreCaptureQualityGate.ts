@@ -344,6 +344,8 @@ export function usePreCaptureQualityGate(
   const isModelLoadingRef = useRef<boolean>(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const lastTimestampRef = useRef<number>(0);
+  const isPausedRef = useRef<boolean>(isPaused);
+  isPausedRef.current = isPaused;
 
   // Initialize MediaPipe FaceLandmarker when active
   useEffect(() => {
@@ -358,7 +360,7 @@ export function usePreCaptureQualityGate(
     isLiteModeRef.current = false;
 
     const activateLiteMode = () => {
-      if (cancelled) return;
+      if (cancelled || isPausedRef.current) return;
       landmarkerRef.current = null;
       isModelLoadingRef.current = false;
       isLiteModeRef.current = true;
@@ -475,7 +477,7 @@ export function usePreCaptureQualityGate(
     };
 
     const runTick = () => {
-      if (cancelled) return;
+      if (cancelled || isPausedRef.current) return;
       try {
         if (typeof document !== 'undefined' && document.hidden) return;
         const videoEl = videoRef.current;

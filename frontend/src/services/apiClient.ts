@@ -14,7 +14,7 @@ export class ApiClientError extends Error {
 
 export const PRODUCTION_API_URL = 'https://ocutrack-backend.onrender.com';
 const DEFAULT_DEV_URL = 'http://localhost:8000';
-const DEFAULT_TIMEOUT_MS = 10000;
+const DEFAULT_TIMEOUT_MS = 30000;
 
 export function getApiBaseUrl(): string {
   // 1. Explicit environment variable override if provided

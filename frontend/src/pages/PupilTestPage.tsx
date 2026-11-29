@@ -210,7 +210,14 @@ export const PupilTestPage: React.FC = () => {
         async (targetId) => {
           await uploadPupilVideo(targetId, recordedVideo.blob, uploadMetadata);
           if (testType === 'pupil_reflex') {
-            await triggerAnalysis(targetId);
+            try {
+              await triggerAnalysis(targetId);
+            } catch (analysisErr: unknown) {
+              // Video is already uploaded; if analysis times out client-side, let ProcessingPage poll
+              if (!(analysisErr instanceof ApiClientError && analysisErr.isUnavailable && analysisErr.status === 0)) {
+                throw analysisErr;
+              }
+            }
           }
         }
       );
@@ -535,6 +542,8 @@ export const PupilTestPage: React.FC = () => {
             <div className="text-xs font-mono text-[#52555A]">
               {recorder.isRecording
                 ? t('pupilTestPage.autoStopHint')
+                : isCountingDown
+                ? t('pupilTestPage.countdownPrompt')
                 : camera.isCameraActive && !calibrationResult
                 ? t('capture.calibration.unlockHint')
                 : camera.isCameraActive && !isPreCaptureReady
