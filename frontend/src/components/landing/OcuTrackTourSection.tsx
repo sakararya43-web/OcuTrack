@@ -206,9 +206,9 @@ export const OcuTrackTourSection: React.FC = () => {
   return (
     <section
       id="tour-folios"
-      className="py-16 sm:py-24 px-5 sm:px-8 lg:px-12 bg-[#FFFFFF] border-b border-[#E2E3E0] text-[#18191B]"
+      className="py-12 sm:py-16 px-5 sm:px-8 lg:px-12 bg-[#FFFFFF] border-b border-[#E2E3E0] text-[#18191B]"
     >
-      <div className="max-w-[1380px] mx-auto space-y-12">
+      <div className="max-w-[1380px] mx-auto space-y-8">
         <EditorialSectionHeader
           chapterNumber="01"
           eyebrow="SYSTEM WALKTHROUGH / FOUR FOLIOS"

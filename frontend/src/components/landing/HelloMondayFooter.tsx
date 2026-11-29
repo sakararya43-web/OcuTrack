@@ -9,15 +9,15 @@ export const HelloMondayFooter: React.FC = () => {
 
   return (
     <footer className="bg-[#F9F9F7] text-[#18191B] border-t border-[#E2E3E0]">
-      {/* 1. Editorial Closing Invitation Spread */}
-      <section className="py-20 sm:py-24 px-5 sm:px-8 lg:px-12 border-b border-[#E2E3E0] bg-[#FFFFFF]">
-        <div className="max-w-[1380px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
-          <div className="lg:col-span-8 space-y-5">
+      {/* 1. Compact Closing Invitation Bar */}
+      <section className="py-10 sm:py-12 px-5 sm:px-8 lg:px-12 border-b border-[#E2E3E0] bg-[#FFFFFF]">
+        <div className="max-w-[1380px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+          <div className="lg:col-span-8 space-y-3">
             <span className="folio-eyebrow">{t('landingFooter.eyebrow')}</span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-normal tracking-[-0.02em] text-[#18191B] leading-[1.08]">
+            <h2 className="font-serif text-2xl sm:text-3xl font-normal tracking-[-0.02em] text-[#18191B] leading-[1.12]">
               {t('landingFooter.heading')}
             </h2>
-            <p className="font-sans text-base text-[#52555A] leading-relaxed max-w-2xl">
+            <p className="font-sans text-sm sm:text-base text-[#52555A] leading-relaxed max-w-2xl">
               {t('landingFooter.subtitle')}
             </p>
           </div>
@@ -47,8 +47,8 @@ export const HelloMondayFooter: React.FC = () => {
       </section>
 
       {/* 2. Institutional 4-Column Directory */}
-      <div className="py-16 px-5 sm:px-8 lg:px-12 max-w-[1380px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-[#E2E3E0] text-xs">
+      <div className="py-10 px-5 sm:px-8 lg:px-12 max-w-[1380px] mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-[#E2E3E0] text-xs">
           {/* Brand & Protocol Identity */}
           <div className="space-y-3">
             <div className="flex items-center gap-2.5">

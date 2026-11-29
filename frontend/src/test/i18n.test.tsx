@@ -18,19 +18,21 @@ describe('Global Language Switching (i18n)', () => {
     window.history.pushState({}, '', '/');
   });
 
-  it('translates landing page sections (Story, Protocols, Footer) across EN, HI, ES, FR', async () => {
+  it('translates landing page sections (Pupil, Pursuit, Longitudinal, Footer) across EN, HI, ES, FR', async () => {
     render(<App />);
 
     // Verify English baseline
-    expect(screen.getAllByText(en.story.badge)[0]).toBeInTheDocument();
-    expect(screen.getAllByText(en.protocolsSection.items[0].title)[0]).toBeInTheDocument();
+    expect(screen.getAllByText(en.pupilScrubber.eyebrow)[0]).toBeInTheDocument();
+    expect(screen.getAllByText(en.pursuitSandbox.eyebrow)[0]).toBeInTheDocument();
+    expect(screen.getAllByText(en.longitudinalSlider.eyebrow)[0]).toBeInTheDocument();
     expect(screen.getAllByText(en.landingFooter.heading)[0]).toBeInTheDocument();
 
     const switchAndVerify = (label: string, locale: typeof hi) => {
       const btn = screen.getAllByText(label)[0];
       fireEvent.click(btn);
-      expect(screen.getAllByText(locale.story.badge)[0]).toBeInTheDocument();
-      expect(screen.getAllByText(locale.protocolsSection.items[0].title)[0]).toBeInTheDocument();
+      expect(screen.getAllByText(locale.pupilScrubber.eyebrow)[0]).toBeInTheDocument();
+      expect(screen.getAllByText(locale.pursuitSandbox.eyebrow)[0]).toBeInTheDocument();
+      expect(screen.getAllByText(locale.longitudinalSlider.eyebrow)[0]).toBeInTheDocument();
       expect(screen.getAllByText(locale.landingFooter.heading)[0]).toBeInTheDocument();
     };
 

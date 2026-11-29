@@ -187,7 +187,7 @@ export const HelloMondayHero: React.FC = () => {
   return (
     <section
       ref={heroSectionRef}
-      className="relative bg-[#F9F9F7] text-[#18191B] border-b border-[#E2E3E0] py-14 sm:py-18 lg:py-24 overflow-hidden"
+      className="relative bg-[#F9F9F7] text-[#18191B] border-b border-[#E2E3E0] py-10 sm:py-14 lg:py-16 overflow-hidden"
     >
       <div className="max-w-[1380px] w-full mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start lg:items-center">

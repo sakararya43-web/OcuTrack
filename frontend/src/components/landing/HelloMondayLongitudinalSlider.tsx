@@ -35,8 +35,8 @@ export const HelloMondayLongitudinalSlider: React.FC = () => {
   };
 
   return (
-    <section id="longitudinal-chapter" className="py-20 sm:py-24 px-5 sm:px-8 lg:px-12 border-b border-[#E2E3E0] bg-[#FFFFFF] text-[#18191B]">
-      <div className="max-w-[1380px] mx-auto space-y-10">
+    <section id="longitudinal-chapter" className="py-12 sm:py-16 px-5 sm:px-8 lg:px-12 border-b border-[#E2E3E0] bg-[#FFFFFF] text-[#18191B]">
+      <div className="max-w-[1380px] mx-auto space-y-7">
         <EditorialSectionHeader
           eyebrow={t('longitudinalSlider.eyebrow')}
           title={t('longitudinalSlider.headingMain')}
