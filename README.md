@@ -16,6 +16,7 @@
 [![i18n](https://img.shields.io/badge/i18n-EN%20%7C%20HI%20%7C%20ES%20%7C%20FR-0284C7)](frontend/src/i18n/)
 [![Auth](https://img.shields.io/badge/Auth-Supabase%20%2B%20Demo%20Bypass-0F766E)](frontend/src/context/AuthContext.tsx)
 [![Hackathon](https://img.shields.io/badge/Challenge-AI_for_Medicine-B91C1C?logo=medrxiv&logoColor=white)](PRD.md)
+[![Live App](https://img.shields.io/badge/Live_App-ocu--track.vercel.app-10B981?logo=vercel&logoColor=white)](https://ocu-track.vercel.app)
 
 **AI for Medicine: A Global Student Hackathon on the Future of Care**  
 *Track: Ocular Biometrics, Neurology & Longitudinal Change Monitoring*
@@ -23,6 +24,10 @@
 <br />
 
 <img src="docs/assets/ocutrack-hero-retina.png" alt="OcuTrack Quantitative Ocular Telemetry Interface" width="100%" />
+
+<br />
+
+### 🌐 Live Working App: [https://ocu-track.vercel.app/](https://ocu-track.vercel.app/)
 
 </div>
 
@@ -33,6 +38,13 @@
 
 ---
 
+## 🌐 Live Project Links
+
+- **Live Clinical Web App (Vercel):** https://ocu-track.vercel.app
+- **Interactive Explainer:** https://ocu-track.vercel.app/interactive-explainer.html
+- **Backend API Health (Render):** https://ocutrack-backend.onrender.com/api/health
+
+---
 ## What is OcuTrack?
 
 OcuTrack turns standard laptop webcams into calibrated, objective ocular measurement tools for frontline health screeners and supervising neurologists. Instead of relying on expensive proprietary hardware, OcuTrack delivers:
