@@ -14,8 +14,9 @@ export interface UseCountdownReturn {
 }
 
 /**
- * Reliable countdown timer decoupled from unrelated parent/hook re-renders.
- * Callbacks are read from refs so changing handler identities never resets the active timer.
+ * Wall-clock countdown timer decoupled from unrelated parent/hook re-renders.
+ * Uses a single interval anchored to Date.now() while active so main-thread spikes
+ * or frequent component re-renders never reset or stall the countdown.
  */
 export function useCountdown({
   seconds = 3,
@@ -24,6 +25,7 @@ export function useCountdown({
 }: UseCountdownOptions): UseCountdownReturn {
   const [countdown, setCountdown] = useState<number | null>(null);
   const countdownRef = useRef<number | null>(null);
+  const endTimeRef = useRef<number | null>(null);
   const onTickRef = useRef(onTick);
   const onCompleteRef = useRef(onComplete);
 
@@ -36,44 +38,56 @@ export function useCountdown({
       onCompleteRef.current();
       return;
     }
+    endTimeRef.current = Date.now() + seconds * 1000;
     countdownRef.current = seconds;
     onTickRef.current?.(seconds);
     setCountdown(seconds);
   }, [seconds]);
 
   const cancel = useCallback(() => {
+    endTimeRef.current = null;
     countdownRef.current = null;
     setCountdown(null);
   }, []);
 
-  useEffect(() => {
-    if (countdown === null) return;
+  const isCountingDown = countdown !== null;
 
-    const timer = setTimeout(() => {
-      const next = countdown - 1;
-      if (next <= 0) {
+  useEffect(() => {
+    if (!isCountingDown) return;
+
+    const interval = window.setInterval(() => {
+      if (endTimeRef.current === null) return;
+      const remainingMs = endTimeRef.current - Date.now();
+      if (remainingMs <= 0) {
+        window.clearInterval(interval);
+        endTimeRef.current = null;
         countdownRef.current = null;
         setCountdown(null);
         onCompleteRef.current();
-      } else {
+        return;
+      }
+
+      const next = Math.ceil(remainingMs / 1000);
+      if (next !== countdownRef.current) {
         countdownRef.current = next;
         onTickRef.current?.(next);
         setCountdown(next);
       }
-    }, 1000);
+    }, 100);
 
-    return () => clearTimeout(timer);
-  }, [countdown]);
+    return () => window.clearInterval(interval);
+  }, [isCountingDown]);
 
   useEffect(() => {
     return () => {
+      endTimeRef.current = null;
       countdownRef.current = null;
     };
   }, []);
 
   return {
     countdown,
-    isCountingDown: countdown !== null,
+    isCountingDown,
     start,
     cancel,
   };
