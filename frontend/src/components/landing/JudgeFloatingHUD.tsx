@@ -67,38 +67,38 @@ export const JudgeFloatingHUD: React.FC = () => {
           <div className="hidden sm:flex items-center divide-x divide-[#E2E3E0] border border-[#E2E3E0] rounded-[2px] bg-[#F9F9F7]">
             <button
               type="button"
-              onClick={() => scrollTo('story-chronicle')}
+              onClick={() => scrollTo('tour-folios')}
               className="px-2.5 py-1 hover:bg-[#FFFFFF] text-[#52555A] hover:text-[#18191B] transition-colors flex items-center gap-1.5 whitespace-nowrap"
             >
               <BookOpen className="w-3 h-3 text-[#0F766E]" />
-              <span>{t('hud.story')}</span>
+              <span>Walkthrough</span>
             </button>
 
             <button
               type="button"
-              onClick={() => scrollTo('ocular-3d-lab')}
+              onClick={() => scrollTo('pupil-chapter')}
               className="px-2.5 py-1 hover:bg-[#FFFFFF] text-[#52555A] hover:text-[#18191B] transition-colors flex items-center gap-1.5 whitespace-nowrap"
             >
               <Eye className="w-3 h-3 text-[#18191B]" />
-              <span>{t('hud.globe3d')}</span>
+              <span>PLR</span>
             </button>
 
             <button
               type="button"
-              onClick={() => scrollTo('clinical-simulator')}
+              onClick={() => scrollTo('pursuit-chapter')}
               className="px-2.5 py-1 hover:bg-[#FFFFFF] text-[#52555A] hover:text-[#18191B] transition-colors flex items-center gap-1.5 whitespace-nowrap"
             >
               <Activity className="w-3 h-3 text-[#0F766E]" />
-              <span>{t('hud.simulator')}</span>
+              <span>Pursuit</span>
             </button>
 
             <button
               type="button"
-              onClick={() => scrollTo('technical-architecture')}
+              onClick={() => scrollTo('longitudinal-chapter')}
               className="px-2.5 py-1 hover:bg-[#FFFFFF] text-[#52555A] hover:text-[#18191B] transition-colors flex items-center gap-1.5 whitespace-nowrap hidden md:flex"
             >
               <Layers className="w-3 h-3 text-[#B45309]" />
-              <span>{t('hud.architecture')}</span>
+              <span>Baseline Δ</span>
             </button>
           </div>
         )}
