@@ -34,6 +34,7 @@ export interface ConsentPayload {
 }
 
 export interface CreatePatientPayload {
+  patient_id?: string;
   pseudonymous_code: string;
   age_band: string;
   context_notes?: string | null;
@@ -72,6 +73,7 @@ export interface LightingMetadata {
 }
 
 export interface CreateAssessmentPayload {
+  assessment_id?: string;
   patient_id: string;
   protocol_version: string;
   test_type: 'pupil_reflex' | 'smooth_pursuit' | 'both';

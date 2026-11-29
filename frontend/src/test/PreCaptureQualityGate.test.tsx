@@ -87,8 +87,9 @@ function makeCenteredLandmarks(openEar = true, centerX = 0.5, centerY = 0.45): N
 const GateHarness: React.FC<{
   videoRef: React.RefObject<HTMLVideoElement>;
   active: boolean;
-}> = ({ videoRef, active }) => {
-  const gate = usePreCaptureQualityGate(videoRef, active);
+  paused?: boolean;
+}> = ({ videoRef, active, paused = false }) => {
+  const gate = usePreCaptureQualityGate(videoRef, active, paused);
   const [overridden, setOverridden] = React.useState(false);
   return (
     <div>
@@ -405,5 +406,49 @@ describe('PreCaptureQualityGate (Edge CV)', () => {
         expect(locale.capture.qualityGate[key]).toBeTruthy();
       }
     }
+  });
+
+  it('pauses CV loop during countdown without closing FaceLandmarker or losing last telemetry', async () => {
+    const getCtxSpy = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+      drawImage: vi.fn(),
+      getImageData: vi.fn().mockReturnValue({ data: makeRgba(140) }),
+    } as unknown as CanvasRenderingContext2D);
+
+    mockDetectForVideo.mockReturnValue({
+      faceLandmarks: [makeCenteredLandmarks(true, 0.5, 0.45)],
+      facialTransformationMatrixes: [
+        { rows: 4, columns: 4, data: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -40, 1] },
+      ],
+    });
+
+    const videoRef = {
+      current: { readyState: 4, videoWidth: 640, videoHeight: 480 } as unknown as HTMLVideoElement,
+    } as React.RefObject<HTMLVideoElement>;
+
+    const { rerender } = render(<GateHarness videoRef={videoRef} active={true} paused={false} />);
+
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    act(() => {
+      vi.advanceTimersByTime(150);
+    });
+
+    expect(mockDetectForVideo).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('all-passed-flag').textContent).toBe('true');
+
+    // Pause during 3-second countdown -> no further detectForVideo calls, telemetry preserved, model stays open
+    rerender(<GateHarness videoRef={videoRef} active={true} paused={true} />);
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+
+    expect(mockDetectForVideo).toHaveBeenCalledTimes(1);
+    expect(mockClose).not.toHaveBeenCalled();
+    expect(screen.getByTestId('all-passed-flag').textContent).toBe('true');
+
+    getCtxSpy.mockRestore();
   });
 });

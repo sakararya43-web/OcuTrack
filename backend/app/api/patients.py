@@ -67,20 +67,32 @@ def create_patient(
     """
     Registers a new pseudonymous participant and records consent.
     Enforces uniqueness of pseudonymous_code and links consent record.
+    Supports idempotent recovery when patient_id is supplied.
     """
+    if payload.patient_id:
+        existing_by_id = db.query(PatientModel).filter(PatientModel.id == payload.patient_id).first()
+        if existing_by_id:
+            return _build_patient_response(existing_by_id)
+
     # Check if pseudonymous_code already exists
     existing = db.query(PatientModel).filter(
         PatientModel.pseudonymous_code == payload.pseudonymous_code
     ).first()
     if existing:
+        if payload.patient_id:
+            return _build_patient_response(existing)
         raise ConflictError(f"A patient with pseudonymous code '{payload.pseudonymous_code}' already exists.")
 
-    patient = PatientModel(
-        pseudonymous_code=payload.pseudonymous_code,
-        age_band=payload.age_band,
-        context_notes=payload.context_notes,
-        created_at=utc_now(),
-    )
+    patient_kwargs = {
+        "pseudonymous_code": payload.pseudonymous_code,
+        "age_band": payload.age_band,
+        "context_notes": payload.context_notes,
+        "created_at": utc_now(),
+    }
+    if payload.patient_id:
+        patient_kwargs["id"] = payload.patient_id
+
+    patient = PatientModel(**patient_kwargs)
     db.add(patient)
 
     try:

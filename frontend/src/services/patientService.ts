@@ -20,6 +20,12 @@ export async function createPatient(payload: CreatePatientPayload): Promise<Pati
   });
 }
 
+export async function seedDemoPatients(): Promise<Patient[]> {
+  return apiRequest<Patient[]>('/api/patients/seed-demo', {
+    method: 'POST',
+  });
+}
+
 export async function getPatientHistory(patientId: string): Promise<AssessmentSummary[]> {
   return apiRequest<AssessmentSummary[]>(`/api/patients/${encodeURIComponent(patientId)}/history`, {
     method: 'GET',

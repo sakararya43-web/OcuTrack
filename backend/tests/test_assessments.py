@@ -241,3 +241,43 @@ def test_upload_accepts_mime_type_with_codec_parameters(
     asm = db_session.query(AssessmentModel).filter_by(id=assessment_id).first()
     if asm and asm.pupil_video_path:
         Path(asm.pupil_video_path).unlink(missing_ok=True)
+
+
+def test_create_assessment_with_client_uuid_is_idempotent(
+    client: TestClient,
+    db_session: Session,
+    consented_patient_id: str,
+):
+    client_uuid = "cca05fed-04ef-4266-968b-a80d65f782c5"
+    payload = {
+        "assessment_id": client_uuid,
+        "patient_id": consented_patient_id,
+        "protocol_version": "ocutrack-protocol-0.1",
+        "test_type": "pupil_reflex",
+    }
+    first = client.post("/api/assessments", json=payload)
+    assert first.status_code == 201
+    assert first.json()["assessment_id"] == client_uuid
+
+    # Repeat creation with same UUID returns existing session idempotently
+    second = client.post("/api/assessments", json=payload)
+    assert second.status_code == 201
+    assert second.json()["assessment_id"] == client_uuid
+
+    video_bytes = generate_test_video_bytes(duration_sec=1.0)
+    files = {"file": ("pupil_recovered.mp4", io.BytesIO(video_bytes), "video/mp4")}
+    upload = client.post(f"/api/assessments/{client_uuid}/pupil-video", files=files)
+    assert upload.status_code == 200
+    assert upload.json()["assessment_id"] == client_uuid
+
+    asm = db_session.query(AssessmentModel).filter_by(id=client_uuid).first()
+    if asm and asm.pupil_video_path:
+        Path(asm.pupil_video_path).unlink(missing_ok=True)
+
+
+def test_create_assessment_rejects_invalid_client_uuid(client: TestClient, consented_patient_id: str):
+    res = client.post(
+        "/api/assessments",
+        json={"assessment_id": "../../not-a-uuid", "patient_id": consented_patient_id},
+    )
+    assert res.status_code == 422

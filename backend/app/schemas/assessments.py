@@ -1,6 +1,7 @@
+import uuid
 from datetime import datetime
 from typing import Optional, List, Dict, Any, Literal
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from app.schemas.common import (
     AssessmentStatus,
     QualityStatus,
@@ -25,6 +26,10 @@ class LightingMetadata(BaseModel):
 
 
 class CreateAssessmentPayload(BaseModel):
+    assessment_id: Optional[str] = Field(
+        default=None,
+        description="Optional client-supplied UUID for idempotent session creation or recovery",
+    )
     patient_id: str = Field(..., description="ID of the consented patient")
     protocol_version: str = Field(default="ocutrack-protocol-0.1")
     test_type: Literal["pupil_reflex", "smooth_pursuit", "both"] = Field(
@@ -33,6 +38,16 @@ class CreateAssessmentPayload(BaseModel):
     )
     device_metadata: Optional[Dict[str, Any]] = None
     lighting_metadata: Optional[Dict[str, Any]] = None
+
+    @field_validator("assessment_id")
+    @classmethod
+    def validate_assessment_id(cls, v: Optional[str]) -> Optional[str]:
+        if v is None or not v.strip():
+            return None
+        try:
+            return str(uuid.UUID(v.strip()))
+        except ValueError as exc:
+            raise ValueError("assessment_id must be a valid UUID") from exc
 
 
 # Import and re-export analysis models

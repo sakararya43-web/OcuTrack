@@ -38,7 +38,11 @@ import {
   generateFullTrajectory,
 } from '../components/capture/SmoothPursuitTarget';
 import { SampleVideoFallback } from '../components/capture/SampleVideoFallback';
-import { uploadPursuitVideo, triggerAnalysis } from '../services/assessmentService';
+import {
+  uploadPursuitVideo,
+  triggerAnalysis,
+  withAssessmentRecovery,
+} from '../services/assessmentService';
 import { PROTOCOL_VERSION } from '../lib/constants';
 import { ErrorAlert } from '../components/common/ErrorAlert';
 import { ApiClientError } from '../services/apiClient';
@@ -69,19 +73,6 @@ export const PursuitTestPage: React.FC = () => {
       setIsTargetActive(false);
     },
   });
-  const isQualityGateActive =
-    camera.isCameraActive && !recorder.recordedVideo && !recorder.isRecording && !isFallbackMode;
-  const qualityGate = usePreCaptureQualityGate(camera.videoRef, isQualityGateActive);
-  const isPreCaptureReady = qualityGate.allPassed || qualityGateOverridden;
-
-  // Reset calibration and quality override whenever live camera stream stops or disconnects
-  useEffect(() => {
-    if (!camera.isCameraActive) {
-      setCalibrationResult(null);
-      setQualityGateOverridden(false);
-    }
-  }, [camera.isCameraActive]);
-
   const { countdown, isCountingDown, start: startCountdown } = useCountdown({
     seconds: 3,
     onTick: () => soundFx.playTick(),
@@ -92,6 +83,23 @@ export const PursuitTestPage: React.FC = () => {
       }
     },
   });
+
+  const isQualityGateActive =
+    camera.isCameraActive && !recorder.recordedVideo && !recorder.isRecording && !isFallbackMode;
+  const qualityGate = usePreCaptureQualityGate(
+    camera.videoRef,
+    isQualityGateActive,
+    isCountingDown
+  );
+  const isPreCaptureReady = qualityGate.allPassed || qualityGateOverridden;
+
+  // Reset calibration and quality override whenever live camera stream stops or disconnects
+  useEffect(() => {
+    if (!camera.isCameraActive) {
+      setCalibrationResult(null);
+      setQualityGateOverridden(false);
+    }
+  }, [camera.isCameraActive]);
 
   const handleStartCountdown = async () => {
     if (isStartingRef.current || isCountingDown || camera.isLoading) return;
@@ -152,8 +160,7 @@ export const PursuitTestPage: React.FC = () => {
 
     try {
       const trajectoryPayload = trajectoryMetadata || generateFullTrajectory();
-
-      await uploadPursuitVideo(assessmentId, recordedVideo.blob, {
+      const uploadMetadata = {
         is_fallback_benchmark: isFallbackMode,
         trajectory: trajectoryPayload.coordinates_normalized,
         target_path: trajectoryPayload,
@@ -163,14 +170,21 @@ export const PursuitTestPage: React.FC = () => {
         source: isFallbackMode ? 'synthetic_benchmark' : 'webcam_live',
         ...buildCalibrationUploadMetadata(calibrationResult, isFallbackMode),
         ...buildPreCaptureQualityMetadata(qualityGate, qualityGateOverridden, isFallbackMode),
-      });
+      };
 
-      // Trigger asynchronous analysis
-      await triggerAnalysis(assessmentId);
+      const { assessmentId: resolvedAssessmentId } = await withAssessmentRecovery(
+        assessmentId,
+        'smooth_pursuit',
+        async (targetId) => {
+          await uploadPursuitVideo(targetId, recordedVideo.blob, uploadMetadata);
+          await triggerAnalysis(targetId);
+        }
+      );
+
       soundFx.playSuccess();
 
       // Navigate to processing screen
-      navigate(`/assessments/${assessmentId}/processing`);
+      navigate(`/assessments/${resolvedAssessmentId}/processing`);
     } catch (err: unknown) {
       if (err instanceof ApiClientError) {
         setUploadError({ message: err.message, isUnavailable: err.isUnavailable });

@@ -1,3 +1,4 @@
+import uuid
 from datetime import datetime, timezone
 from typing import Optional, List, Dict, Any, Literal
 from pydantic import BaseModel, Field, field_validator
@@ -20,6 +21,10 @@ class ConsentPayload(BaseModel):
 
 
 class CreatePatientPayload(BaseModel):
+    patient_id: Optional[str] = Field(
+        default=None,
+        description="Optional client-supplied UUID for idempotent participant recovery",
+    )
     pseudonymous_code: str = Field(
         ...,
         min_length=1,
@@ -40,6 +45,16 @@ class CreatePatientPayload(BaseModel):
         ...,
         description="Patient consent record"
     )
+
+    @field_validator("patient_id")
+    @classmethod
+    def validate_patient_id(cls, v: Optional[str]) -> Optional[str]:
+        if v is None or not v.strip():
+            return None
+        try:
+            return str(uuid.UUID(v.strip()))
+        except ValueError as exc:
+            raise ValueError("patient_id must be a valid UUID") from exc
 
     @field_validator("pseudonymous_code")
     @classmethod

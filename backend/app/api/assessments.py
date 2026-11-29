@@ -64,8 +64,14 @@ def create_assessment(
 ):
     """
     Initializes a new assessment session for a consented patient.
+    Supports idempotent creation/recovery when assessment_id is supplied.
     Captures protocol, device, and lighting metadata.
     """
+    if payload.assessment_id:
+        existing = db.query(AssessmentModel).filter(AssessmentModel.id == payload.assessment_id).first()
+        if existing:
+            return build_assessment_detail(existing)
+
     patient = db.query(PatientModel).filter(PatientModel.id == payload.patient_id).first()
     if not patient:
         raise NotFoundError(f"Patient with ID '{payload.patient_id}' not found.")
@@ -75,18 +81,22 @@ def create_assessment(
     if not latest_consent or latest_consent.consent_status != "granted":
         raise ValidationError("Assessment cannot be created: patient consent has not been granted.")
 
-    assessment = AssessmentModel(
-        patient_id=payload.patient_id,
-        assessment_at=utc_now(),
-        status=AssessmentStatus.CREATED.value,
-        test_type=payload.test_type,
-        protocol_version=payload.protocol_version,
-        device_metadata=payload.device_metadata,
-        lighting_metadata=payload.lighting_metadata,
-        quality_status=QualityStatus.PENDING.value,
-        is_baseline=False,
-        created_at=utc_now(),
-    )
+    assessment_kwargs: Dict[str, Any] = {
+        "patient_id": payload.patient_id,
+        "assessment_at": utc_now(),
+        "status": AssessmentStatus.CREATED.value,
+        "test_type": payload.test_type,
+        "protocol_version": payload.protocol_version,
+        "device_metadata": payload.device_metadata,
+        "lighting_metadata": payload.lighting_metadata,
+        "quality_status": QualityStatus.PENDING.value,
+        "is_baseline": False,
+        "created_at": utc_now(),
+    }
+    if payload.assessment_id:
+        assessment_kwargs["id"] = payload.assessment_id
+
+    assessment = AssessmentModel(**assessment_kwargs)
     db.add(assessment)
     db.commit()
     db.refresh(assessment)

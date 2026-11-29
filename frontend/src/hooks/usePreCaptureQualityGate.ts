@@ -335,7 +335,8 @@ export function buildPreCaptureQualityMetadata(
  */
 export function usePreCaptureQualityGate(
   videoRef: React.RefObject<HTMLVideoElement>,
-  isActive: boolean
+  isActive: boolean,
+  isPaused: boolean = false
 ): PreCaptureQualityGateState {
   const [state, setState] = useState<PreCaptureQualityGateState>(DEFAULT_PENDING_STATE);
   const landmarkerRef = useRef<FaceLandmarker | null>(null);
@@ -444,9 +445,9 @@ export function usePreCaptureQualityGate(
     };
   }, [isActive]);
 
-  // Throttled ~9 FPS edge-CV analysis loop
+  // Throttled ~9 FPS edge-CV analysis loop (pauses cleanly without tearing down FaceLandmarker)
   useEffect(() => {
-    if (!isActive) return;
+    if (!isActive || isPaused) return;
 
     if (!canvasRef.current && typeof document !== 'undefined') {
       const c = document.createElement('canvas');
@@ -465,86 +466,121 @@ export function usePreCaptureQualityGate(
       }
     }
 
-    const timer = window.setInterval(() => {
-      if (typeof document !== 'undefined' && document.hidden) return;
-      const videoEl = videoRef.current;
-      if (!videoEl || videoEl.readyState < 2 || videoEl.videoWidth <= 0 || videoEl.videoHeight <= 0) {
-        return;
-      }
+    let cancelled = false;
+    let timerId: number | undefined;
 
-      // 1. Canvas ambient lighting analysis
-      let lighting: LightingTelemetry = DEFAULT_PENDING_STATE.lighting;
-      if (ctx) {
-        try {
-          ctx.drawImage(videoEl, 0, 0, SAMPLE_WIDTH, SAMPLE_HEIGHT);
-          const frame = ctx.getImageData(0, 0, SAMPLE_WIDTH, SAMPLE_HEIGHT);
-          lighting = analyzeFrameLighting(frame.data);
-        } catch {
-          // Keep previous or pending lighting if canvas read fails transiently
+    const scheduleNext = () => {
+      if (cancelled) return;
+      timerId = window.setTimeout(runTick, ANALYSIS_INTERVAL_MS);
+    };
+
+    const runTick = () => {
+      if (cancelled) return;
+      try {
+        if (typeof document !== 'undefined' && document.hidden) return;
+        const videoEl = videoRef.current;
+        if (!videoEl || videoEl.readyState < 2 || videoEl.videoWidth <= 0 || videoEl.videoHeight <= 0) {
+          return;
         }
-      }
 
-      const isLite = isLiteModeRef.current;
-      const isLoading = isModelLoadingRef.current;
+        // 1. Canvas ambient lighting analysis
+        let lighting: LightingTelemetry = DEFAULT_PENDING_STATE.lighting;
+        if (ctx) {
+          try {
+            ctx.drawImage(videoEl, 0, 0, SAMPLE_WIDTH, SAMPLE_HEIGHT);
+            const frame = ctx.getImageData(0, 0, SAMPLE_WIDTH, SAMPLE_HEIGHT);
+            lighting = analyzeFrameLighting(frame.data);
+          } catch {
+            // Keep previous or pending lighting if canvas read fails transiently
+          }
+        }
 
-      // 2. MediaPipe head-pose & eye visibility analysis (or LITE MODE fallback)
-      let headPose: HeadPoseTelemetry;
-      let eyeVisibility: EyeVisibilityTelemetry;
+        const isLite = isLiteModeRef.current;
+        const isLoading = isModelLoadingRef.current;
 
-      if (isLite) {
-        headPose = {
-          status: 'lite',
-          code: 'lite_mode',
-          yaw: null,
-          pitch: null,
-          roll: null,
-          formatted: 'LITE MODE',
-        };
-        eyeVisibility = {
-          status: 'lite',
-          code: 'lite_mode',
-          leftEar: null,
-          rightEar: null,
-        };
-      } else if (landmarkerRef.current) {
-        try {
-          const ts = Math.max(lastTimestampRef.current + 1, Math.round(Date.now()));
-          lastTimestampRef.current = ts;
-          const result = landmarkerRef.current.detectForVideo(videoEl, ts);
-          const landmarks = result.faceLandmarks?.[0];
-          const matrix = result.facialTransformationMatrixes?.[0];
+        // 2. MediaPipe head-pose & eye visibility analysis (or LITE MODE fallback)
+        let headPose: HeadPoseTelemetry;
+        let eyeVisibility: EyeVisibilityTelemetry;
 
-          headPose = extractHeadPoseEuler(matrix, landmarks);
-          eyeVisibility = evaluateEyeVisibility(landmarks);
-        } catch {
+        if (isLite) {
+          headPose = {
+            status: 'lite',
+            code: 'lite_mode',
+            yaw: null,
+            pitch: null,
+            roll: null,
+            formatted: 'LITE MODE',
+          };
+          eyeVisibility = {
+            status: 'lite',
+            code: 'lite_mode',
+            leftEar: null,
+            rightEar: null,
+          };
+        } else if (landmarkerRef.current) {
+          try {
+            const ts = Math.max(lastTimestampRef.current + 1, Math.round(Date.now()));
+            lastTimestampRef.current = ts;
+            const result = landmarkerRef.current.detectForVideo(videoEl, ts);
+            const landmarks = result.faceLandmarks?.[0];
+            const matrix = result.facialTransformationMatrixes?.[0];
+
+            headPose = extractHeadPoseEuler(matrix, landmarks);
+            eyeVisibility = evaluateEyeVisibility(landmarks);
+          } catch {
+            headPose = DEFAULT_PENDING_STATE.headPose;
+            eyeVisibility = DEFAULT_PENDING_STATE.eyeVisibility;
+          }
+        } else {
           headPose = DEFAULT_PENDING_STATE.headPose;
           eyeVisibility = DEFAULT_PENDING_STATE.eyeVisibility;
         }
-      } else {
-        headPose = DEFAULT_PENDING_STATE.headPose;
-        eyeVisibility = DEFAULT_PENDING_STATE.eyeVisibility;
+
+        const allPassed = isLite
+          ? lighting.status === 'pass'
+          : lighting.status === 'pass' &&
+            headPose.status === 'pass' &&
+            eyeVisibility.status === 'pass';
+
+        setState((prev) => {
+          if (
+            prev.allPassed === allPassed &&
+            prev.isModelLoading === isLoading &&
+            prev.isLiteMode === isLite &&
+            prev.lighting.code === lighting.code &&
+            prev.lighting.meanLuminance === lighting.meanLuminance &&
+            prev.lighting.overexposedRatio === lighting.overexposedRatio &&
+            prev.headPose.code === headPose.code &&
+            prev.headPose.yaw === headPose.yaw &&
+            prev.headPose.pitch === headPose.pitch &&
+            prev.headPose.roll === headPose.roll &&
+            prev.eyeVisibility.code === eyeVisibility.code &&
+            prev.eyeVisibility.leftEar === eyeVisibility.leftEar &&
+            prev.eyeVisibility.rightEar === eyeVisibility.rightEar
+          ) {
+            return prev;
+          }
+          return {
+            lighting,
+            headPose,
+            eyeVisibility,
+            allPassed,
+            isModelLoading: isLoading,
+            isLiteMode: isLite,
+          };
+        });
+      } finally {
+        scheduleNext();
       }
+    };
 
-      const allPassed = isLite
-        ? lighting.status === 'pass'
-        : lighting.status === 'pass' &&
-          headPose.status === 'pass' &&
-          eyeVisibility.status === 'pass';
-
-      setState({
-        lighting,
-        headPose,
-        eyeVisibility,
-        allPassed,
-        isModelLoading: isLoading,
-        isLiteMode: isLite,
-      });
-    }, ANALYSIS_INTERVAL_MS);
+    scheduleNext();
 
     return () => {
-      window.clearInterval(timer);
+      cancelled = true;
+      if (timerId !== undefined) window.clearTimeout(timerId);
     };
-  }, [isActive, videoRef]);
+  }, [isActive, isPaused, videoRef]);
 
   return state;
 }

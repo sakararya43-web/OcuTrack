@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import { ClipboardList, ShieldAlert, CheckCircle2, Video, ArrowRight } from 'lucide-react';
 import { getPatients } from '../services/patientService';
-import { createAssessment } from '../services/assessmentService';
+import { createAssessment, saveAssessmentSessionContext } from '../services/assessmentService';
 import { Patient, CreateAssessmentPayload, AssessmentSummary } from '../types/api';
 import { PROTOCOL_VERSION } from '../lib/constants';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
@@ -107,6 +107,24 @@ export const NewAssessmentPage: React.FC = () => {
 
     try {
       const result = await createAssessment(payload);
+      const patientRecord = patients.find((p) => p.patient_id === selectedPatientId);
+      saveAssessmentSessionContext({
+        assessment_id: result.assessment_id,
+        patient_id: payload.patient_id,
+        protocol_version: payload.protocol_version,
+        test_type: payload.test_type,
+        device_metadata: payload.device_metadata,
+        lighting_metadata: payload.lighting_metadata,
+        patient: patientRecord
+          ? {
+              patient_id: patientRecord.patient_id,
+              pseudonymous_code: patientRecord.pseudonymous_code,
+              age_band: patientRecord.age_band,
+              context_notes: patientRecord.context_notes,
+              consent_purpose: patientRecord.consent_purpose,
+            }
+          : undefined,
+      });
       soundFx.playSuccess();
       setCreatedAssessment(result);
     } catch (err: unknown) {

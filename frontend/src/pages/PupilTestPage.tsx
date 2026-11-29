@@ -32,7 +32,14 @@ import {
   buildCalibrationUploadMetadata,
 } from '../components/capture/CalibrationCheck';
 import { SampleVideoFallback } from '../components/capture/SampleVideoFallback';
-import { getAssessment, triggerAnalysis, uploadPupilVideo } from '../services/assessmentService';
+import {
+  getAssessment,
+  recoverAssessmentSession,
+  saveAssessmentSessionContext,
+  triggerAnalysis,
+  uploadPupilVideo,
+  withAssessmentRecovery,
+} from '../services/assessmentService';
 import { PROTOCOL_VERSION } from '../lib/constants';
 import { ErrorAlert } from '../components/common/ErrorAlert';
 import { ApiClientError } from '../services/apiClient';
@@ -57,12 +64,35 @@ export const PupilTestPage: React.FC = () => {
     if (!assessmentId) return;
     getAssessment(assessmentId)
       .then((detail) => {
-        if (detail.test_type === 'pupil_reflex' || detail.test_type === 'smooth_pursuit' || detail.test_type === 'both') {
-          setTestType(detail.test_type);
-        }
+        const resolvedType =
+          detail.test_type === 'pupil_reflex' ||
+          detail.test_type === 'smooth_pursuit' ||
+          detail.test_type === 'both'
+            ? detail.test_type
+            : 'both';
+        setTestType(resolvedType);
+        saveAssessmentSessionContext({
+          assessment_id: detail.assessment_id,
+          patient_id: detail.patient_id,
+          protocol_version: detail.protocol_version,
+          test_type: resolvedType,
+        });
       })
-      .catch(() => {
-        // Default to 'both' if lookup fails
+      .catch(async (err: unknown) => {
+        if (err instanceof ApiClientError && err.status === 404) {
+          try {
+            const recovered = await recoverAssessmentSession(assessmentId);
+            if (
+              recovered.test_type === 'pupil_reflex' ||
+              recovered.test_type === 'smooth_pursuit' ||
+              recovered.test_type === 'both'
+            ) {
+              setTestType(recovered.test_type);
+            }
+          } catch {
+            // Default to 'both' and retry recovery during upload
+          }
+        }
       });
   }, [assessmentId]);
 
@@ -73,11 +103,6 @@ export const PupilTestPage: React.FC = () => {
     maxDurationSeconds: TARGET_DURATION_S,
     videoBitsPerSecond: camera.captureProfile === 'rural_clinic' ? 750_000 : 1_500_000,
   });
-  const isQualityGateActive =
-    camera.isCameraActive && !recorder.recordedVideo && !recorder.isRecording && !isFallbackMode;
-  const qualityGate = usePreCaptureQualityGate(camera.videoRef, isQualityGateActive);
-  const isPreCaptureReady = qualityGate.allPassed || qualityGateOverridden;
-
   const { countdown, isCountingDown, start: startCountdown } = useCountdown({
     seconds: 3,
     onTick: () => soundFx.playTick(),
@@ -88,6 +113,15 @@ export const PupilTestPage: React.FC = () => {
       }
     },
   });
+
+  const isQualityGateActive =
+    camera.isCameraActive && !recorder.recordedVideo && !recorder.isRecording && !isFallbackMode;
+  const qualityGate = usePreCaptureQualityGate(
+    camera.videoRef,
+    isQualityGateActive,
+    isCountingDown
+  );
+  const isPreCaptureReady = qualityGate.allPassed || qualityGateOverridden;
 
   // Schedule diffuse screen flash stimulus at 5-second mark
   useEffect(() => {
@@ -157,7 +191,7 @@ export const PupilTestPage: React.FC = () => {
 
     try {
       const onsetMs = isFallbackMode ? 2000 : 5000;
-      await uploadPupilVideo(assessmentId, recordedVideo.blob, {
+      const uploadMetadata = {
         is_fallback_benchmark: isFallbackMode,
         stimulus_onset_ms: onsetMs,
         stimulus_onset_seconds: onsetMs / 1000,
@@ -167,14 +201,25 @@ export const PupilTestPage: React.FC = () => {
         source: isFallbackMode ? 'synthetic_benchmark' : 'webcam_live',
         ...buildCalibrationUploadMetadata(calibrationResult, isFallbackMode),
         ...buildPreCaptureQualityMetadata(qualityGate, qualityGateOverridden, isFallbackMode),
-      });
+      };
+
+      const { assessmentId: resolvedAssessmentId } = await withAssessmentRecovery(
+        assessmentId,
+        testType,
+        async (targetId) => {
+          await uploadPupilVideo(targetId, recordedVideo.blob, uploadMetadata);
+          if (testType === 'pupil_reflex') {
+            await triggerAnalysis(targetId);
+          }
+        }
+      );
+
       if (testType === 'pupil_reflex') {
-        await triggerAnalysis(assessmentId);
         soundFx.playSuccess();
-        navigate(`/assessments/${assessmentId}/processing`);
+        navigate(`/assessments/${resolvedAssessmentId}/processing`);
       } else {
         soundFx.playSuccess();
-        navigate(`/assessments/${assessmentId}/pursuit-test`);
+        navigate(`/assessments/${resolvedAssessmentId}/pursuit-test`);
       }
     } catch (err: unknown) {
       if (err instanceof ApiClientError) {
