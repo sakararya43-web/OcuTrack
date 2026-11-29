@@ -116,8 +116,8 @@ class PupilTracker:
             if eye_side == EyeSide.RIGHT.value
             else face_res.left_iris_diameter_px
         )
-        max_diam_override = (
-            iris_diam_px * 0.78
+        iris_prior_px = (
+            iris_diam_px
             if iris_diam_px is not None and iris_diam_px > 6.0 and face_res.detector_backend == "mediapipe"
             else None
         )
@@ -125,7 +125,7 @@ class PupilTracker:
         crop_cx, crop_cy, diameter, conf, is_valid_seg, seg_err = self.segmenter.segment(
             crop,
             expected_diameter=expected_diam,
-            max_diameter_override=max_diam_override,
+            iris_diameter_px=iris_prior_px,
         )
         if not is_valid_seg or crop_cx is None or crop_cy is None or diameter is None:
             m = PupilMeasurement(

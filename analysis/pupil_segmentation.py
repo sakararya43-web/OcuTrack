@@ -50,6 +50,7 @@ class PupilSegmenter:
         eye_crop: np.ndarray,
         expected_diameter: Optional[float] = None,
         max_diameter_override: Optional[float] = None,
+        iris_diameter_px: Optional[float] = None,
     ) -> Tuple[Optional[float], Optional[float], Optional[float], float, bool, Optional[str]]:
         """Segments pupil within eye crop.
 
@@ -57,8 +58,9 @@ class PupilSegmenter:
             eye_crop: Cropped eye BGR or grayscale image.
             expected_diameter: Optional temporal prior (in original crop pixels) to stabilize
                 multi-threshold selection across consecutive frames.
-            max_diameter_override: Optional anatomical upper bound (e.g. 0.78 * iris_diameter_px)
-                preventing segmentation from latching onto the full iris.
+            max_diameter_override: Optional hard anatomical upper bound in pixels.
+            iris_diameter_px: Optional MediaPipe iris diameter in pixels. Used as a soft
+                score prior favoring pupil cores <= 0.75 * iris while capping at 1.15 * iris.
 
         Returns:
             (crop_center_x, crop_center_y, pupil_diameter, confidence, is_valid, error_reason)
@@ -177,6 +179,16 @@ class PupilSegmenter:
                 cand_diam = (math.sqrt(4.0 * area / math.pi)) / scale
                 if max_diameter_override is not None and cand_diam > max_diameter_override:
                     continue
+                if iris_diameter_px is not None and iris_diameter_px > 6.0 and cand_diam > iris_diameter_px * 1.15:
+                    continue
+
+                # Iris-to-pupil soft prior: favor true dark pupil core inside iris without hard-rejecting dilated pupils
+                iris_prior_score = 0.0
+                if iris_diameter_px is not None and iris_diameter_px > 6.0:
+                    if cand_diam <= iris_diameter_px * 0.75:
+                        iris_prior_score = 0.15
+                    elif cand_diam > iris_diameter_px * 0.85:
+                        iris_prior_score = -0.25
 
                 # Temporal size consistency bonus/penalty prevents jumping between pupil and iris
                 size_prior_score = 0.0
@@ -190,6 +202,7 @@ class PupilSegmenter:
                     + (center_score * 0.25)
                     + (darkness_score * 0.35)
                     + size_prior_score
+                    + iris_prior_score
                     - border_penalty
                 )
 
@@ -228,6 +241,8 @@ class PupilSegmenter:
         max_allowed_diam = orig_min_dim * 0.85
         if max_diameter_override is not None:
             max_allowed_diam = min(max_allowed_diam, max_diameter_override)
+        if iris_diameter_px is not None and iris_diameter_px > 6.0:
+            max_allowed_diam = min(max_allowed_diam, iris_diameter_px * 1.15)
         if diameter < 2.5 or diameter > max_allowed_diam:
             return None, None, None, 0.0, False, "pupil_dimensions_out_of_bounds"
 

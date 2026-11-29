@@ -245,7 +245,7 @@ export async function triggerAnalysis(assessmentId: string): Promise<AssessmentD
     {
       method: 'POST',
     },
-    120000 // Extended 120s timeout for synchronous CV/ML video analysis
+    120000 // Extended 120s timeout for MediaPipe + OpenCV analysis on dual video streams
   );
 }
 
