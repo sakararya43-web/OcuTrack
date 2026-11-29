@@ -50,12 +50,12 @@
 
       <!-- Navigation Tabs -->
       <nav class="flex flex-wrap gap-2 pt-3" id="tabNav">
-        <button onclick="switchTab('overview')" class="tab-btn active px-3.5 py-1.5 rounded-lg text-xs border border-slate-700 bg-slate-800 text-slate-300 transition-all">🚀 The Big Picture</button>
-        <button onclick="switchTab('sim')" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs border border-slate-700 bg-slate-800 text-slate-300 transition-all">⚡ Live Eye Simulator</button>
-        <button onclick="switchTab('ruler')" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs border border-slate-700 bg-slate-800 text-slate-300 transition-all">📏 The 11.7mm Iris Ruler</button>
-        <button onclick="switchTab('biometrics')" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs border border-slate-700 bg-slate-800 text-slate-300 transition-all">📊 Biometrics Decoder</button>
-        <button onclick="switchTab('delta')" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs border border-slate-700 bg-slate-800 text-slate-300 transition-all">⏳ Personal Baseline (Δ)</button>
-        <button onclick="switchTab('privacy')" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs border border-slate-700 bg-slate-800 text-slate-300 transition-all">🔒 Data & Privacy</button>
+        <button data-tab="overview" onclick="switchTab('overview', this)" class="tab-btn active px-3.5 py-1.5 rounded-lg text-xs border border-slate-700 bg-slate-800 text-slate-300 transition-all">🚀 The Big Picture</button>
+        <button data-tab="sim" onclick="switchTab('sim', this)" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs border border-slate-700 bg-slate-800 text-slate-300 transition-all">⚡ Live Eye Simulator</button>
+        <button data-tab="ruler" onclick="switchTab('ruler', this)" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs border border-slate-700 bg-slate-800 text-slate-300 transition-all">📏 The 11.7mm Iris Ruler</button>
+        <button data-tab="biometrics" onclick="switchTab('biometrics', this)" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs border border-slate-700 bg-slate-800 text-slate-300 transition-all">📊 Biometrics Decoder</button>
+        <button data-tab="delta" onclick="switchTab('delta', this)" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs border border-slate-700 bg-slate-800 text-slate-300 transition-all">⏳ Personal Baseline (Δ)</button>
+        <button data-tab="privacy" onclick="switchTab('privacy', this)" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs border border-slate-700 bg-slate-800 text-slate-300 transition-all">🔒 Data & Privacy</button>
       </nav>
     </header>
 
@@ -426,15 +426,158 @@
 
   </div>
 
+  <!-- Small Floating Guide Box (appears on every page open) -->
+  <aside id="guideBox" role="dialog" aria-label="Interactive Explainer Guide" class="fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] max-w-sm bg-slate-900/95 backdrop-blur-md border border-sky-500/40 rounded-xl shadow-2xl shadow-slate-950/80 p-4 space-y-3 transition-all duration-200">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-sky-500/20 text-sky-400 text-xs font-bold">?</span>
+        <span class="text-xs font-bold text-white tracking-tight">Quick Guide</span>
+        <span id="guideStepBadge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-sky-400 border border-slate-700">1 / 6</span>
+      </div>
+      <button onclick="skipGuide()" class="text-[11px] font-medium text-slate-400 hover:text-white px-2 py-0.5 rounded hover:bg-slate-800 transition-colors" title="Skip guide">
+        Skip
+      </button>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden">
+      <div id="guideProgressBar" class="h-full bg-sky-400 transition-all duration-200" style="width: 16.67%;"></div>
+    </div>
+
+    <div class="space-y-1">
+      <h4 id="guideTitle" class="text-xs font-bold text-sky-300">🚀 The Big Picture</h4>
+      <p id="guideDesc" class="text-xs text-slate-300 leading-relaxed">
+        Start here to see how OcuTrack turns a standard webcam into an eye-reflex measurement tool in 20 seconds.
+      </p>
+    </div>
+
+    <div class="flex items-center justify-between pt-1 border-t border-slate-800">
+      <button onclick="skipGuide()" class="text-[11px] text-slate-400 hover:text-slate-200 underline underline-offset-2 transition-colors">
+        Skip tour
+      </button>
+      <div class="flex items-center gap-2">
+        <button id="guidePrevBtn" onclick="prevGuideStep()" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-medium border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors">
+          ← Back
+        </button>
+        <button id="guideNextBtn" onclick="nextGuideStep()" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-sky-500 text-slate-900 hover:bg-sky-400 active:scale-95 transition-all">
+          Next →
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Reopen Guide Pill (shown after skipping/finishing) -->
+  <button id="guideReopenBtn" onclick="openGuide()" class="hidden fixed bottom-4 right-4 z-50 px-3 py-1.5 rounded-full bg-slate-800/95 hover:bg-slate-700 border border-sky-500/40 text-xs font-semibold text-sky-400 shadow-lg transition-all flex items-center gap-1.5">
+    <span>?</span>
+    <span>Guide</span>
+  </button>
+
   <!-- Interactive JavaScript Logic -->
   <script>
     // Tab switching
-    function switchTab(tabId) {
+    function switchTab(tabId, btnEl) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
       document.getElementById('tab-' + tabId).classList.remove('hidden');
-      event.target.classList.add('active');
+      const targetBtn = btnEl || document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+      if (targetBtn) targetBtn.classList.add('active');
+
+      // Keep guide box synced if user clicks a tab manually
+      const idx = guideSteps.findIndex(s => s.tab === tabId);
+      if (idx !== -1 && idx !== currentGuideStep) {
+        currentGuideStep = idx;
+        renderGuideStep();
+      }
     }
+
+    // Small Guide Box (always appears on page load; can be skipped)
+    const guideSteps = [
+      {
+        tab: 'overview',
+        title: '🚀 The Big Picture',
+        desc: 'Start here to see how OcuTrack turns a standard webcam into an eye-reflex measurement tool in 20 seconds.'
+      },
+      {
+        tab: 'sim',
+        title: '⚡ Live Eye Simulator',
+        desc: 'Trigger the White Screen Flash or toggle Smooth Pursuit dot tracking to watch pupil reflexes in action.'
+      },
+      {
+        tab: 'ruler',
+        title: '📏 The 11.7mm Iris Ruler',
+        desc: 'Drag the camera distance slider to see how OcuTrack converts webcam pixels into real millimeters.'
+      },
+      {
+        tab: 'biometrics',
+        title: '📊 Biometrics Decoder',
+        desc: 'Click any metric card to inspect its cranial nerve pathway and clinical delta threshold.'
+      },
+      {
+        tab: 'delta',
+        title: '⏳ Personal Baseline (Δ)',
+        desc: 'Move the follow-up slider to see how OcuTrack compares your current visit against your own baseline.'
+      },
+      {
+        tab: 'privacy',
+        title: '🔒 Data & Privacy',
+        desc: 'Explore the 3-tier data model and test the "Burn After Reading" ephemeral video erasure simulator.'
+      }
+    ];
+
+    let currentGuideStep = 0;
+
+    function renderGuideStep() {
+      const step = guideSteps[currentGuideStep];
+      document.getElementById('guideStepBadge').innerText = `${currentGuideStep + 1} / ${guideSteps.length}`;
+      document.getElementById('guideProgressBar').style.width = `${((currentGuideStep + 1) / guideSteps.length) * 100}%`;
+      document.getElementById('guideTitle').innerText = step.title;
+      document.getElementById('guideDesc').innerText = step.desc;
+
+      const prevBtn = document.getElementById('guidePrevBtn');
+      const nextBtn = document.getElementById('guideNextBtn');
+
+      if (currentGuideStep === 0) {
+        prevBtn.classList.add('hidden');
+      } else {
+        prevBtn.classList.remove('hidden');
+      }
+
+      nextBtn.innerText = currentGuideStep === guideSteps.length - 1 ? 'Done ✓' : 'Next →';
+    }
+
+    function nextGuideStep() {
+      if (currentGuideStep < guideSteps.length - 1) {
+        currentGuideStep++;
+        switchTab(guideSteps[currentGuideStep].tab);
+        renderGuideStep();
+      } else {
+        skipGuide();
+      }
+    }
+
+    function prevGuideStep() {
+      if (currentGuideStep > 0) {
+        currentGuideStep--;
+        switchTab(guideSteps[currentGuideStep].tab);
+        renderGuideStep();
+      }
+    }
+
+    function skipGuide() {
+      document.getElementById('guideBox').classList.add('hidden');
+      document.getElementById('guideReopenBtn').classList.remove('hidden');
+    }
+
+    function openGuide() {
+      document.getElementById('guideReopenBtn').classList.add('hidden');
+      document.getElementById('guideBox').classList.remove('hidden');
+      renderGuideStep();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      currentGuideStep = 0;
+      openGuide();
+    });
 
     // TAB 2: Pupil & Pursuit Simulator
     let isFlashing = false;
