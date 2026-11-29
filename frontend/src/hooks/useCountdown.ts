@@ -35,13 +35,21 @@ export function useCountdown({
   const start = useCallback(() => {
     if (countdownRef.current !== null) return;
     if (seconds <= 0) {
-      onCompleteRef.current();
+      try {
+        onCompleteRef.current();
+      } catch {
+        // Ignore callback errors
+      }
       return;
     }
     endTimeRef.current = Date.now() + seconds * 1000;
     countdownRef.current = seconds;
-    onTickRef.current?.(seconds);
     setCountdown(seconds);
+    try {
+      onTickRef.current?.(seconds);
+    } catch {
+      // Never let audio/tick callback block countdown start
+    }
   }, [seconds]);
 
   const cancel = useCallback(() => {
@@ -53,30 +61,51 @@ export function useCountdown({
   const isCountingDown = countdown !== null;
 
   useEffect(() => {
-    if (!isCountingDown) return;
+    if (!isCountingDown) {
+      endTimeRef.current = null;
+      countdownRef.current = null;
+      return;
+    }
+
+    if (endTimeRef.current === null) {
+      endTimeRef.current = Date.now() + (countdownRef.current ?? seconds) * 1000;
+    }
 
     const interval = window.setInterval(() => {
-      if (endTimeRef.current === null) return;
+      if (endTimeRef.current === null) {
+        window.clearInterval(interval);
+        countdownRef.current = null;
+        setCountdown(null);
+        return;
+      }
       const remainingMs = endTimeRef.current - Date.now();
       if (remainingMs <= 0) {
         window.clearInterval(interval);
         endTimeRef.current = null;
         countdownRef.current = null;
         setCountdown(null);
-        onCompleteRef.current();
+        try {
+          onCompleteRef.current();
+        } catch {
+          // Never leave countdown stuck if completion handler throws
+        }
         return;
       }
 
       const next = Math.ceil(remainingMs / 1000);
       if (next !== countdownRef.current) {
         countdownRef.current = next;
-        onTickRef.current?.(next);
         setCountdown(next);
+        try {
+          onTickRef.current?.(next);
+        } catch {
+          // Never let tick callback stall subsequent ticks
+        }
       }
     }, 100);
 
     return () => window.clearInterval(interval);
-  }, [isCountingDown]);
+  }, [isCountingDown, seconds]);
 
   useEffect(() => {
     return () => {

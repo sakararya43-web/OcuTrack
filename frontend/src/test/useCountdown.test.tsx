@@ -283,4 +283,47 @@ describe('useCountdown & Recording Countdown Flow', () => {
     expect(screen.queryByText(/Synchronizing target sweep/i)).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Stop Pursuit Recording/i })).toBeInTheDocument();
   });
+
+  it('does not stall countdown if onTick throws an error', () => {
+    const onComplete = vi.fn();
+
+    const FaultyTickHarness: React.FC = () => {
+      const { countdown, start } = useCountdown({
+        seconds: 3,
+        onTick: () => {
+          throw new Error('AudioContext blocked');
+        },
+        onComplete,
+      });
+
+      return (
+        <div>
+          <span data-testid="faulty-count">{countdown === null ? 'idle' : countdown}</span>
+          <button type="button" onClick={start}>
+            Start
+          </button>
+        </div>
+      );
+    };
+
+    render(<FaultyTickHarness />);
+    fireEvent.click(screen.getByText('Start'));
+    expect(screen.getByTestId('faulty-count')).toHaveTextContent('3');
+
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(screen.getByTestId('faulty-count')).toHaveTextContent('2');
+
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(screen.getByTestId('faulty-count')).toHaveTextContent('1');
+
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(screen.getByTestId('faulty-count')).toHaveTextContent('idle');
+    expect(onComplete).toHaveBeenCalledTimes(1);
+  });
 });

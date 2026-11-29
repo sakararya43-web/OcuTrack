@@ -15,29 +15,45 @@ export const ProcessingPage: React.FC = () => {
   const pipelineStages = dict.processingPage.stages;
 
   const [assessment, setAssessment] = useState<AssessmentDetail | null>(null);
-  const [error, setError] = useState<{ message: string; isUnavailable: boolean } | null>(null);
+  const [error, setError] = useState<{ message: string; isUnavailable: boolean; isNotFound?: boolean } | null>(null);
   const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
   const [isRetrying, setIsRetrying] = useState<boolean>(false);
 
   const pollIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
+  const stopTimers = () => {
+    if (pollIntervalRef.current) {
+      clearInterval(pollIntervalRef.current);
+      pollIntervalRef.current = null;
+    }
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  };
+
   const fetchStatus = async () => {
     if (!assessmentId) return;
     try {
       const data = await getAssessment(assessmentId);
+      setError(null);
       setAssessment(data);
 
       if (data.status === 'complete' || data.status === 'failed') {
-        if (pollIntervalRef.current) clearInterval(pollIntervalRef.current);
-        if (timerRef.current) clearInterval(timerRef.current);
+        stopTimers();
         if (data.status === 'complete') {
           soundFx.playSuccess();
         }
       }
     } catch (err: unknown) {
       if (err instanceof ApiClientError) {
-        setError({ message: err.message, isUnavailable: err.isUnavailable });
+        if (err.status === 404) {
+          stopTimers();
+          setError({ message: err.message, isUnavailable: false, isNotFound: true });
+        } else {
+          setError({ message: err.message, isUnavailable: err.isUnavailable });
+        }
       } else if (err instanceof Error) {
         setError({ message: err.message, isUnavailable: false });
       } else {
@@ -79,7 +95,12 @@ export const ProcessingPage: React.FC = () => {
       }
     } catch (err: unknown) {
       if (err instanceof ApiClientError) {
-        setError({ message: err.message, isUnavailable: err.isUnavailable });
+        if (err.status === 404) {
+          stopTimers();
+          setError({ message: err.message, isUnavailable: false, isNotFound: true });
+        } else {
+          setError({ message: err.message, isUnavailable: err.isUnavailable });
+        }
       } else {
         setError({ message: t('processingPage.retryError'), isUnavailable: false });
       }
@@ -120,11 +141,32 @@ export const ProcessingPage: React.FC = () => {
         </div>
 
         {error && (
-          <ErrorAlert
-            message={error.message}
-            isUnavailable={error.isUnavailable}
-            onRetry={fetchStatus}
-          />
+          <div className="space-y-3">
+            <ErrorAlert
+              message={error.message}
+              isUnavailable={error.isUnavailable}
+              onRetry={error.isNotFound ? undefined : fetchStatus}
+            />
+            {error.isNotFound && (
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Link
+                  to="/assessments/new"
+                  onClick={() => soundFx.playClick()}
+                  className="btn-editorial-primary rounded-[2px]"
+                >
+                  <span>{t('processingPage.startNewTest')}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  to="/reports"
+                  onClick={() => soundFx.playClick()}
+                  className="btn-editorial-secondary rounded-[2px]"
+                >
+                  <span>{t('nav.reports')}</span>
+                </Link>
+              </div>
+            )}
+          </div>
         )}
 
         {/* Hairline Stage Checklist */}

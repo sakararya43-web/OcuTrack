@@ -153,7 +153,7 @@ export const AssessmentReportPage: React.FC = () => {
   const [patients, setPatients] = useState<Patient[]>([]);
   const [patientVisits, setPatientVisits] = useState<AssessmentSummary[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<{ message: string; isUnavailable: boolean } | null>(null);
+  const [error, setError] = useState<{ message: string; isUnavailable: boolean; isNotFound?: boolean } | null>(null);
   const [isTriggeringAnalysis, setIsTriggeringAnalysis] = useState<boolean>(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [simpleMode, setSimpleMode] = useState<boolean>(true);
@@ -186,7 +186,11 @@ export const AssessmentReportPage: React.FC = () => {
       }
     } catch (err: unknown) {
       if (err instanceof ApiClientError) {
-        setError({ message: err.message, isUnavailable: err.isUnavailable });
+        setError({
+          message: err.message,
+          isUnavailable: err.isUnavailable,
+          isNotFound: err.status === 404,
+        });
       } else if (err instanceof Error) {
         setError({ message: err.message, isUnavailable: false });
       } else {
@@ -281,8 +285,32 @@ export const AssessmentReportPage: React.FC = () => {
         <ErrorAlert
           message={error?.message || t('reportPage.notRetrieved')}
           isUnavailable={error?.isUnavailable}
-          onRetry={fetchReport}
+          onRetry={error?.isNotFound ? undefined : fetchReport}
         />
+        {error?.isNotFound && (
+          <div className="panel-folio p-5 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-xs text-[#52555A] font-sans leading-relaxed max-w-xl">
+              This assessment session is no longer stored on the backend (for example, after a server restart or database reset). Start a new assessment or open an existing report from the directory.
+            </p>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Link
+                to="/assessments/new"
+                onClick={() => soundFx.playClick()}
+                className="btn-editorial-primary rounded-[2px]"
+              >
+                <span>{t('processingPage.startNewTest')}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                to="/reports"
+                onClick={() => soundFx.playClick()}
+                className="btn-editorial-secondary rounded-[2px]"
+              >
+                <span>{t('nav.reports')}</span>
+              </Link>
+            </div>
+          </div>
+        )}
       </div>
     );
   }

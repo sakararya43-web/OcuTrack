@@ -89,4 +89,34 @@ describe('ProcessingPage', () => {
     expect(screen.getByText('94.0%')).toBeInTheDocument();
     expect(screen.getByText('Minor blink detected at 8.2s')).toBeInTheDocument();
   });
+
+  it('stops polling and shows recovery actions instead of Retry Request loop on 404', async () => {
+    const missingId = 'cca05fed-04ef-4266-968b-a80d65f782c5';
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 404,
+      statusText: 'Not Found',
+      json: async () => ({ detail: `Assessment with ID '${missingId}' not found.` }),
+    });
+
+    render(
+      <MemoryRouter
+        initialEntries={[`/assessments/${missingId}/processing`]}
+        future={{
+          v7_startTransition: true,
+          v7_relativeSplatPath: true,
+        }}
+      >
+        <Routes>
+          <Route path="/assessments/:assessmentId/processing" element={<ProcessingPage />} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    expect(
+      await screen.findByText(`Assessment with ID '${missingId}' not found.`)
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Retry Request/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Start New Test/i })).toBeInTheDocument();
+  });
 });

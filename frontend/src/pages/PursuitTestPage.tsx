@@ -73,12 +73,12 @@ export const PursuitTestPage: React.FC = () => {
       setIsTargetActive(false);
     },
   });
-  const { countdown, isCountingDown, start: startCountdown } = useCountdown({
+  const { countdown, isCountingDown, start: startCountdown, cancel: cancelCountdown } = useCountdown({
     seconds: 3,
     onTick: () => soundFx.playTick(),
     onComplete: () => {
       const activeStream = camera.getStream();
-      if (activeStream && recorder.startRecording(activeStream)) {
+      if (recorder.startRecording(activeStream as MediaStream)) {
         setIsTargetActive(true);
       }
     },
@@ -96,10 +96,13 @@ export const PursuitTestPage: React.FC = () => {
   // Reset calibration and quality override whenever live camera stream stops or disconnects
   useEffect(() => {
     if (!camera.isCameraActive) {
+      if (isCountingDown) {
+        cancelCountdown();
+      }
       setCalibrationResult(null);
       setQualityGateOverridden(false);
     }
-  }, [camera.isCameraActive]);
+  }, [camera.isCameraActive, isCountingDown, cancelCountdown]);
 
   const handleStartCountdown = async () => {
     if (isStartingRef.current || isCountingDown || camera.isLoading) return;

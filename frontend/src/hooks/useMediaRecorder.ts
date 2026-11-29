@@ -32,9 +32,12 @@ export interface UseMediaRecorderReturn {
 }
 
 const CANDIDATE_MIME_TYPES = [
+  'video/webm;codecs=vp9',
+  'video/webm;codecs=vp8',
+  'video/webm',
   'video/webm;codecs=vp9,opus',
   'video/webm;codecs=vp8,opus',
-  'video/webm',
+  'video/mp4;codecs=avc1',
   'video/mp4;codecs=avc1,mp4a.40.2',
   'video/mp4',
 ];
@@ -213,7 +216,31 @@ export function useMediaRecorder(options: UseMediaRecorderOptions = {}): UseMedi
       };
 
       // Request data chunks every 1000ms for continuous streaming and progressive sizing
-      recorder.start(1000);
+      try {
+        recorder.start(1000);
+      } catch (startErr: unknown) {
+        // Retry with bare MediaRecorder(stream) if codec/bitrate options were rejected at start()
+        try {
+          const fallbackRecorder = new MediaRecorder(stream);
+          fallbackRecorder.ondataavailable = recorder.ondataavailable;
+          fallbackRecorder.onerror = recorder.onerror;
+          fallbackRecorder.onstop = recorder.onstop;
+          recorder = fallbackRecorder;
+          mediaRecorderRef.current = fallbackRecorder;
+          chosenMimeTypeRef.current = fallbackRecorder.mimeType || '';
+          fallbackRecorder.start(1000);
+        } catch (fallbackStartErr: unknown) {
+          mediaRecorderRef.current = null;
+          const msg =
+            fallbackStartErr instanceof Error
+              ? fallbackStartErr.message
+              : startErr instanceof Error
+                ? startErr.message
+                : 'Failed to start MediaRecorder.';
+          setError(msg);
+          return false;
+        }
+      }
       setIsRecording(true);
       setElapsedMs(0);
 
@@ -239,9 +266,14 @@ export function useMediaRecorder(options: UseMediaRecorderOptions = {}): UseMedi
   useEffect(() => {
     return () => {
       cleanupTimer();
+    };
+  }, [cleanupTimer]);
+
+  useEffect(() => {
+    return () => {
       safeRevokeUrl(recordedVideo?.previewUrl);
     };
-  }, [cleanupTimer, recordedVideo, safeRevokeUrl]);
+  }, [recordedVideo, safeRevokeUrl]);
 
   const supportedMimeType = useMemo(
     () => chosenMimeTypeRef.current || getBestSupportedMimeType(),

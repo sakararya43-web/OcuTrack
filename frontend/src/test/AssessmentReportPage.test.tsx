@@ -344,4 +344,32 @@ describe('AssessmentReportPage', () => {
       expect(screen.getByText('Canvas capture unavailable')).toBeInTheDocument();
     });
   });
+
+  it('shows recovery navigation instead of infinite Retry Request loop when assessment is 404', async () => {
+    const missingId = 'cca05fed-04ef-4266-968b-a80d65f782c5';
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 404,
+      statusText: 'Not Found',
+      json: async () => ({ detail: `Assessment with ID '${missingId}' not found.` }),
+    });
+
+    render(
+      <MemoryRouter
+        initialEntries={[`/assessments/${missingId}/report`]}
+        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+      >
+        <Routes>
+          <Route path="/assessments/:assessmentId/report" element={<AssessmentReportPage />} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    expect(
+      await screen.findByText(`Assessment with ID '${missingId}' not found.`)
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Retry Request/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Start New Test/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Reports/i })).toBeInTheDocument();
+  });
 });
