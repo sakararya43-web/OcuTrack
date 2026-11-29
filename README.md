@@ -38,13 +38,6 @@
 
 ---
 
-## 🌐 Live Project Links
-
-- **Live Clinical Web App (Vercel):** https://ocu-track.vercel.app
-- **Interactive Explainer:** https://ocu-track.vercel.app/interactive-explainer.html
-- **Backend API Health (Render):** https://ocutrack-backend.onrender.com/api/health
-
----
 ## What is OcuTrack?
 
 OcuTrack turns standard laptop webcams into calibrated, objective ocular measurement tools for frontline health screeners and supervising neurologists. Instead of relying on expensive proprietary hardware, OcuTrack delivers:
