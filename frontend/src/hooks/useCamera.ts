@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 
 export type CameraErrorType =
   | 'permission_denied'
@@ -259,18 +259,32 @@ export function useCamera(initialProfile: CaptureProfile = 'rural_clinic'): UseC
     };
   }, [stopCamera]);
 
-  return {
-    stream,
-    videoRef,
-    isCameraActive,
-    isLoading,
-    error,
-    observedSettings,
-    captureProfile,
-    setCaptureProfile,
-    startCamera,
-    stopCamera,
-    toggleTorch,
-    getStream,
-  };
+  return useMemo(
+    () => ({
+      stream,
+      videoRef,
+      isCameraActive,
+      isLoading,
+      error,
+      observedSettings,
+      captureProfile,
+      setCaptureProfile,
+      startCamera,
+      stopCamera,
+      toggleTorch,
+      getStream,
+    }),
+    [
+      stream,
+      isCameraActive,
+      isLoading,
+      error,
+      observedSettings,
+      captureProfile,
+      startCamera,
+      stopCamera,
+      toggleTorch,
+      getStream,
+    ]
+  );
 }

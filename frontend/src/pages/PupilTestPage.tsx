@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   Play,
@@ -19,6 +19,7 @@ import {
   usePreCaptureQualityGate,
   buildPreCaptureQualityMetadata,
 } from '../hooks/usePreCaptureQualityGate';
+import { useCountdown } from '../hooks/useCountdown';
 import { CameraPreview } from '../components/capture/CameraPreview';
 import {
   PreCaptureQualityGate,
@@ -43,7 +44,6 @@ export const PupilTestPage: React.FC = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
 
-  const [countdown, setCountdown] = useState<number | null>(null);
   const [isStimulusActive, setIsStimulusActive] = useState<boolean>(false);
   const [isFallbackMode, setIsFallbackMode] = useState<boolean>(false);
   const [isUploading, setIsUploading] = useState<boolean>(false);
@@ -51,6 +51,7 @@ export const PupilTestPage: React.FC = () => {
   const [testType, setTestType] = useState<'both' | 'pupil_reflex' | 'smooth_pursuit'>('both');
   const [calibrationResult, setCalibrationResult] = useState<CalibrationResult | null>(null);
   const [qualityGateOverridden, setQualityGateOverridden] = useState<boolean>(false);
+  const isStartingRef = useRef<boolean>(false);
 
   useEffect(() => {
     if (!assessmentId) return;
@@ -77,6 +78,17 @@ export const PupilTestPage: React.FC = () => {
   const qualityGate = usePreCaptureQualityGate(camera.videoRef, isQualityGateActive);
   const isPreCaptureReady = qualityGate.allPassed || qualityGateOverridden;
 
+  const { countdown, isCountingDown, start: startCountdown } = useCountdown({
+    seconds: 3,
+    onTick: () => soundFx.playTick(),
+    onComplete: () => {
+      const activeStream = camera.getStream();
+      if (activeStream) {
+        recorder.startRecording(activeStream);
+      }
+    },
+  });
+
   // Schedule diffuse screen flash stimulus at 5-second mark
   useEffect(() => {
     if (recorder.isRecording) {
@@ -101,40 +113,22 @@ export const PupilTestPage: React.FC = () => {
   }, [camera.isCameraActive]);
 
   const handleStartCountdown = async () => {
-    if (countdown !== null || camera.isLoading) return;
-    soundFx.playClick();
-    if (!camera.isCameraActive) {
-      const success = await camera.startCamera();
-      if (!success) return;
-      // Camera is now active; CalibrationCheck runs automatically before recording can begin
-      return;
+    if (isStartingRef.current || isCountingDown || camera.isLoading) return;
+    isStartingRef.current = true;
+    try {
+      soundFx.playClick();
+      if (!camera.isCameraActive) {
+        const success = await camera.startCamera();
+        if (!success) return;
+        // Camera is now active; CalibrationCheck runs automatically before recording can begin
+        return;
+      }
+      if (!calibrationResult || !isPreCaptureReady) return;
+      startCountdown();
+    } finally {
+      isStartingRef.current = false;
     }
-    if (!calibrationResult || !isPreCaptureReady) return;
-    soundFx.playTick();
-    setCountdown(3);
   };
-
-  useEffect(() => {
-    if (countdown === null) return;
-    if (countdown <= 0) {
-      setCountdown(null);
-      const activeStream = camera.getStream();
-      if (activeStream) {
-        recorder.startRecording(activeStream);
-      }
-      return;
-    }
-
-    const timer = setTimeout(() => {
-      const next = countdown - 1;
-      if (next > 0) {
-        soundFx.playTick();
-      }
-      setCountdown(next);
-    }, 1000);
-
-    return () => clearTimeout(timer);
-  }, [countdown, camera, recorder]);
 
   const handleSampleSelected = (sampleVideo: RecordedVideo) => {
     soundFx.playClick();
@@ -487,6 +481,10 @@ export const PupilTestPage: React.FC = () => {
             </div>
           )}
 
+          {recorder.error && (
+            <ErrorAlert message={recorder.error} />
+          )}
+
           <div className="panel-folio p-4 flex flex-wrap items-center justify-between gap-4">
             <div className="text-xs font-mono text-[#52555A]">
               {recorder.isRecording
@@ -515,7 +513,11 @@ export const PupilTestPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleStartCountdown}
-                  disabled={camera.isCameraActive && (!calibrationResult || !isPreCaptureReady)}
+                  disabled={
+                    isCountingDown ||
+                    camera.isLoading ||
+                    (camera.isCameraActive && (!calibrationResult || !isPreCaptureReady))
+                  }
                   className={`${
                     camera.isCameraActive && calibrationResult && qualityGate.allPassed
                       ? 'btn-editorial-primary bg-[#0F766E] border-[#0F766E] hover:bg-[#115E59]'

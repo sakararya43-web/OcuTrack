@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, useEffect } from 'react';
+import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 
 export interface RecordedVideo {
   blob: Blob;
@@ -71,6 +71,11 @@ export function useMediaRecorder(options: UseMediaRecorderOptions = {}): UseMedi
   const startTimeRef = useRef<number>(0);
   const timerIntervalRef = useRef<any>(null);
   const chosenMimeTypeRef = useRef<string>('');
+  const onRecordingCompleteRef = useRef(onRecordingComplete);
+  const onAutoStopRef = useRef(onAutoStop);
+
+  onRecordingCompleteRef.current = onRecordingComplete;
+  onAutoStopRef.current = onAutoStop;
 
   const cleanupTimer = useCallback(() => {
     if (timerIntervalRef.current) {
@@ -202,8 +207,8 @@ export function useMediaRecorder(options: UseMediaRecorderOptions = {}): UseMedi
         setRecordedVideo(videoResult);
         setIsRecording(false);
 
-        if (onRecordingComplete) {
-          onRecordingComplete(videoResult);
+        if (onRecordingCompleteRef.current) {
+          onRecordingCompleteRef.current(videoResult);
         }
       };
 
@@ -220,15 +225,15 @@ export function useMediaRecorder(options: UseMediaRecorderOptions = {}): UseMedi
         if (elapsed >= maxDurationSeconds * 1000) {
           cleanupTimer();
           stopRecording();
-          if (onAutoStop) {
-            onAutoStop();
+          if (onAutoStopRef.current) {
+            onAutoStopRef.current();
           }
         }
       }, 100);
 
       return true;
     },
-    [discardRecording, maxDurationSeconds, maxSizeBytes, videoBitsPerSecond, onRecordingComplete, onAutoStop, cleanupTimer, stopRecording]
+    [discardRecording, maxDurationSeconds, maxSizeBytes, videoBitsPerSecond, cleanupTimer, stopRecording]
   );
 
   useEffect(() => {
@@ -238,16 +243,35 @@ export function useMediaRecorder(options: UseMediaRecorderOptions = {}): UseMedi
     };
   }, [cleanupTimer, recordedVideo, safeRevokeUrl]);
 
-  return {
-    isRecording,
-    isPaused,
-    elapsedMs,
-    recordedVideo,
-    error,
-    startRecording,
-    stopRecording,
-    discardRecording,
-    setExternalRecording,
-    supportedMimeType: chosenMimeTypeRef.current || getBestSupportedMimeType(),
-  };
+  const supportedMimeType = useMemo(
+    () => chosenMimeTypeRef.current || getBestSupportedMimeType(),
+    [recordedVideo, isRecording]
+  );
+
+  return useMemo(
+    () => ({
+      isRecording,
+      isPaused,
+      elapsedMs,
+      recordedVideo,
+      error,
+      startRecording,
+      stopRecording,
+      discardRecording,
+      setExternalRecording,
+      supportedMimeType,
+    }),
+    [
+      isRecording,
+      isPaused,
+      elapsedMs,
+      recordedVideo,
+      error,
+      startRecording,
+      stopRecording,
+      discardRecording,
+      setExternalRecording,
+      supportedMimeType,
+    ]
+  );
 }

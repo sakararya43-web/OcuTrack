@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   Play,
@@ -18,6 +18,7 @@ import {
   usePreCaptureQualityGate,
   buildPreCaptureQualityMetadata,
 } from '../hooks/usePreCaptureQualityGate';
+import { useCountdown } from '../hooks/useCountdown';
 import { CameraPreview } from '../components/capture/CameraPreview';
 import {
   PreCaptureQualityGate,
@@ -49,7 +50,6 @@ export const PursuitTestPage: React.FC = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
 
-  const [countdown, setCountdown] = useState<number | null>(null);
   const [isTargetActive, setIsTargetActive] = useState<boolean>(false);
   const [isFallbackMode, setIsFallbackMode] = useState<boolean>(false);
   const [trajectoryMetadata, setTrajectoryMetadata] = useState<TargetTrajectoryMetadata | null>(null);
@@ -57,6 +57,7 @@ export const PursuitTestPage: React.FC = () => {
   const [uploadError, setUploadError] = useState<{ message: string; isUnavailable: boolean } | null>(null);
   const [calibrationResult, setCalibrationResult] = useState<CalibrationResult | null>(null);
   const [qualityGateOverridden, setQualityGateOverridden] = useState<boolean>(false);
+  const isStartingRef = useRef<boolean>(false);
 
   const TARGET_DURATION_S = PURSUIT_DURATION_MS / 1000;
 
@@ -81,42 +82,34 @@ export const PursuitTestPage: React.FC = () => {
     }
   }, [camera.isCameraActive]);
 
-  const handleStartCountdown = async () => {
-    if (countdown !== null || camera.isLoading) return;
-    soundFx.playClick();
-    if (!camera.isCameraActive) {
-      const success = await camera.startCamera();
-      if (!success) return;
-      // Camera is now active; CalibrationCheck runs automatically before recording can begin
-      return;
-    }
-    if (!calibrationResult || !isPreCaptureReady) return;
-    soundFx.playTick();
-    setCountdown(3);
-  };
-
-  useEffect(() => {
-    if (countdown === null) return;
-    if (countdown <= 0) {
-      setCountdown(null);
+  const { countdown, isCountingDown, start: startCountdown } = useCountdown({
+    seconds: 3,
+    onTick: () => soundFx.playTick(),
+    onComplete: () => {
       const activeStream = camera.getStream();
-      if (activeStream) {
-        recorder.startRecording(activeStream);
+      if (activeStream && recorder.startRecording(activeStream)) {
         setIsTargetActive(true);
       }
-      return;
-    }
+    },
+  });
 
-    const timer = setTimeout(() => {
-      const next = countdown - 1;
-      if (next > 0) {
-        soundFx.playTick();
+  const handleStartCountdown = async () => {
+    if (isStartingRef.current || isCountingDown || camera.isLoading) return;
+    isStartingRef.current = true;
+    try {
+      soundFx.playClick();
+      if (!camera.isCameraActive) {
+        const success = await camera.startCamera();
+        if (!success) return;
+        // Camera is now active; CalibrationCheck runs automatically before recording can begin
+        return;
       }
-      setCountdown(next);
-    }, 1000);
-
-    return () => clearTimeout(timer);
-  }, [countdown, camera, recorder]);
+      if (!calibrationResult || !isPreCaptureReady) return;
+      startCountdown();
+    } finally {
+      isStartingRef.current = false;
+    }
+  };
 
   const handleStopRecording = () => {
     soundFx.playClick();
@@ -501,7 +494,11 @@ export const PursuitTestPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={handleStartCountdown}
-                      disabled={camera.isCameraActive && (!calibrationResult || !isPreCaptureReady)}
+                      disabled={
+                        isCountingDown ||
+                        camera.isLoading ||
+                        (camera.isCameraActive && (!calibrationResult || !isPreCaptureReady))
+                      }
                       className={`${
                         camera.isCameraActive && calibrationResult && qualityGate.allPassed
                           ? 'btn-editorial-primary bg-[#0F766E] border-[#0F766E] hover:bg-[#115E59]'
@@ -524,6 +521,10 @@ export const PursuitTestPage: React.FC = () => {
                   </div>
                 )}
               </div>
+
+              {recorder.error && (
+                <ErrorAlert message={recorder.error} />
+              )}
 
               {countdown !== null && (
                 <div className="p-5 panel-folio text-center space-y-1 font-mono">
